@@ -6,19 +6,17 @@ test('live two-way sibling morph connects the main page and extraction', async (
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('https://mercuriusdream.com/');
   await page.getByRole('button', { name: 'What I did' }).click();
-  const work = page.getByRole('link', { name: 'reasoning_extraction', exact: true });
+  const work = page.locator('a[href="https://extraction.mercuriusdream.com/"], a[href="https://extraction.mercuriusdream.com"]');
   await expect(work).toBeVisible();
   await expect(work).toHaveAttribute('data-morph-across', 'title');
   await work.click();
   await page.waitForURL(url => url.origin === 'https://extraction.mercuriusdream.com', { timeout: 15000 });
-  await expect(page.locator('h1')).toHaveText('reasoning_extraction');
-  await expect(page.locator('h1')).toBeVisible();
-  await expect(page.locator('html')).not.toHaveAttribute('data-veil', '', { timeout: 5000 });
-  await expect(page.locator('html')).not.toHaveAttribute('data-carry', '', { timeout: 5000 });
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Your Thoughts in AI');
+  await expect(page.locator('[data-veil], [data-carry], #carried-title')).toHaveCount(0);
   await page.locator('.home-link').click();
   await page.waitForURL(url => url.origin === 'https://mercuriusdream.com', { timeout: 15000 });
   await expect(page.getByRole('button', { name: 'What I did' })).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.getByRole('link', { name: 'reasoning_extraction', exact: true })).toBeVisible();
+  await expect(work).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -26,7 +24,7 @@ test('live assets and machine-readable evidence support cross-origin fetches', a
   await page.goto('https://mercuriusdream.com/');
   const fetched = await page.evaluate(async () => {
     const results = [];
-    for (const path of ['/', '/styles.css', '/llms.txt', '/compute.json', '/og.png']) {
+    for (const path of ['/', '/styles.css', '/site.js', '/veil.js', '/llms.txt', '/compute.json', '/og.png']) {
       const response = await fetch(`https://extraction.mercuriusdream.com${path}`);
       const body = await response.arrayBuffer();
       results.push({ path, status: response.status, type: response.type, bytes: body.byteLength });

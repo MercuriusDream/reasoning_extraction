@@ -1,39 +1,29 @@
-# reasoning_extraction
+# Your Thoughts in AI
 
-Canonical study: https://extraction.mercuriusdream.com/
-Weights and concise model card: https://huggingface.co/MercuriusDream/reasoning_extraction
-Source: https://github.com/MercuriusDream/extraction
+https://extraction.mercuriusdream.com/
 
-reasoning_extraction is a controlled study of question-conditioned quotation in a 97,573,632-parameter English causal decoder. It is not Claude reasoning-trace extraction and does not establish general reasoning. The model has 12 layers, hidden width 768, 12 heads, SwiGLU 2048, Block AttnRes, tied embeddings, a 16,384-token vocabulary, and a hard 256-token context. Released tensors are FP32; the Transformers wrapper uses custom code and disables KV caching. License: CC BY 4.0.
+Your Thoughts in AI is an independent project about pretraining a small language model on English interviews in which people discussed AI. It is not a survey of public opinion. Model outputs are not participant statements.
 
-## Main result
+## Source
 
-On a sealed panel of 48 unseen fictional scenarios, main answered both swapped questions with their exact target sentences in 162/768 pairs (21.09%), versus 0/768 for base. Reworded paired exact: 120/576 (20.83%), versus 0/576. Selection was frozen on disjoint development data before blind evaluation. Main still returned identical outputs for 440/768 pairs (57.29%). It scored 12/256 on the three-sentence extra panel; all seven evaluated checkpoints scored 0/128 on two-line retrieval.
+Anthropic, Your thoughts on AI, public release v1, published by the Anthropic Institute. The full corpus contains 187,098 interviews in 82 languages. The project used a filtered English subset.
 
-## Published revisions
+Corpus: https://institute.anthropic.com/your-thoughts-on-ai/download/
+License: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
 
-- main: dev-selected primary; 162/768 paired; 120/576 reworded; participant loss delta +0.0721; dev gate pass.
-- base: parent DPO reference; 0/768 paired; 0/576 reworded.
-- tight-kl: stage-1 varied wording; 174/768 paired; 129/576 reworded; delta +0.0808; dev gate pass.
-- plain-control: matched plain-only control; 37/768 paired; 0/576 reworded; delta +0.0600; dev gate pass.
-- unpinned-rep1: higher-drift trade-off; 264/768 paired; 196/576 reworded; delta +0.3565; dev gate fail.
+## How the interviews became training data
 
-Direct weights use https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/REVISION/model.safetensors (about 390 MB each). Each revision has its own SHA256SUMS and NOTICE.md. Release hashes differ from training-artifact hashes because staging adds format=pt safetensors metadata without changing tensor bytes.
+The project paired adjacent interviewer questions and participant replies, screened the text, and kept pairs from the same interview in the same split. One interview could contribute many pairs. The model learned to predict the next token in a sequence of questions, answers and boundary markers.
 
-## Matched comparison and retention
+The original model started from random weights. Foundation-005 continued training the Foundation-003 language model on 471,076 pairs from 32,768 additional English interviews. This stage used 155,648 windows of 256 prediction targets each, or 39,845,888 targets. This counts tokens from both sides of the interviews and boundary markers, not just participant words.
 
-Stage-1 tight-kl versus plain-control scored 129/576 versus 0/576 on reworded pairs. They share budget and optimizer settings but use different seeds and selected steps; avoid claiming a fully isolated causal effect.
+The model has 97,573,632 parameters and a 256-token context. Later stages used model-generated supervision for tasks such as summarization. The main checkpoint of the reasoning_extraction release also underwent separate training on fictional examples.
 
-Base to main: participant loss 4.1896 to 4.2617 nats/token across 143,773 held-out tokens; grounding top-1 128/128 to 125/128; plain strict evidence 66/128 to 26/128; reworded strict evidence 0/128 to 22/128; reworded third-person summary starts 128/128 to 51/128.
+## Limits and provenance
 
-## Scoped compute
+Filtering does not guarantee anonymity or a representative sample. The site does not publish raw interview excerpts. Memorization from the interview-trained weights was not separately audited. Do not attribute generated text to interviewees. This independent work does not imply endorsement by Anthropic.
 
-One NVIDIA H200, BF16 autocast, FP32 parameters. Stage 1: 12,000 scheduled steps, selected 10,000; 1,411.46 seconds training loop, 68.55 seconds separate reference precompute, 15,728 MiB peak allocation. Stage 2: 2,500 scheduled steps, selected 1,500; 353.63 seconds training loop, 45.54 seconds precompute, 15,363 MiB peak allocation. Combined: 1,765.09 seconds training loop plus 114.09 seconds precompute. These are not total project GPU-hours. No FLOPs, energy, or monetary cost was measured. See /compute.json.
-
-## Evidence and provenance
-
-Full measurements: https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/evaluation.json
-Selection: https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/selection.json
-Attribution and modification chain: https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/NOTICE.md
-
-Parent weights derive from Anthropic, Your thoughts on AI, public release v1, CC BY 4.0. Continuation used fictional synthetic examples only. No raw participant transcripts are distributed; memorization from parent weights was not separately audited. Independent derivative; no endorsement implied.
+Model and weights: https://huggingface.co/MercuriusDream/reasoning_extraction
+Attribution and modifications: https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/NOTICE.md
+Compute for two later synthetic runs only, excluding interview pretraining: https://extraction.mercuriusdream.com/compute.json
+Site source: https://github.com/MercuriusDream/extraction

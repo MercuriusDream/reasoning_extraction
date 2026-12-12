@@ -1,30 +1,78 @@
-name: Deploy GitHub Pages
+name: Verify and deploy GitHub Pages
 
 on:
+  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      checksums: ${{ steps.release.outputs.checksums }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Validate and stage the public files only
+        run: python3 validate.py --stage "$RUNNER_TEMP/site"
+      - name: Exercise the staged site in Chrome
+        env:
+          EXTRACTION_TEST_URL: http://127.0.0.1:8872
+        run: |
+          google-chrome --version
+          python3 -m http.server 8872 --bind 127.0.0.1 --directory "$RUNNER_TEMP/site" &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 "$EXTRACTION_TEST_URL/" -o /dev/null
+          bun run test
+      - name: Record expected release content
+        id: release
+        working-directory: ${{ runner.temp }}/site
+        run: |
+          {
+            printf 'checksums<<EOF\n'
+            sha256sum index.html styles.css site.js veil.js compute.json llms.txt og.png
+            printf 'EOF\n'
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: ${{ runner.temp }}/site
+
   deploy:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Check published files against the tested artifact
+        env:
+          CHECKSUMS: ${{ needs.verify.outputs.checksums }}
+        run: |
+          while read -r digest file; do
+            path=${file/index.html/}
+            curl --fail --silent --show-error --max-time 20 --retry 4 --retry-all-errors \
+              "https://extraction.mercuriusdream.com/$path?rev=$GITHUB_SHA" -o "$file"
+          done <<< "$CHECKSUMS"
+          sha256sum --check <<< "$CHECKSUMS"

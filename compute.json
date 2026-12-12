@@ -1,7 +1,8 @@
 {
   "schema_version": 1,
-  "scope": "The two full synthetic-continuation runs leading to the released main checkpoint. Not total project compute.",
+  "scope": "Two later synthetic training runs for reasoning_extraction, not interview pretraining or total project compute. The first run started from base; the second started from the selected tight-kl checkpoint and produced main.",
   "device": "NVIDIA H200",
+  "devices_per_run": 1,
   "precision": {
     "parameters": "float32",
     "autocast": "bfloat16"
@@ -34,7 +35,8 @@
     "training_loop_seconds": 1765.09,
     "reference_precompute_seconds": 114.09
   },
-  "included": "Full scheduled runs, periodic development evaluations, and updates beyond the selected checkpoint steps.",
-  "excluded": "Parent training, other experiments, environment setup, final offline evaluation, FLOPs, energy, monetary cost, and total project GPU-hours.",
-  "accounting_note": "Supervised and KL-scored target-token categories are not total processed tokens and must not be interpreted as FLOPs."
+  "included": "Training-loop wall time covers all scheduled steps, including periodic development evaluations and updates beyond each selected step. Reference summary generation for training and development is timed separately.",
+  "excluded": "All interview pretraining and other training of the parent model, other experiments, setup, step-zero evaluation, final checkpoint export and offline evaluation.",
+  "memory_note": "Peak PyTorch CUDA allocation per run, rounded down to whole MiB. This is not total device memory usage.",
+  "accounting_note": "These counts measure supervised response tokens and positions scored for language and summary KL in the synthetic runs. They do not measure corpus size or total processed tokens. FLOPs, energy and monetary cost were not measured."
 }

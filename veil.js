@@ -1,101 +1,132 @@
-// Moving between this site and the home page. The two are different origins, so the browser cannot
-// carry one page into the other. They hand over on this page's sky: its contents fade before
-// leaving, and arrive after the bare sky. The home page does the rest with the row that opens this
-// site, whose plane grows into the sky and collapses out of it. The veil is the data-veil attribute
-// on <html>; the stylesheet does the fading, and index.html sets and clears it on arrival.
-//
-// The title goes across too: this page's h1 is that row's title. Nothing on screen survives the
-// change of origin, so the title's place goes in the address. The page being left keeps its title
-// where it is, over the veil, and adds #title=x,y,size,weight to the address it opens, where x and
-// y are where the title's ink starts on screen. The page arriving draws its own title there, in
-// that size and weight, and moves it into place as its contents arrive; then the title itself takes
-// over. A fragment is the one part of an address that neither server nor cache sees, and the page
-// arriving takes it off the address at once. While the title is carried, data-carry is on <html>,
-// the copies are drawn in #carried-title, and the h1 waits under them. Arriving here is done in
-// index.html, before the first frame; the home page does both in its public/morph.js. Under reduced
-// motion the title stays where it is.
-
+// The home page and this page are different origins. The shared fragment carries only
+// the position, size and weight of the title's ink between the two documents.
+const root = document.documentElement;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const LEAVE_MS = 170;
-
-export function leaveTo(href) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    location.assign(href);
-    return;
-  }
-  const root = document.documentElement;
-  const to = sendTitle(href);
-  root.dataset.veil = '';
-  setTimeout(() => location.assign(to), LEAVE_MS);
-  // If the visit is cancelled, the page comes back.
-  setTimeout(() => {
-    root.removeAttribute('data-veil');
-    dropTitle();
-  }, 3000);
-}
-
-// Returning with the browser's back button restores this page as it was left: veiled, its title
-// held over the veil.
-export function unveilOnReturn() {
-  addEventListener('pageshow', (event) => {
-    if (!event.persisted) return;
-    document.documentElement.removeAttribute('data-veil');
-    dropTitle();
-  });
-}
-
-const TYPE = ['font-family', 'font-size', 'font-weight', 'font-style', 'font-stretch', 'font-optical-sizing',
-  'font-feature-settings', 'font-variation-settings', 'font-kerning', 'line-height', 'letter-spacing',
-  'word-spacing', 'text-rendering', '-webkit-font-smoothing', 'color'];
-
-function inkOf(el) {
-  const range = document.createRange();
-  range.selectNodeContents(el);
-  return range.getClientRects();
-}
-
-// The address to open, with the title's place when the title can go: it is on one line and on
-// screen. The title then stays where it is, drawn over the veil as the contents fade.
-function sendTitle(href) {
-  const title = document.querySelector('h1');
-  if (!title || matchMedia('(prefers-reduced-motion: reduce)').matches) return href;
-  const lines = inkOf(title);
-  const ink = lines[0];
-  if (lines.length !== 1 || ink.bottom <= 0 || ink.top >= innerHeight || ink.right <= 0 || ink.left >= innerWidth) return href;
-  dropTitle();
-  const style = getComputedStyle(title);
-  const layer = document.createElement('div');
-  layer.id = 'carried-title';
-  layer.setAttribute('aria-hidden', 'true');
-  const copy = document.createElement('span');
-  copy.textContent = title.textContent;
-  for (const property of TYPE) copy.style.setProperty(property, style.getPropertyValue(property));
-  layer.append(copy);
-  document.body.append(layer);
-  // Its box on whole pixels and its letters set off inside it by the rest, as in index.html.
-  const box = copy.getBoundingClientRect();
-  const own = inkOf(copy)[0];
-  const [x, y] = [ink.left - (own.left - box.left), ink.top - (own.top - box.top)];
-  const [left, top] = [x, y].map((n) => Math.floor(n * devicePixelRatio) / devicePixelRatio);
-  Object.assign(copy.style, { left: `${left}px`, top: `${top}px`, padding: `${y - top}px 0 0 ${x - left}px` });
-  document.documentElement.dataset.carry = '';
-  // The numbers go as they are: a place rounded by even a hundredth of a pixel can set the letters
-  // on another fraction of a pixel there.
-  const url = new URL(href);
-  url.hash = `title=${ink.left},${ink.top},${parseFloat(style.fontSize)},${style.fontWeight}`;
-  return url.href;
-}
 
 function dropTitle() {
   document.getElementById('carried-title')?.remove();
-  document.documentElement.removeAttribute('data-carry');
+  root.removeAttribute('data-carry');
 }
 
-// Ahead of the press. Between the sky this page leaves and the home page's first frame there is
-// nothing to look at, and whatever the home page still has to fetch is spent there. So it is
-// fetched before: the page, and what its first frame waits for, which is its stylesheets, its
-// scripts, and what it preloads, when the pointer or the focus reaches the link. This deliberately
-// does not prefetch on idle: a reader who never goes home pays for no cross-origin requests.
-// The home page does the same for this site, in its public/morph.js.
+// Inline emphasis splits a Range into several rectangles even on one line. The first
+// text run is the shared origin; use the heading's line height to detect wrapping.
+function inkOf(element) {
+  const range = document.createRange();
+  range.selectNodeContents(element.firstChild);
+  return range.getBoundingClientRect();
+}
+
+function carry() {
+  const title = document.querySelector('h1');
+  const style = getComputedStyle(title);
+  const ink = inkOf(title);
+  if (reduced.matches || !ink.height || ink.bottom <= 0 || ink.top >= innerHeight ||
+      title.getBoundingClientRect().height > parseFloat(style.lineHeight) + 1) return;
+
+  const layer = document.createElement('div');
+  layer.id = 'carried-title';
+  layer.setAttribute('aria-hidden', 'true');
+  document.body.append(layer);
+
+  // The sibling has the plain title. Only the local copy includes the visual correction.
+  function draw([x, y, size, weight], local) {
+    const copy = document.createElement('span');
+    if (local) copy.append(...title.cloneNode(true).childNodes);
+    else copy.textContent = title.textContent;
+    Object.assign(copy.style, { fontSize: `${size}px`, fontWeight: weight, lineHeight: style.lineHeight });
+    layer.append(copy);
+    const box = copy.getBoundingClientRect();
+    const own = inkOf(copy);
+    const left = x - (own.left - box.left);
+    const top = y - (own.top - box.top);
+    // Keep the box on device pixels and the fractional offset inside the box.
+    const snap = n => Math.floor(n * devicePixelRatio) / devicePixelRatio;
+    Object.assign(copy.style, {
+      left: `${snap(left)}px`, top: `${snap(top)}px`,
+      padding: `${top - snap(top)}px 0 0 ${left - snap(left)}px`,
+      transformOrigin: `${x - snap(left)}px ${y - snap(top)}px`,
+    });
+    return copy;
+  }
+  return { layer, draw, here: [ink.left, ink.top, parseFloat(style.fontSize), Number(style.fontWeight)] };
+}
+
+export function arrive() {
+  if (!root.hasAttribute('data-veil')) return;
+  const from = root.dataset.carry?.split(',').map(Number);
+  const valid = from?.length === 4 && from.every(Number.isFinite) && from[2] > 0 && from[2] < 256;
+  const scene = valid && carry();
+  if (!scene) {
+    root.removeAttribute('data-veil');
+    dropTitle();
+    return;
+  }
+  const { layer, draw, here } = scene;
+  const before = draw(from, false);
+  const after = draw(here, true);
+  const dx = here[0] - from[0];
+  const dy = here[1] - from[1];
+  const scale = here[2] / from[2];
+  const start = `translate(${-dx}px, ${-dy}px) scale(${1 / scale})`;
+  Object.assign(after.style, { transform: start, opacity: '0' });
+  requestAnimationFrame(() => requestAnimationFrame(async () => {
+    if (!layer.isConnected) return;
+    root.removeAttribute('data-veil');
+    try {
+      if (!after.animate || reduced.matches) return;
+      const style = getComputedStyle(root);
+      const timing = { duration: parseFloat(style.getPropertyValue('--dur-veil')), easing: style.getPropertyValue('--ease-morph').trim(), fill: 'both' };
+      await Promise.all([
+        before.animate({ transform: ['none', `translate(${dx}px, ${dy}px) scale(${scale})`], opacity: [1, 0] }, timing).finished,
+        after.animate({ transform: [start, 'none'], opacity: [0, 1] }, timing).finished,
+      ]);
+    } catch {
+      // A departure can interrupt the arrival. Its layer owns the title now.
+    } finally {
+      if (layer.isConnected) dropTitle();
+    }
+  }));
+}
+
+let recoveryTimer;
+function restore() {
+  clearTimeout(recoveryTimer);
+  recoveryTimer = undefined;
+  root.removeAttribute('data-veil');
+  dropTitle();
+}
+
+export function leaveTo(href) {
+  if (recoveryTimer) return;
+  if (reduced.matches) {
+    location.assign(href);
+    return;
+  }
+  dropTitle();
+  const to = new URL(href);
+  const scene = carry();
+  if (scene) {
+    const local = scene.draw(scene.here, true);
+    root.dataset.carry = '';
+    if (local.animate) {
+      const plain = scene.draw(scene.here, false);
+      const timing = { duration: 160, fill: 'both' };
+      local.animate({ opacity: [1, 0] }, timing);
+      plain.animate({ opacity: [0, 1] }, timing);
+    }
+    to.hash = `title=${scene.here.join(',')}`;
+  }
+  root.dataset.veil = '';
+  setTimeout(() => location.assign(to), LEAVE_MS);
+  recoveryTimer = setTimeout(restore, 3000); // Recover if the navigation is cancelled.
+}
+
+export function unveilOnReturn() {
+  addEventListener('pageshow', event => { if (event.persisted) restore(); });
+}
+
+// Fetch the home page and its first-frame assets only on navigation intent.
 const FIRST_FRAME = 'link[rel~="stylesheet"][href], link[rel~="preload"][href], link[rel~="modulepreload"][href], script[src]';
 const AGAIN_AFTER = 5000;
 
@@ -117,10 +148,9 @@ export function readyAhead(href) {
     } catch {}
   }
 
-  const nearing = (event) => {
+  const nearing = event => {
     if (event.target.closest?.('a[href]')?.href === href) ready();
   };
   addEventListener('pointerover', nearing, { passive: true });
   addEventListener('focusin', nearing);
-
 }

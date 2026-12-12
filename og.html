@@ -1,36 +1,31 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=1200, initial-scale=1">
-<style>
-@font-face{font-family:Zalando;src:url('/fonts/zalando-sans-latin.woff2') format('woff2');font-weight:400 600}
-@font-face{font-family:Zen;src:url('/fonts/zen-kaku-gothic-new-kirigumo.woff2') format('woff2')}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1200px;height:630px;overflow:hidden}
-body{padding:58px 66px;background:#f2f4f5;color:#343a40;font-family:Zalando,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.top{display:flex;align-items:center;justify-content:space-between;color:#626c75;font-size:20px;letter-spacing:.08em}
-.name{font-family:Zen,sans-serif;font-size:30px;letter-spacing:0}
-h1{margin-top:48px;font-size:76px;font-weight:550;line-height:1;letter-spacing:-.045em}
-.lede{width:830px;margin-top:28px;font-size:36px;line-height:1.18;letter-spacing:-.02em}
-.result{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-top:54px;padding-top:32px;border-top:2px solid #c8cdd1}
-.score{font-size:72px;font-weight:550;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
-.score span{color:#89939c}
-.caption{margin-top:12px;color:#626c75;font-size:22px}
-.facts{display:grid;grid-template-columns:repeat(3,auto);gap:32px;padding-bottom:3px}
-.facts strong{display:block;font-size:25px;font-weight:550}
-.facts span{display:block;margin-top:4px;color:#626c75;font-size:18px}
-.bottom{margin-top:28px;color:#626c75;font-size:20px}
-</style>
+  <meta charset="utf-8">
+  <title>Your Thoughts in AI</title>
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=1200, initial-scale=1">
+  <style>
+    @font-face{font-family:Zalando;src:url('/fonts/zalando-sans-latin.woff2') format('woff2');font-weight:400 600}
+    @font-face{font-family:Zen;src:url('/fonts/zen-kaku-gothic-new-kirigumo.woff2') format('woff2')}
+    *{box-sizing:border-box;margin:0}
+    body{width:1200px;height:630px;padding:50px 68px 56px;display:flex;flex-direction:column;justify-content:space-between;background:#f2f4f5;color:#252b31;font-family:Zalando,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+    header,footer{display:flex;align-items:center;justify-content:space-between;font-size:23px;color:#535e67}
+    .name{font:34px Zen,sans-serif;color:#252b31}
+    h1{font-size:92px;font-weight:550;line-height:1.12;letter-spacing:-.05em;white-space:nowrap}
+    s{color:#78828b;text-decoration-thickness:.055em}
+    em{font-style:italic;color:#215fb2}
+    p{margin-top:32px;max-width:980px;font-size:38px;line-height:1.25;letter-spacing:-.018em;color:#39434c;text-wrap:balance}
+    footer{border-top:2px solid #c8cdd1;padding-top:26px}
+    cite{font-style:normal;font-weight:550;color:#252b31}
+  </style>
 </head>
 <body>
-<div class="top"><span class="name" lang="ja">霧雲</span><span>OPEN MODEL STUDY</span></div>
-<h1>reasoning_extraction</h1>
-<p class="lede">When only the question changes, can a small model quote a different sentence?</p>
-<div class="result">
-  <div><p class="score"><span>0/768</span> → 162/768</p><p class="caption">paired exact · sealed blind panel · base → main</p></div>
-  <div class="facts"><div><strong>97.6M</strong><span>parameters</span></div><div><strong>5</strong><span>checkpoints</span></div><div><strong>CC BY 4.0</strong><span>open weights</span></div></div>
-</div>
-<p class="bottom">Matched controls, retention costs, failure boundaries, and scoped H200 compute.</p>
+  <header><span class="name" lang="ja">霧雲</span><span>extraction.mercuriusdream.com</span></header>
+  <main>
+    <h1 aria-label="Your Thoughts in AI">Your Thoughts <s aria-hidden="true">on</s> <em>in</em> AI</h1>
+    <p>How people’s answers to questions about AI became pretraining data for a small language model.</p>
+  </main>
+  <footer><span>Source: Anthropic Institute · <cite>Your thoughts on AI</cite></span><span>Public release v1 · CC BY 4.0</span></footer>
 </body>
 </html>

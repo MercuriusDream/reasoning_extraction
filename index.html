@@ -3,261 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>reasoning_extraction — a small-model evidence-selection study</title>
-  <meta name="description" content="A 97.6M-parameter model study of question-conditioned quotation: sealed blind results, matched controls, retention costs, measured compute, and five open checkpoints.">
+  <title>Your Thoughts in AI</title>
+  <meta name="description" content="How English interviews from the Anthropic Institute’s public Your thoughts on AI corpus became pretraining text for a small language model. Source data and open weights.">
   <link rel="canonical" href="https://extraction.mercuriusdream.com/">
-  <link rel="alternate" type="text/plain" href="/llms.txt" title="Machine-readable study summary">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="Machine-readable project summary">
   <meta name="theme-color" content="#f2f4f5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#151618" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="霧雲">
-  <meta property="og:title" content="reasoning_extraction">
-  <meta property="og:description" content="When only the question changes, can a small model quote a different sentence? Open weights, blind results, retention costs, and compute.">
+  <meta property="og:title" content="Your Thoughts in AI">
+  <meta property="og:description" content="Pretraining a small language model on English interviews from the Anthropic Institute’s Your thoughts on AI corpus.">
   <meta property="og:url" content="https://extraction.mercuriusdream.com/">
   <meta property="og:image" content="https://extraction.mercuriusdream.com/og.png">
   <meta property="og:image:width" content="2400">
   <meta property="og:image:height" content="1260">
-  <meta property="og:image:alt" content="reasoning_extraction: 0/768 to 162/768 paired exact, with limitations and open checkpoints">
+  <meta property="og:image:alt" content="Your Thoughts in AI — pretraining a language model on interviews about AI">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@mercuriusdream">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preload" href="/fonts/zalando-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/zen-kaku-gothic-new-kirigumo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="preload" href="/veil.js" as="script" crossorigin>
   <script>
-    // Arrive under the home page's plane unless the reader asked for reduced motion.
+    // Begin a sibling navigation under the home page’s plane, before the first paint.
     try {
-      const arriving = performance.getEntriesByType('navigation')[0]?.type === 'navigate';
-      if (arriving && !matchMedia('(prefers-reduced-motion: reduce)').matches && new URL(document.referrer).origin === 'https://mercuriusdream.com') document.documentElement.dataset.veil = '';
-    } catch {}
-    try {
+      const root = document.documentElement;
       const title = /^#title=(-?[\d.]+),(-?[\d.]+),([\d.]+),(\d+)$/.exec(location.hash);
-      if (title) {
-        history.replaceState(history.state, '', location.pathname + location.search);
-        const root = document.documentElement;
-        if (root.dataset.veil === '' && !matchMedia('(prefers-reduced-motion: reduce)').matches) root.dataset.carry = title.slice(1).join(',');
+      if (title) history.replaceState(history.state, '', location.pathname + location.search);
+      if (performance.getEntriesByType('navigation')[0]?.type === 'navigate' &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+          document.referrer && new URL(document.referrer).origin === 'https://mercuriusdream.com') {
+        root.dataset.veil = '';
+        if (title) root.dataset.carry = title.slice(1).join(',');
+        // Never leave the article hidden behind a failed or stalled module request.
+        const reveal = () => {
+          if (document.getElementById('carried-title')) return;
+          root.removeAttribute('data-carry');
+          root.removeAttribute('data-veil');
+        };
+        const timeout = setTimeout(reveal, 1200);
+        addEventListener('load', () => { clearTimeout(timeout); reveal(); }, { once: true });
       }
     } catch {}
   </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="app">
-    <div class="stage">
-      <header class="top" aria-label="Site links">
-        <a class="chip icon home-link" href="https://mercuriusdream.com/" aria-label="霧雲 — back to mercuriusdream.com">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
-          <span class="visually-hidden" lang="ja">霧雲</span>
-        </a>
-        <nav class="top-links" aria-label="Release links">
-          <a class="chip" href="https://huggingface.co/MercuriusDream/reasoning_extraction" target="_blank" rel="noopener noreferrer">Model card <span aria-hidden="true">↗</span></a>
-          <a class="chip" href="https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/model.safetensors?download=true">Download main <span aria-hidden="true">↓</span></a>
-        </nav>
-      </header>
+  <div class="stage">
+    <header class="top">
+      <a class="chip home-link" href="https://mercuriusdream.com/" aria-label="霧雲 — home"><span aria-hidden="true">←</span> <span lang="ja">霧雲</span></a>
+      <nav class="top-links" aria-label="Project links">
+        <a class="chip" href="https://huggingface.co/MercuriusDream/reasoning_extraction" target="_blank" rel="noopener noreferrer">Weights <span aria-hidden="true">↗</span></a>
+        <a class="chip" href="https://institute.anthropic.com/your-thoughts-on-ai/download/" target="_blank" rel="noopener noreferrer">Source data <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
 
-      <main class="column" id="main">
-        <header class="title-block">
-          <h1>reasoning_extraction</h1>
-          <p>Can a 97.6M-parameter model quote different sentences from the same passage when only the question changes?</p>
-        </header>
+    <main id="main" tabindex="-1">
+      <h1 aria-label="Your Thoughts in AI">Your Thoughts <em>in</em> AI</h1>
+      <p class="opening">The <a href="https://institute.anthropic.com/your-thoughts-on-ai/">Anthropic Institute</a> asked people what they wanted AI to change and what they wanted to protect from it. I used some of those conversations to pretrain a small language model.</p>
 
-        <section class="results" aria-labelledby="scores-title">
-          <div class="chart-head">
-            <h2 id="scores-title">Sealed blind results</h2>
-            <div class="tabs metric-tabs" role="tablist" aria-label="Metric" hidden>
-              <span class="tabs-plane morph-fill" aria-hidden="true" hidden></span>
-              <button type="button" role="tab" id="tab-paired" class="tab" data-view="paired" aria-selected="true" aria-controls="metric-panel" tabindex="0">All pairs</button>
-              <button type="button" role="tab" id="tab-reworded" class="tab" data-view="reworded" aria-selected="false" aria-controls="metric-panel" tabindex="-1">Reworded</button>
-              <button type="button" role="tab" id="tab-plain" class="tab" data-view="plain" aria-selected="false" aria-controls="metric-panel" tabindex="-1">Plain</button>
-              <button type="button" role="tab" id="tab-loss" class="tab" data-view="loss" aria-selected="false" aria-controls="metric-panel" tabindex="-1">Loss Δ</button>
-            </div>
-            <p class="scale-note"><span id="metric-unit">0–40% scale</span><span id="metric-denominator">768 pairs</span></p>
-          </div>
+      <section>
+        <h2>The interviews</h2>
+        <p>Anthropic’s public release of <a href="https://institute.anthropic.com/your-thoughts-on-ai/download/"><cite>Your thoughts on AI</cite></a> (v1) contains 187,098 interviews in 82 languages. I initially selected 7,712 distinct English interviews.</p>
+        <p>I excluded interviews with content warnings and screened for contact information and sensitive terms. I paired each question with the participant’s next reply, keeping all pairs from an interview together in the same training, validation or test set.</p>
+      </section>
 
-          <div role="tabpanel" id="metric-panel" aria-labelledby="tab-paired">
-            <figure class="chart" aria-labelledby="scores-title metric-caption">
-              <div class="axis" aria-hidden="true">
-                <span style="--at:0">0%</span><span style="--at:.25">10%</span><span style="--at:.5">20%</span><span style="--at:.75">30%</span><span style="--at:1">40%</span>
-              </div>
-              <div class="plot">
-                <div class="gridlines" aria-hidden="true"><span style="--at:0"></span><span style="--at:.25"></span><span style="--at:.5"></span><span style="--at:.75"></span><span style="--at:1"></span></div>
-                <ol class="bars">
-                  <li class="bar-row" data-revision="base" data-paired="0" data-reworded="0" data-plain="0" data-loss="0" style="--series:var(--series-base);--share:0">
-                    <span class="bar-model">base <small>reference</small></span>
-                    <span class="bar-track"><span class="bar-fill morph-fill" aria-hidden="true"></span></span>
-                    <span class="bar-value">0.00% <small>0/768</small></span>
-                  </li>
-                  <li class="bar-row" data-revision="plain-control" data-paired="37" data-reworded="0" data-plain="37" data-loss="0.0600" style="--series:var(--series-plain);--share:.1205">
-                    <span class="bar-model">plain-control <small>control</small></span>
-                    <span class="bar-track"><span class="bar-fill morph-fill" aria-hidden="true"></span></span>
-                    <span class="bar-value">4.82% <small>37/768</small></span>
-                  </li>
-                  <li class="bar-row" data-revision="tight-kl" data-paired="174" data-reworded="129" data-plain="45" data-loss="0.0808" style="--series:var(--series-tight);--share:.56625">
-                    <span class="bar-model">tight-kl <small>stage 1</small></span>
-                    <span class="bar-track"><span class="bar-fill morph-fill" aria-hidden="true"></span></span>
-                    <span class="bar-value">22.66% <small>174/768</small></span>
-                  </li>
-                  <li class="bar-row" data-revision="main" data-paired="162" data-reworded="120" data-plain="42" data-loss="0.0721" style="--series:var(--series-main);--share:.52725">
-                    <span class="bar-model">main <small>dev-selected</small></span>
-                    <span class="bar-track"><span class="bar-fill morph-fill" aria-hidden="true"></span></span>
-                    <span class="bar-value">21.09% <small>162/768</small></span>
-                  </li>
-                  <li class="bar-row" data-revision="unpinned-rep1" data-paired="264" data-reworded="196" data-plain="68" data-loss="0.3565" style="--series:var(--series-unpinned);--share:.8595">
-                    <span class="bar-model">unpinned-rep1 <small>ineligible</small></span>
-                    <span class="bar-track"><span class="bar-fill morph-fill" aria-hidden="true"></span></span>
-                    <span class="bar-value">34.38% <small>264/768</small></span>
-                  </li>
-                </ol>
-              </div>
-              <figcaption id="metric-caption">Paired exact: both swapped questions must return their exact target sentence. <code>unpinned-rep1</code> leads this blind metric but failed the development gate.</figcaption>
-            </figure>
-          </div>
-          <p class="result-note"><strong><code>main</code> was selected on separate development data before blind evaluation.</strong> It still returned identical outputs on 440/768 pairs (57.29%). This is a controlled extraction study, not general reasoning.</p>
-        </section>
+      <section>
+        <h2>Pretraining</h2>
+        <p>I started with 97,573,632 randomly initialized parameters, without importing weights from another language model. The model learned to predict the next token in the interviewer’s questions, the participants’ replies and the markers separating them.</p>
+        <p>A later run, Foundation-005, used 41,344 additional English interviews for training across several tasks. Of these, 32,768 supplied 471,076 question–answer pairs for language training. That stage covered 39,845,888 new prediction targets in windows of 256 tokens.</p>
+      </section>
 
-        <section class="detail" aria-labelledby="all-title">
-          <div class="section-title"><h2 id="all-title">All scores</h2><span>Five revisions · FP32 · ~390 MB each</span></div>
-          <div class="score-table-wrap" tabindex="0" role="region" aria-label="Checkpoint results, scrollable on narrow screens">
-            <table class="score-table">
-              <thead><tr><th scope="col">Revision</th><th scope="col">All /768</th><th scope="col">Reworded /576</th><th scope="col">Plain /192</th><th scope="col">Loss Δ</th><th scope="col">Gate</th><th scope="col">Files</th></tr></thead>
-              <tbody>
-                <tr id="row-main"><th scope="row"><span class="swatch" style="--series:var(--series-main)"></span>main<small>dev-selected · two stages · step 1,500</small></th><td>162 <span>21.09%</span></td><td>120 <span>20.83%</span></td><td>42 <span>21.88%</span></td><td>+0.0721</td><td>Pass</td><td class="file-links"><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/model.safetensors?download=true">Weights</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/main" target="_blank" rel="noopener noreferrer">↗</a></td></tr>
-                <tr id="row-base"><th scope="row"><span class="swatch" style="--series:var(--series-base)"></span>base<small>parent DPO reference</small></th><td>0 <span>0.00%</span></td><td>0 <span>0.00%</span></td><td>0 <span>0.00%</span></td><td>reference</td><td>—</td><td class="file-links"><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/base/model.safetensors?download=true">Weights</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/base/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/base" target="_blank" rel="noopener noreferrer">↗</a></td></tr>
-                <tr id="row-tight-kl"><th scope="row"><span class="swatch" style="--series:var(--series-tight)"></span>tight-kl<small>stage 1 varied · step 10,000</small></th><td>174 <span>22.66%</span></td><td>129 <span>22.40%</span></td><td>45 <span>23.44%</span></td><td>+0.0808</td><td>Pass</td><td class="file-links"><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/tight-kl/model.safetensors?download=true">Weights</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/tight-kl/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/tight-kl" target="_blank" rel="noopener noreferrer">↗</a></td></tr>
-                <tr id="row-plain-control"><th scope="row"><span class="swatch" style="--series:var(--series-plain)"></span>plain-control<small>stage 1 plain-only · step 12,000</small></th><td>37 <span>4.82%</span></td><td>0 <span>0.00%</span></td><td>37 <span>19.27%</span></td><td>+0.0600</td><td>Pass</td><td class="file-links"><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/plain-control/model.safetensors?download=true">Weights</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/plain-control/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/plain-control" target="_blank" rel="noopener noreferrer">↗</a></td></tr>
-                <tr id="row-unpinned-rep1"><th scope="row"><span class="swatch" style="--series:var(--series-unpinned)"></span>unpinned-rep1<small>unpinned · step 6,000</small></th><td>264 <span>34.38%</span></td><td>196 <span>34.03%</span></td><td>68 <span>35.42%</span></td><td>+0.3565</td><td>Fail</td><td class="file-links"><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/unpinned-rep1/model.safetensors?download=true">Weights</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/unpinned-rep1/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/unpinned-rep1" target="_blank" rel="noopener noreferrer">↗</a></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="aside">Loss Δ is held-out participant cross-entropy drift from <code>base</code>, in nats/token; lower is better. Gate limits: development language KL ≤ 0.15, plain summary KL ≤ 0.30.</p>
-        </section>
+      <section>
+        <h2>The released weights</h2>
+        <p>After pretraining, I fine-tuned the model with machine-written summaries and preference judgments. That checkpoint is <code>base</code> in the <a href="https://huggingface.co/MercuriusDream/reasoning_extraction">five-checkpoint release</a>. The later quotation runs used only synthetic examples.</p>
+        <p>The release contains no raw participant transcripts. I haven’t audited the weights for memorization. A generated answer should never be attributed to a participant.</p>
+      </section>
 
-        <section class="detail" aria-labelledby="task-title">
-          <div class="section-title"><h2 id="task-title">The task</h2><span>Same source · different target</span></div>
-          <div class="tabs task-tabs" role="tablist" aria-label="Question" hidden>
-            <span class="tabs-plane morph-fill" aria-hidden="true" hidden></span>
-            <button type="button" role="tab" id="tab-testing" class="tab" data-question="testing" aria-selected="true" aria-controls="task-panel" tabindex="0">Testing</button>
-            <button type="button" role="tab" id="tab-friday" class="tab" data-question="friday" aria-selected="false" aria-controls="task-panel" tabindex="-1">Friday</button>
-          </div>
-          <div class="task-panel" id="task-panel" role="tabpanel" aria-labelledby="tab-testing">
-            <div class="task-question"><span>Question</span><p id="question-text">What did the participant say about testing?</p></div>
-            <div class="source-passage">
-              <span class="source-label">SOURCE</span>
-              <span class="source-highlight morph-fill" aria-hidden="true" hidden></span>
-              <p><span class="sentence" data-sentence="testing">We added automated tests after a bad release.</span> <span class="sentence" data-sentence="friday">Reviews still take most of Friday.</span></p>
-            </div>
-            <div class="targets">
-              <p class="task-target" data-target="testing"><span>Target</span> We added automated tests after a bad release.</p>
-              <p class="task-target" data-target="friday"><span>Target</span> Reviews still take most of Friday.</p>
-            </div>
-          </div>
-          <p class="aside">Illustrative targets, not a pair of claimed generations. The Friday target is the verified greedy <code>main</code> example in the model card.</p>
-        </section>
+      <div class="notes">
+        <details id="evaluation">
+          <summary>Evaluation and limitations</summary>
+          <p>On fictional passages, <code>main</code> quoted the correct sentence for both questions in 162/768 pairs (21.09%). It gave identical replies on 440/768 pairs. This test measures quotation, not whether the model represents anyone’s views.</p>
+          <p><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/evaluation.json">Evaluation record</a> · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/selection.json">Checkpoint selection</a></p>
+        </details>
+        <details id="compute">
+          <summary>Compute for the quotation runs</summary>
+          <p>The two runs leading to <code>main</code> used one NVIDIA H200 each. Training took 29.4 minutes in total, plus 1.9 minutes of separate precomputation. These times exclude pretraining and other experiments. <a href="/compute.json">Compute record</a></p>
+        </details>
+      </div>
 
-        <div class="paired-details">
-          <section class="detail" aria-labelledby="retention-title">
-            <div class="section-title"><h2 id="retention-title">Retention</h2><span>base → main</span></div>
-            <dl class="compact-list">
-              <div><dt>Participant loss</dt><dd>4.1896 → 4.2617 <small>+0.0721</small></dd></div>
-              <div><dt>Grounding top-1</dt><dd>128/128 → 125/128</dd></div>
-              <div><dt>Plain strict evidence</dt><dd>66/128 → 26/128</dd></div>
-              <div><dt>Reworded strict evidence</dt><dd>0/128 → 22/128</dd></div>
-              <div><dt>Reworded third-person summaries</dt><dd>128/128 → 51/128</dd></div>
-            </dl>
-            <p class="aside">Participant loss covers 143,773 held-out tokens. Strict evidence is a normally terminated, verbatim 6–18-word span.</p>
-          </section>
+      <p class="credit">Source: Anthropic, <cite>Your thoughts on AI</cite>, public release v1 (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). This is an independent project, not endorsed by Anthropic. <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/NOTICE.md">Attribution and modifications</a></p>
+    </main>
 
-          <section class="detail" id="compute" aria-labelledby="compute-title">
-            <div class="section-title"><h2 id="compute-title">Compute</h2><span>One NVIDIA H200</span></div>
-            <div class="compute-table-wrap" tabindex="0" role="region" aria-label="Measured compute, scrollable on narrow screens">
-              <table class="compute-table">
-                <thead><tr><th scope="col">Run</th><th scope="col">Schedule / selected</th><th scope="col">Loop</th><th scope="col">Precompute</th><th scope="col">Peak</th></tr></thead>
-                <tbody><tr><th scope="row">tight-kl</th><td>12,000 / 10,000</td><td>1,411.46 s</td><td>68.55 s</td><td>15,728 MiB</td></tr><tr><th scope="row">main</th><td>2,500 / 1,500</td><td>353.63 s</td><td>45.54 s</td><td>15,363 MiB</td></tr></tbody>
-              </table>
-            </div>
-            <p class="aside"><strong>29.4 min</strong> training loop + <strong>1.9 min</strong> separate precompute. BF16 autocast, FP32 parameters. Two full continuation runs, not total project compute. <a href="/compute.json">Compute record</a>.</p>
-          </section>
-        </div>
-
-        <section class="detail disclosures" aria-label="Method and provenance">
-          <details>
-            <summary>Evaluation and limitations</summary>
-            <div class="details-body">
-              <p>The sealed panel has 48 unseen fictional scenarios, four prompt formats, 768 swapped-question pairs, and 1,536 greedy prompts. <code>main</code> direct / near / extra paired hits: 110 / 40 / 12 out of 256 each. Extra changes more than distractor presence. All seven evaluated checkpoints scored 0/128 on two-line retrieval.</p>
-              <p>These short synthetic English tasks do not establish reliable extraction, factual generation, or general reasoning. Check every output against the source.</p>
-            </div>
-          </details>
-          <details>
-            <summary>Training, model, and provenance</summary>
-            <div class="details-body">
-              <p>The model has 97,573,632 parameters: 12 layers, hidden width 768, 12 heads, SwiGLU 2048, Block AttnRes, tied embeddings, a 16,384-token vocabulary, and a hard 256-token context. The Transformers wrapper ships custom code and disables KV caching.</p>
-              <p>The stage-1 comparison shares budget and optimizer settings, not seeds or selected steps. Continuation used fictional synthetic examples only. Parent weights derive from Anthropic’s <cite>Your thoughts on AI</cite>, public release v1, under CC BY 4.0. No raw participant transcripts are distributed; memorization from parent weights was not separately audited.</p>
-              <p>Release files add only <code>format="pt"</code> safetensors metadata. Original training hashes and release-file hashes are separately recorded in <code>NOTICE.md</code> and <code>SHA256SUMS</code>.</p>
-            </div>
-          </details>
-        </section>
-
-        <nav class="rows artifact-list" aria-label="Evidence and source links">
-          <a class="row" href="https://huggingface.co/MercuriusDream/reasoning_extraction" target="_blank" rel="noopener noreferrer"><span class="row-text"><span class="row-name">Model card &amp; verified usage</span><span class="row-detail">Hugging Face</span></span><span aria-hidden="true">↗</span></a>
-          <a class="row" href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/evaluation.json" target="_blank" rel="noopener noreferrer"><span class="row-text"><span class="row-name">Full blind &amp; retention measurements</span><span class="row-detail">evaluation.json</span></span><span aria-hidden="true">↗</span></a>
-          <a class="row" href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/selection.json" target="_blank" rel="noopener noreferrer"><span class="row-text"><span class="row-name">Development selection record</span><span class="row-detail">selection.json</span></span><span aria-hidden="true">↗</span></a>
-          <a class="row" href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer"><span class="row-text"><span class="row-name">Source/release hashes &amp; modification chain</span><span class="row-detail">NOTICE.md</span></span><span aria-hidden="true">↗</span></a>
-          <a class="row" href="https://github.com/MercuriusDream/extraction" target="_blank" rel="noopener noreferrer"><span class="row-text"><span class="row-name">Website source</span><span class="row-detail">GitHub</span></span><span aria-hidden="true">↗</span></a>
-          <a class="row" href="https://institute.anthropic.com/your-thoughts-on-ai/download/" target="_blank" rel="noopener noreferrer"><span class="row-text"><span class="row-name">Upstream source &amp; license</span><span class="row-detail">CC BY 4.0</span></span><span aria-hidden="true">↗</span></a>
-        </nav>
-      </main>
-
-      <footer class="site-footer"><span class="account-handle">@mercuriusdream</span><a class="chip icp-link" href="https://icp.gov.moe/?keyword=20260535" target="_blank" rel="noopener noreferrer"><span lang="zh-CN">萌ICP备20260535号</span></a></footer>
-    </div>
+    <footer class="site-footer">
+      <span>@mercuriusdream</span>
+      <a href="https://github.com/MercuriusDream/extraction">Website source</a>
+      <a href="https://icp.gov.moe/?keyword=20260535" target="_blank" rel="noopener noreferrer" lang="zh-CN">萌ICP备20260535号</a>
+    </footer>
   </div>
 
-  <script>
-    // Draw a carried title from its position on the home page, then lift the veil.
-    (() => {
-      const root = document.documentElement;
-      let travel = null;
-      try {
-        const note = root.dataset.carry?.split(',').map(Number);
-        const title = note?.every(Number.isFinite) && document.querySelector('h1');
-        const lines = (el) => { const range = document.createRange(); range.selectNodeContents(el); return range.getClientRects(); };
-        const own = title ? lines(title) : [];
-        if (own.length === 1) {
-          const style = getComputedStyle(title);
-          const layer = document.createElement('div'); layer.id = 'carried-title'; layer.setAttribute('aria-hidden', 'true'); document.body.append(layer);
-          const draw = (at, size, weight) => {
-            const copy = document.createElement('span'); copy.textContent = title.textContent;
-            for (const property of ['font-family', 'font-size', 'font-weight', 'font-style', 'font-stretch', 'font-optical-sizing', 'font-feature-settings', 'font-variation-settings', 'font-kerning', 'line-height', 'letter-spacing', 'word-spacing', 'text-rendering', '-webkit-font-smoothing', 'color']) copy.style.setProperty(property, style.getPropertyValue(property));
-            if (size) Object.assign(copy.style, { fontSize: `${size}px`, fontWeight: weight });
-            layer.append(copy);
-            const box = copy.getBoundingClientRect(); const ink = lines(copy)[0];
-            const [x, y] = [at[0] - (ink.left - box.left), at[1] - (ink.top - box.top)];
-            const [left, top] = [x, y].map((n) => Math.floor(n * devicePixelRatio) / devicePixelRatio);
-            Object.assign(copy.style, { left: `${left}px`, top: `${top}px`, padding: `${y - top}px 0 0 ${x - left}px`, transformOrigin: `${at[0] - left}px ${at[1] - top}px` });
-            return { copy, height: ink.height };
-          };
-          const to = own[0]; const before = draw(note, note[2], note[3]); const after = draw([to.left, to.top]);
-          const k = after.height / before.height; const [x, y] = [to.left - note[0], to.top - note[1]];
-          const start = `translate(${-x}px, ${-y}px) scale(${1 / k})`;
-          Object.assign(after.copy.style, { transform: start, opacity: '0' });
-          const land = () => { if (!layer.isConnected) return; layer.remove(); root.removeAttribute('data-carry'); };
-          travel = () => {
-            try {
-              const pace = getComputedStyle(root); const veil = pace.getPropertyValue('--dur-veil').trim();
-              const timing = { duration: parseFloat(veil) * (veil.endsWith('ms') ? 1 : 1000), easing: pace.getPropertyValue('--ease-morph').trim(), fill: 'both' };
-              const moving = [
-                before.copy.animate({ transform: ['none', `translate(${x}px, ${y}px) scale(${k})`], opacity: [1, 0] }, timing),
-                after.copy.animate({ transform: [start, 'none'], opacity: [0, 1] }, timing),
-              ];
-              Promise.all(moving.map((animation) => animation.finished)).then(land, land);
-            } catch { land(); }
-          };
-        } else root.removeAttribute('data-carry');
-      } catch {
-        document.getElementById('carried-title')?.remove(); root.removeAttribute('data-carry');
-      }
-      requestAnimationFrame(() => requestAnimationFrame(() => { root.removeAttribute('data-veil'); travel?.(); }));
-    })();
-  </script>
   <script type="module" src="/site.js"></script>
 </body>
 </html>
