@@ -7,7 +7,7 @@ export default defineConfig({
   fullyParallel: false,
   reporter: 'list',
   use: {
-    baseURL: 'http://127.0.0.1:8765',
+    baseURL: process.env.EXTRACTION_TEST_URL ?? 'http://127.0.0.1:8765',
     channel: 'chrome',
     headless: true,
     viewport: { width: 390, height: 844 },

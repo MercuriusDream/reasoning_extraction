@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 
+const BASE_URL = process.env.EXTRACTION_TEST_URL ?? 'http://127.0.0.1:8765';
+
 const expected = {
   paired: { tab: 'All pairs', main: '21.09% 162/768', base: '0.00% 0/768', unit: '768 pairs' },
   reworded: { tab: 'Reworded', main: '20.83% 120/576', base: '0.00% 0/576', unit: '576 reworded pairs' },
@@ -92,7 +94,7 @@ test('the task moves the source highlight and target, with a working no-JS basel
 test('no JavaScript leaves all essential results and both targets readable', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
-  await page.goto('http://127.0.0.1:8765/');
+  await page.goto(`${BASE_URL}/`);
   await expect(page.locator('h1')).toBeVisible();
   await expect(page.locator('.bar-row')).toHaveCount(5);
   await expect(page.locator('.metric-tabs')).toBeHidden();
