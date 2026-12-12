@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "scope": "The two full synthetic-continuation runs leading to the released main checkpoint. Not total project compute.",
+  "device": "NVIDIA H200",
+  "precision": {
+    "parameters": "float32",
+    "autocast": "bfloat16"
+  },
+  "stages": [
+    {
+      "revision": "tight-kl",
+      "run": "v6-varied-rep1-pin-ad2",
+      "scheduled_steps": 12000,
+      "selected_step": 10000,
+      "training_loop_seconds": 1411.46,
+      "reference_precompute_seconds": 68.55,
+      "peak_pytorch_allocation_mib": 15728,
+      "supervised_target_tokens": 10800193,
+      "kl_scored_target_tokens": 14850714
+    },
+    {
+      "revision": "main",
+      "run": "v7-varied-rep1-cool-tight",
+      "scheduled_steps": 2500,
+      "selected_step": 1500,
+      "training_loop_seconds": 353.63,
+      "reference_precompute_seconds": 45.54,
+      "peak_pytorch_allocation_mib": 15363,
+      "supervised_target_tokens": 2247734,
+      "kl_scored_target_tokens": 3092959
+    }
+  ],
+  "combined": {
+    "training_loop_seconds": 1765.09,
+    "reference_precompute_seconds": 114.09
+  },
+  "included": "Full scheduled runs, periodic development evaluations, and updates beyond the selected checkpoint steps.",
+  "excluded": "Parent training, other experiments, environment setup, final offline evaluation, FLOPs, energy, monetary cost, and total project GPU-hours.",
+  "accounting_note": "Supervised and KL-scored target-token categories are not total processed tokens and must not be interpreted as FLOPs."
+}
