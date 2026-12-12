@@ -25,12 +25,11 @@
   <link rel="preload" href="/fonts/zen-kaku-gothic-new-kirigumo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <script>
-    // Arriving from the home page, whose row has grown into this plane: start as the bare plane.
+    // Arrive under the home page's plane unless the reader asked for reduced motion.
     try {
       const arriving = performance.getEntriesByType('navigation')[0]?.type === 'navigate';
-      if (arriving && new URL(document.referrer).origin === 'https://mercuriusdream.com') document.documentElement.dataset.veil = '';
+      if (arriving && !matchMedia('(prefers-reduced-motion: reduce)').matches && new URL(document.referrer).origin === 'https://mercuriusdream.com') document.documentElement.dataset.veil = '';
     } catch {}
-    // The row's title may come too, in the address's fragment. It is carried only with motion.
     try {
       const title = /^#title=(-?[\d.]+),(-?[\d.]+),([\d.]+),(\d+)$/.exec(location.hash);
       if (title) {
@@ -46,264 +45,169 @@
   <div class="app">
     <div class="stage">
       <header class="top" aria-label="Site links">
-        <a class="chip home-link" href="https://mercuriusdream.com/" aria-label="霧雲 — back to mercuriusdream.com">
+        <a class="chip icon home-link" href="https://mercuriusdream.com/" aria-label="霧雲 — back to mercuriusdream.com">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
-          <span lang="ja">霧雲</span>
+          <span class="visually-hidden" lang="ja">霧雲</span>
         </a>
         <nav class="top-links" aria-label="Release links">
           <a class="chip" href="https://huggingface.co/MercuriusDream/reasoning_extraction" target="_blank" rel="noopener noreferrer">Model card <span aria-hidden="true">↗</span></a>
-          <a class="chip" href="https://github.com/MercuriusDream/extraction" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a>
+          <a class="chip" href="https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/model.safetensors?download=true">Download main <span aria-hidden="true">↓</span></a>
         </nav>
       </header>
 
-      <main id="main">
-        <section class="hero" aria-labelledby="page-title">
-          <div class="hero-copy">
-            <p class="eyebrow">OPEN MODEL STUDY <span>·</span> DIRECT, NON-COT</p>
-            <h1 id="page-title">reasoning_extraction</h1>
-            <p class="lede">Can a small model quote a different sentence when only the question changes?</p>
-            <p class="intro">A controlled continuation study of a 97.6M-parameter English interview decoder. The selected checkpoint learns some transfer to unfamiliar prompt wording—and just as clearly shows where that transfer breaks.</p>
-            <div class="actions">
-              <a class="button primary" href="https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/model.safetensors?download=true">Download main <span>~390 MB</span></a>
-              <a class="button" href="#checkpoints">Compare five checkpoints</a>
+      <main class="column" id="main">
+        <header class="title-block">
+          <h1>reasoning_extraction</h1>
+          <p>Can a 97.6M-parameter model quote different sentences from the same passage when only the question changes?</p>
+        </header>
+
+        <section class="results" aria-labelledby="scores-title">
+          <div class="chart-head">
+            <h2 id="scores-title">Sealed blind results</h2>
+            <div class="tabs metric-tabs" role="tablist" aria-label="Metric" hidden>
+              <span class="tabs-plane morph-fill" aria-hidden="true" hidden></span>
+              <button type="button" role="tab" id="tab-paired" class="tab" data-view="paired" aria-selected="true" aria-controls="metric-panel" tabindex="0">All pairs</button>
+              <button type="button" role="tab" id="tab-reworded" class="tab" data-view="reworded" aria-selected="false" aria-controls="metric-panel" tabindex="-1">Reworded</button>
+              <button type="button" role="tab" id="tab-plain" class="tab" data-view="plain" aria-selected="false" aria-controls="metric-panel" tabindex="-1">Plain</button>
+              <button type="button" role="tab" id="tab-loss" class="tab" data-view="loss" aria-selected="false" aria-controls="metric-panel" tabindex="-1">Loss Δ</button>
             </div>
-            <ul class="facts" aria-label="Model facts">
-              <li><strong>97,573,632</strong><span>parameters</span></li>
-              <li><strong>256</strong><span>token context</span></li>
-              <li><strong>FP32</strong><span>released tensors</span></li>
-              <li><strong>CC BY 4.0</strong><span>open license</span></li>
-            </ul>
+            <p class="scale-note"><span id="metric-unit">0–40% scale</span><span id="metric-denominator">768 pairs</span></p>
           </div>
 
-          <aside class="headline-result" aria-label="Headline blind result">
-            <p class="result-kicker">SEALED BLIND PANEL</p>
-            <p class="big-score"><span>0.00%</span><span class="score-arrow" aria-hidden="true">→</span><strong>21.09%</strong></p>
-            <p class="score-caption"><code>base</code> 0/768 <span aria-hidden="true">→</span> <code>main</code> 162/768 paired exact</p>
-            <div class="result-rule"></div>
-            <p>Both swapped questions must return their respective target sentence verbatim. Selection was frozen on separate development data before this panel ran.</p>
-            <p class="warning"><strong>Not solved.</strong> <code>main</code> still returns identical outputs for 440/768 pairs (57.29%).</p>
-          </aside>
+          <div role="tabpanel" id="metric-panel" aria-labelledby="tab-paired">
+            <figure class="chart" aria-labelledby="scores-title metric-caption">
+              <div class="axis" aria-hidden="true">
+                <span style="--at:0">0%</span><span style="--at:.25">10%</span><span style="--at:.5">20%</span><span style="--at:.75">30%</span><span style="--at:1">40%</span>
+              </div>
+              <div class="plot">
+                <div class="gridlines" aria-hidden="true"><span style="--at:0"></span><span style="--at:.25"></span><span style="--at:.5"></span><span style="--at:.75"></span><span style="--at:1"></span></div>
+                <ol class="bars">
+                  <li class="bar-row" data-revision="base" data-paired="0" data-reworded="0" data-plain="0" data-loss="0" style="--series:var(--series-base);--share:0">
+                    <span class="bar-model">base <small>reference</small></span>
+                    <span class="bar-track"><span class="bar-fill morph-fill" aria-hidden="true"></span></span>
+                    <span class="bar-value">0.00% <small>0/768</small></span>
+                  </li>
+                  <li class="bar-row" data-revision="plain-control" data-paired="37" data-reworded="0" data-plain="37" data-loss="0.0600" style="--series:var(--series-plain);--share:.1205">
+                    <span class="bar-model">plain-control <small>control</small></span>
+                    <span class="bar-track"><span class="bar-fill morph-fill" aria-hidden="true"></span></span>
+                    <span class="bar-value">4.82% <small>37/768</small></span>
+                  </li>
+                  <li class="bar-row" data-revision="tight-kl" data-paired="174" data-reworded="129" data-plain="45" data-loss="0.0808" style="--series:var(--series-tight);--share:.56625">
+                    <span class="bar-model">tight-kl <small>stage 1</small></span>
+                    <span class="bar-track"><span class="bar-fill morph-fill" aria-hidden="true"></span></span>
+                    <span class="bar-value">22.66% <small>174/768</small></span>
+                  </li>
+                  <li class="bar-row" data-revision="main" data-paired="162" data-reworded="120" data-plain="42" data-loss="0.0721" style="--series:var(--series-main);--share:.52725">
+                    <span class="bar-model">main <small>dev-selected</small></span>
+                    <span class="bar-track"><span class="bar-fill morph-fill" aria-hidden="true"></span></span>
+                    <span class="bar-value">21.09% <small>162/768</small></span>
+                  </li>
+                  <li class="bar-row" data-revision="unpinned-rep1" data-paired="264" data-reworded="196" data-plain="68" data-loss="0.3565" style="--series:var(--series-unpinned);--share:.8595">
+                    <span class="bar-model">unpinned-rep1 <small>ineligible</small></span>
+                    <span class="bar-track"><span class="bar-fill morph-fill" aria-hidden="true"></span></span>
+                    <span class="bar-value">34.38% <small>264/768</small></span>
+                  </li>
+                </ol>
+              </div>
+              <figcaption id="metric-caption">Paired exact: both swapped questions must return their exact target sentence. <code>unpinned-rep1</code> leads this blind metric but failed the development gate.</figcaption>
+            </figure>
+          </div>
+          <p class="result-note"><strong><code>main</code> was selected on separate development data before blind evaluation.</strong> It still returned identical outputs on 440/768 pairs (57.29%). This is a controlled extraction study, not general reasoning.</p>
         </section>
 
-        <section class="section task-section" aria-labelledby="task-title">
-          <div class="section-heading">
-            <p class="section-index">01 / THE TASK</p>
-            <h2 id="task-title">Same passage. Different evidence.</h2>
-            <p>The question—not a new passage—should determine the quote.</p>
+        <section class="detail" aria-labelledby="all-title">
+          <div class="section-title"><h2 id="all-title">All scores</h2><span>Five revisions · FP32 · ~390 MB each</span></div>
+          <div class="score-table-wrap" tabindex="0" role="region" aria-label="Checkpoint results, scrollable on narrow screens">
+            <table class="score-table">
+              <thead><tr><th scope="col">Revision</th><th scope="col">All /768</th><th scope="col">Reworded /576</th><th scope="col">Plain /192</th><th scope="col">Loss Δ</th><th scope="col">Gate</th><th scope="col">Files</th></tr></thead>
+              <tbody>
+                <tr id="row-main"><th scope="row"><span class="swatch" style="--series:var(--series-main)"></span>main<small>dev-selected · two stages · step 1,500</small></th><td>162 <span>21.09%</span></td><td>120 <span>20.83%</span></td><td>42 <span>21.88%</span></td><td>+0.0721</td><td>Pass</td><td class="file-links"><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/model.safetensors?download=true">Weights</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/main" target="_blank" rel="noopener noreferrer">↗</a></td></tr>
+                <tr id="row-base"><th scope="row"><span class="swatch" style="--series:var(--series-base)"></span>base<small>parent DPO reference</small></th><td>0 <span>0.00%</span></td><td>0 <span>0.00%</span></td><td>0 <span>0.00%</span></td><td>reference</td><td>—</td><td class="file-links"><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/base/model.safetensors?download=true">Weights</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/base/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/base" target="_blank" rel="noopener noreferrer">↗</a></td></tr>
+                <tr id="row-tight-kl"><th scope="row"><span class="swatch" style="--series:var(--series-tight)"></span>tight-kl<small>stage 1 varied · step 10,000</small></th><td>174 <span>22.66%</span></td><td>129 <span>22.40%</span></td><td>45 <span>23.44%</span></td><td>+0.0808</td><td>Pass</td><td class="file-links"><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/tight-kl/model.safetensors?download=true">Weights</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/tight-kl/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/tight-kl" target="_blank" rel="noopener noreferrer">↗</a></td></tr>
+                <tr id="row-plain-control"><th scope="row"><span class="swatch" style="--series:var(--series-plain)"></span>plain-control<small>stage 1 plain-only · step 12,000</small></th><td>37 <span>4.82%</span></td><td>0 <span>0.00%</span></td><td>37 <span>19.27%</span></td><td>+0.0600</td><td>Pass</td><td class="file-links"><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/plain-control/model.safetensors?download=true">Weights</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/plain-control/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/plain-control" target="_blank" rel="noopener noreferrer">↗</a></td></tr>
+                <tr id="row-unpinned-rep1"><th scope="row"><span class="swatch" style="--series:var(--series-unpinned)"></span>unpinned-rep1<small>unpinned · step 6,000</small></th><td>264 <span>34.38%</span></td><td>196 <span>34.03%</span></td><td>68 <span>35.42%</span></td><td>+0.3565</td><td>Fail</td><td class="file-links"><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/unpinned-rep1/model.safetensors?download=true">Weights</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/unpinned-rep1/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/unpinned-rep1" target="_blank" rel="noopener noreferrer">↗</a></td></tr>
+              </tbody>
+            </table>
           </div>
-          <div class="task-demo">
+          <p class="aside">Loss Δ is held-out participant cross-entropy drift from <code>base</code>, in nats/token; lower is better. Gate limits: development language KL ≤ 0.15, plain summary KL ≤ 0.30.</p>
+        </section>
+
+        <section class="detail" aria-labelledby="task-title">
+          <div class="section-title"><h2 id="task-title">The task</h2><span>Same source · different target</span></div>
+          <div class="tabs task-tabs" role="tablist" aria-label="Question" hidden>
+            <span class="tabs-plane morph-fill" aria-hidden="true" hidden></span>
+            <button type="button" role="tab" id="tab-testing" class="tab" data-question="testing" aria-selected="true" aria-controls="task-panel" tabindex="0">Testing</button>
+            <button type="button" role="tab" id="tab-friday" class="tab" data-question="friday" aria-selected="false" aria-controls="task-panel" tabindex="-1">Friday</button>
+          </div>
+          <div class="task-panel" id="task-panel" role="tabpanel" aria-labelledby="tab-testing">
+            <div class="task-question"><span>Question</span><p id="question-text">What did the participant say about testing?</p></div>
             <div class="source-passage">
-              <span class="demo-label">SOURCE</span>
-              <p>We added automated tests after a bad release.<br>Reviews still take most of Friday.</p>
+              <span class="source-label">SOURCE</span>
+              <span class="source-highlight morph-fill" aria-hidden="true" hidden></span>
+              <p><span class="sentence" data-sentence="testing">We added automated tests after a bad release.</span> <span class="sentence" data-sentence="friday">Reviews still take most of Friday.</span></p>
             </div>
-            <div class="question-grid">
-              <article class="question-card">
-                <span class="demo-label">QUESTION A · TESTING</span>
-                <h3>What did the participant say about testing?</h3>
-                <p class="target"><span>Target</span> We added automated tests after a bad release.</p>
-              </article>
-              <article class="question-card">
-                <span class="demo-label">QUESTION B · FRIDAY</span>
-                <h3>What did the participant say about Friday?</h3>
-                <p class="target"><span>Target</span> Reviews still take most of Friday.</p>
-              </article>
+            <div class="targets">
+              <p class="task-target" data-target="testing"><span>Target</span> We added automated tests after a bad release.</p>
+              <p class="task-target" data-target="friday"><span>Target</span> Reviews still take most of Friday.</p>
             </div>
           </div>
-          <p class="note">Task illustration, not a pair of claimed generations. The Friday target is also the verified greedy <code>main</code> example in the model card.</p>
+          <p class="aside">Illustrative targets, not a pair of claimed generations. The Friday target is the verified greedy <code>main</code> example in the model card.</p>
         </section>
 
-        <section class="section" id="checkpoints" aria-labelledby="checkpoints-title">
-          <div class="section-heading split-heading">
-            <div>
-              <p class="section-index">02 / OPEN CHECKPOINTS</p>
-              <h2 id="checkpoints-title">Results without the victory lap.</h2>
+        <div class="paired-details">
+          <section class="detail" aria-labelledby="retention-title">
+            <div class="section-title"><h2 id="retention-title">Retention</h2><span>base → main</span></div>
+            <dl class="compact-list">
+              <div><dt>Participant loss</dt><dd>4.1896 → 4.2617 <small>+0.0721</small></dd></div>
+              <div><dt>Grounding top-1</dt><dd>128/128 → 125/128</dd></div>
+              <div><dt>Plain strict evidence</dt><dd>66/128 → 26/128</dd></div>
+              <div><dt>Reworded strict evidence</dt><dd>0/128 → 22/128</dd></div>
+              <div><dt>Reworded third-person summaries</dt><dd>128/128 → 51/128</dd></div>
+            </dl>
+            <p class="aside">Participant loss covers 143,773 held-out tokens. Strict evidence is a normally terminated, verbatim 6–18-word span.</p>
+          </section>
+
+          <section class="detail" id="compute" aria-labelledby="compute-title">
+            <div class="section-title"><h2 id="compute-title">Compute</h2><span>One NVIDIA H200</span></div>
+            <div class="compute-table-wrap" tabindex="0" role="region" aria-label="Measured compute, scrollable on narrow screens">
+              <table class="compute-table">
+                <thead><tr><th scope="col">Run</th><th scope="col">Schedule / selected</th><th scope="col">Loop</th><th scope="col">Precompute</th><th scope="col">Peak</th></tr></thead>
+                <tbody><tr><th scope="row">tight-kl</th><td>12,000 / 10,000</td><td>1,411.46 s</td><td>68.55 s</td><td>15,728 MiB</td></tr><tr><th scope="row">main</th><td>2,500 / 1,500</td><td>353.63 s</td><td>45.54 s</td><td>15,363 MiB</td></tr></tbody>
+              </table>
             </div>
-            <p>Five revisions, one repository. Every download is a full FP32 safetensors checkpoint.</p>
-          </div>
+            <p class="aside"><strong>29.4 min</strong> training loop + <strong>1.9 min</strong> separate precompute. BF16 autocast, FP32 parameters. Two full continuation runs, not total project compute. <a href="/compute.json">Compute record</a>.</p>
+          </section>
+        </div>
 
-          <ol class="checkpoint-list">
-            <li class="checkpoint selected">
-              <div class="checkpoint-heading">
-                <div><h3>main</h3><p>Dev-selected primary · pinned, two stages</p></div>
-                <span class="status">SELECTED</span>
-              </div>
-              <div class="checkpoint-measurements">
-                <p class="checkpoint-score"><strong>21.09%</strong><span>162/768 paired exact</span></p>
-                <dl><div><dt>Reworded</dt><dd>120/576</dd></div><div><dt>Participant loss Δ</dt><dd>+0.0721</dd></div><div><dt>Dev gate</dt><dd>Pass</dd></div></dl>
-              </div>
-              <div class="bar" aria-hidden="true"><span style="--score:21.09"></span></div>
-              <div class="checkpoint-links"><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/model.safetensors?download=true">model.safetensors</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA-256</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/main" target="_blank" rel="noopener noreferrer">Files ↗</a></div>
-            </li>
-
-            <li class="checkpoint">
-              <div class="checkpoint-heading">
-                <div><h3>base</h3><p>Parent DPO reference</p></div>
-                <span class="status quiet">REFERENCE</span>
-              </div>
-              <div class="checkpoint-measurements">
-                <p class="checkpoint-score"><strong>0.00%</strong><span>0/768 paired exact</span></p>
-                <dl><div><dt>Reworded</dt><dd>0/576</dd></div><div><dt>Participant loss Δ</dt><dd>reference</dd></div><div><dt>Dev gate</dt><dd>—</dd></div></dl>
-              </div>
-              <div class="bar empty" aria-hidden="true"><span style="--score:0"></span></div>
-              <div class="checkpoint-links"><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/base/model.safetensors?download=true">model.safetensors</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/base/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA-256</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/base" target="_blank" rel="noopener noreferrer">Files ↗</a></div>
-            </li>
-
-            <li class="checkpoint">
-              <div class="checkpoint-heading">
-                <div><h3>tight-kl</h3><p>Stage-1 varied wording · direct match to plain-control</p></div>
-                <span class="status quiet">ELIGIBLE</span>
-              </div>
-              <div class="checkpoint-measurements">
-                <p class="checkpoint-score"><strong>22.66%</strong><span>174/768 paired exact</span></p>
-                <dl><div><dt>Reworded</dt><dd>129/576</dd></div><div><dt>Participant loss Δ</dt><dd>+0.0808</dd></div><div><dt>Dev gate</dt><dd>Pass</dd></div></dl>
-              </div>
-              <div class="bar" aria-hidden="true"><span style="--score:22.66"></span></div>
-              <div class="checkpoint-links"><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/tight-kl/model.safetensors?download=true">model.safetensors</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/tight-kl/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA-256</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/tight-kl" target="_blank" rel="noopener noreferrer">Files ↗</a></div>
-            </li>
-
-            <li class="checkpoint">
-              <div class="checkpoint-heading">
-                <div><h3>plain-control</h3><p>Matched plain-only training control</p></div>
-                <span class="status quiet">CONTROL</span>
-              </div>
-              <div class="checkpoint-measurements">
-                <p class="checkpoint-score"><strong>4.82%</strong><span>37/768 paired exact</span></p>
-                <dl><div><dt>Reworded</dt><dd>0/576</dd></div><div><dt>Participant loss Δ</dt><dd>+0.0600</dd></div><div><dt>Dev gate</dt><dd>Pass</dd></div></dl>
-              </div>
-              <div class="bar" aria-hidden="true"><span style="--score:4.82"></span></div>
-              <div class="checkpoint-links"><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/plain-control/model.safetensors?download=true">model.safetensors</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/plain-control/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA-256</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/plain-control" target="_blank" rel="noopener noreferrer">Files ↗</a></div>
-            </li>
-
-            <li class="checkpoint">
-              <div class="checkpoint-heading">
-                <div><h3>unpinned-rep1</h3><p>Higher blind score, higher drift · unpinned embeddings</p></div>
-                <span class="status warning-text">INELIGIBLE</span>
-              </div>
-              <div class="checkpoint-measurements">
-                <p class="checkpoint-score"><strong>34.38%</strong><span>264/768 paired exact</span></p>
-                <dl><div><dt>Reworded</dt><dd>196/576</dd></div><div><dt>Participant loss Δ</dt><dd>+0.3565</dd></div><div><dt>Dev gate</dt><dd>Fail</dd></div></dl>
-              </div>
-              <div class="bar muted-bar" aria-hidden="true"><span style="--score:34.38"></span></div>
-              <div class="checkpoint-links"><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/unpinned-rep1/model.safetensors?download=true">model.safetensors</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/unpinned-rep1/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA-256</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/unpinned-rep1" target="_blank" rel="noopener noreferrer">Files ↗</a></div>
-            </li>
-          </ol>
-          <p class="note"><code>main</code> is primary because it was selected on disjoint development data before blind evaluation—not because it topped this table. The higher-scoring unpinned run failed the development language-KL gate (0.1927 &gt; 0.15).</p>
-        </section>
-
-        <section class="section" aria-labelledby="evidence-title">
-          <div class="section-heading">
-            <p class="section-index">03 / WHAT THE COMPARISONS SAY</p>
-            <h2 id="evidence-title">Transfer is real. So is the cost.</h2>
-          </div>
-          <div class="evidence-grid">
-            <article class="evidence-block">
-              <p class="block-label">MATCHED STAGE-1 CONTROL</p>
-              <h3>Varied wording matters.</h3>
-              <p class="comparison-number">129 <span>vs</span> 0</p>
-              <p class="comparison-caption">reworded paired exact, out of 576</p>
-              <div class="mini-comparison" aria-label="Reworded paired exact: tight-kl 129 of 576, plain-control 0 of 576">
-                <div><span>tight-kl</span><div class="bar"><span style="--score:22.4"></span></div><strong>129</strong></div>
-                <div><span>plain-control</span><div class="bar empty"><span style="--score:0"></span></div><strong>0</strong></div>
-              </div>
-              <p>The runs share the stage-1 budget and optimizer settings, but not their seed or selected step. This supports a wording-transfer interpretation; it does not isolate every possible cause.</p>
-              <p class="small">Plain-format pairs: <code>tight-kl</code> 45/192; <code>plain-control</code> 37/192.</p>
-            </article>
-
-            <article class="evidence-block">
-              <p class="block-label">RETENTION REPLAY · BASE → MAIN</p>
-              <h3>Old behavior moves.</h3>
-              <dl class="retention-list">
-                <div><dt>Participant loss</dt><dd>4.1896 → 4.2617 <span>+0.0721 nats/token</span></dd></div>
-                <div><dt>Grounding top-1</dt><dd>128/128 → 125/128</dd></div>
-                <div><dt>Plain strict evidence</dt><dd>66/128 → 26/128</dd></div>
-                <div><dt>Reworded strict evidence</dt><dd>0/128 → 22/128</dd></div>
-                <div><dt>Reworded third-person summaries</dt><dd>128/128 → 51/128</dd></div>
-              </dl>
-              <p class="small">Participant loss covers 143,773 held-out tokens. Strict evidence means a normally terminated, verbatim 6–18-word span.</p>
-            </article>
-          </div>
-        </section>
-
-        <section class="section limits-section" aria-labelledby="limits-title">
-          <div class="section-heading">
-            <p class="section-index">04 / FAILURE BOUNDARIES</p>
-            <h2 id="limits-title">Do not read this as general reasoning.</h2>
-          </div>
-          <ul class="limit-grid">
-            <li><strong>440/768</strong><span>swapped-question pairs still produce identical outputs on <code>main</code>.</span></li>
-            <li><strong>12/256</strong><span>paired exact on the three-sentence <code>extra</code> panel, which also changes more than distractor presence.</span></li>
-            <li><strong>0/128</strong><span>two-line retrieval successes across all seven evaluated checkpoints.</span></li>
-          </ul>
-          <p class="limit-copy">These are short, synthetic English tasks. They do not establish reliable evidence extraction, factual generation, or general reasoning. Outputs can select the wrong sentence or fabricate text; check them against the source.</p>
-        </section>
-
-        <section class="section" id="compute" aria-labelledby="compute-title">
-          <div class="section-heading split-heading">
-            <div>
-              <p class="section-index">05 / MEASURED COMPUTE</p>
-              <h2 id="compute-title">Two runs. Scoped numbers.</h2>
-            </div>
-            <p>One NVIDIA H200 · BF16 autocast · FP32 parameters</p>
-          </div>
-          <div class="compute-grid">
-            <article class="compute-card">
-              <div class="compute-title"><h3>Stage 1</h3><code>tight-kl</code></div>
-              <p>12,000-step schedule · selected step 10,000</p>
-              <dl><div><dt>Training loop</dt><dd>1,411.46 s</dd></div><div><dt>Reference precompute</dt><dd>68.55 s</dd></div><div><dt>Peak allocation</dt><dd>15,728 MiB</dd></div></dl>
-            </article>
-            <article class="compute-card">
-              <div class="compute-title"><h3>Stage 2</h3><code>main</code></div>
-              <p>2,500-step schedule · selected step 1,500</p>
-              <dl><div><dt>Training loop</dt><dd>353.63 s</dd></div><div><dt>Reference precompute</dt><dd>45.54 s</dd></div><div><dt>Peak allocation</dt><dd>15,363 MiB</dd></div></dl>
-            </article>
-          </div>
-          <p class="compute-total"><strong>29.4 min</strong> combined training-loop time <span>+</span> <strong>1.9 min</strong> separate reference precompute.</p>
-          <p class="note">These full-run measurements include periodic development evaluations and steps beyond the selected checkpoints. They exclude parent training, other experiments, setup, and final offline evaluation. They are not total project GPU-hours. No FLOPs, energy, or dollar cost was measured. <a href="/compute.json">Machine-readable compute record</a>.</p>
-          <details class="method-details">
-            <summary>Training and token accounting</summary>
+        <section class="detail disclosures" aria-label="Method and provenance">
+          <details>
+            <summary>Evaluation and limitations</summary>
             <div class="details-body">
-              <p>Both stages use 24 opposing synthetic pairs and 32 retention anchors per update, first-divergence margin loss, early-token cross-entropy weighting, KL anchors, and decoupled L2-SP pull. Stage 1 pins embeddings to the parent; stage 2 cools down from stage 1’s selected checkpoint.</p>
-              <ul class="token-list">
-                <li><span>Stage 1 supervised targets</span><strong>10,800,193 tokens</strong></li>
-                <li><span>Stage 1 KL-scored targets</span><strong>14,850,714 tokens</strong></li>
-                <li><span>Stage 2 supervised targets</span><strong>2,247,734 tokens</strong></li>
-                <li><span>Stage 2 KL-scored targets</span><strong>3,092,959 tokens</strong></li>
-              </ul>
-              <p class="small">These accounting categories are not total processed tokens and should not be added as if they were FLOPs.</p>
+              <p>The sealed panel has 48 unseen fictional scenarios, four prompt formats, 768 swapped-question pairs, and 1,536 greedy prompts. <code>main</code> direct / near / extra paired hits: 110 / 40 / 12 out of 256 each. Extra changes more than distractor presence. All seven evaluated checkpoints scored 0/128 on two-line retrieval.</p>
+              <p>These short synthetic English tasks do not establish reliable extraction, factual generation, or general reasoning. Check every output against the source.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Training, model, and provenance</summary>
+            <div class="details-body">
+              <p>The model has 97,573,632 parameters: 12 layers, hidden width 768, 12 heads, SwiGLU 2048, Block AttnRes, tied embeddings, a 16,384-token vocabulary, and a hard 256-token context. The Transformers wrapper ships custom code and disables KV caching.</p>
+              <p>The stage-1 comparison shares budget and optimizer settings, not seeds or selected steps. Continuation used fictional synthetic examples only. Parent weights derive from Anthropic’s <cite>Your thoughts on AI</cite>, public release v1, under CC BY 4.0. No raw participant transcripts are distributed; memorization from parent weights was not separately audited.</p>
+              <p>Release files add only <code>format="pt"</code> safetensors metadata. Original training hashes and release-file hashes are separately recorded in <code>NOTICE.md</code> and <code>SHA256SUMS</code>.</p>
             </div>
           </details>
         </section>
 
-        <section class="section" aria-labelledby="method-title">
-          <div class="section-heading">
-            <p class="section-index">06 / METHOD &amp; ARTIFACTS</p>
-            <h2 id="method-title">Inspect the evidence, not the adjectives.</h2>
-          </div>
-          <div class="method-grid">
-            <div class="method-copy">
-              <p>The blind panel contains 48 unseen fictional scenarios, four prompt formats, 768 swapped-question pairs, and 1,536 greedy prompts. <code>main</code> was frozen under development eligibility gates before that panel ran.</p>
-              <p>The released model is a 12-layer decoder with hidden width 768, 12 heads, SwiGLU 2048, Block AttnRes, tied embeddings, a 16,384-token vocabulary, and a hard 256-token context. The Transformers wrapper disables KV caching and ships custom code.</p>
-            </div>
-            <nav class="artifact-list" aria-label="Evidence downloads">
-              <a href="https://huggingface.co/MercuriusDream/reasoning_extraction" target="_blank" rel="noopener noreferrer"><span>Concise model card &amp; verified usage</span><strong>Hugging Face ↗</strong></a>
-              <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/evaluation.json" target="_blank" rel="noopener noreferrer"><span>Full blind &amp; retention measurements</span><strong>evaluation.json ↗</strong></a>
-              <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/selection.json" target="_blank" rel="noopener noreferrer"><span>Development selection record</span><strong>selection.json ↗</strong></a>
-              <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer"><span>Source/release hashes &amp; modification chain</span><strong>NOTICE.md ↗</strong></a>
-              <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/SHA256SUMS" target="_blank" rel="noopener noreferrer"><span>Release-file integrity manifest</span><strong>SHA256SUMS ↗</strong></a>
-            </nav>
-          </div>
-          <div class="provenance">
-            <p><strong>Provenance.</strong> The parent derives from Anthropic’s <cite>Your thoughts on AI</cite>, public release v1, under CC BY 4.0. Continuation used fictional synthetic examples only. No raw participant transcripts are distributed; memorization from parent weights was not separately audited. This is an independent derivative with no upstream endorsement.</p>
-            <a href="https://institute.anthropic.com/your-thoughts-on-ai/download/" target="_blank" rel="noopener noreferrer">Upstream source &amp; license ↗</a>
-          </div>
-        </section>
+        <nav class="rows artifact-list" aria-label="Evidence and source links">
+          <a class="row" href="https://huggingface.co/MercuriusDream/reasoning_extraction" target="_blank" rel="noopener noreferrer"><span class="row-text"><span class="row-name">Model card &amp; verified usage</span><span class="row-detail">Hugging Face</span></span><span aria-hidden="true">↗</span></a>
+          <a class="row" href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/evaluation.json" target="_blank" rel="noopener noreferrer"><span class="row-text"><span class="row-name">Full blind &amp; retention measurements</span><span class="row-detail">evaluation.json</span></span><span aria-hidden="true">↗</span></a>
+          <a class="row" href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/selection.json" target="_blank" rel="noopener noreferrer"><span class="row-text"><span class="row-name">Development selection record</span><span class="row-detail">selection.json</span></span><span aria-hidden="true">↗</span></a>
+          <a class="row" href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer"><span class="row-text"><span class="row-name">Source/release hashes &amp; modification chain</span><span class="row-detail">NOTICE.md</span></span><span aria-hidden="true">↗</span></a>
+          <a class="row" href="https://github.com/MercuriusDream/extraction" target="_blank" rel="noopener noreferrer"><span class="row-text"><span class="row-name">Website source</span><span class="row-detail">GitHub</span></span><span aria-hidden="true">↗</span></a>
+          <a class="row" href="https://institute.anthropic.com/your-thoughts-on-ai/download/" target="_blank" rel="noopener noreferrer"><span class="row-text"><span class="row-name">Upstream source &amp; license</span><span class="row-detail">CC BY 4.0</span></span><span aria-hidden="true">↗</span></a>
+        </nav>
       </main>
 
-      <footer class="site-footer">
-        <span class="account-handle">@mercuriusdream</span>
-        <a class="chip icp-link" href="https://icp.gov.moe/?keyword=20260535" target="_blank" rel="noopener noreferrer"><span lang="zh-CN">萌ICP备20260535号</span></a>
-        <span class="footer-note">Open weights. Open evidence. Caveats included.</span>
-      </footer>
+      <footer class="site-footer"><span class="account-handle">@mercuriusdream</span><a class="chip icp-link" href="https://icp.gov.moe/?keyword=20260535" target="_blank" rel="noopener noreferrer"><span lang="zh-CN">萌ICP备20260535号</span></a></footer>
     </div>
   </div>
 
@@ -315,66 +219,43 @@
       try {
         const note = root.dataset.carry?.split(',').map(Number);
         const title = note?.every(Number.isFinite) && document.querySelector('h1');
-        const lines = (el) => {
-          const range = document.createRange();
-          range.selectNodeContents(el);
-          return range.getClientRects();
-        };
+        const lines = (el) => { const range = document.createRange(); range.selectNodeContents(el); return range.getClientRects(); };
         const own = title ? lines(title) : [];
         if (own.length === 1) {
           const style = getComputedStyle(title);
-          const layer = document.createElement('div');
-          layer.id = 'carried-title';
-          layer.setAttribute('aria-hidden', 'true');
-          document.body.append(layer);
+          const layer = document.createElement('div'); layer.id = 'carried-title'; layer.setAttribute('aria-hidden', 'true'); document.body.append(layer);
           const draw = (at, size, weight) => {
-            const copy = document.createElement('span');
-            copy.textContent = title.textContent;
-            for (const property of ['font-family', 'font-size', 'font-weight', 'font-style', 'font-stretch', 'font-optical-sizing', 'font-feature-settings', 'font-variation-settings', 'font-kerning', 'line-height', 'letter-spacing', 'word-spacing', 'text-rendering', '-webkit-font-smoothing', 'color']) {
-              copy.style.setProperty(property, style.getPropertyValue(property));
-            }
+            const copy = document.createElement('span'); copy.textContent = title.textContent;
+            for (const property of ['font-family', 'font-size', 'font-weight', 'font-style', 'font-stretch', 'font-optical-sizing', 'font-feature-settings', 'font-variation-settings', 'font-kerning', 'line-height', 'letter-spacing', 'word-spacing', 'text-rendering', '-webkit-font-smoothing', 'color']) copy.style.setProperty(property, style.getPropertyValue(property));
             if (size) Object.assign(copy.style, { fontSize: `${size}px`, fontWeight: weight });
             layer.append(copy);
-            const box = copy.getBoundingClientRect();
-            const ink = lines(copy)[0];
+            const box = copy.getBoundingClientRect(); const ink = lines(copy)[0];
             const [x, y] = [at[0] - (ink.left - box.left), at[1] - (ink.top - box.top)];
             const [left, top] = [x, y].map((n) => Math.floor(n * devicePixelRatio) / devicePixelRatio);
             Object.assign(copy.style, { left: `${left}px`, top: `${top}px`, padding: `${y - top}px 0 0 ${x - left}px`, transformOrigin: `${at[0] - left}px ${at[1] - top}px` });
             return { copy, height: ink.height };
           };
-          const to = own[0];
-          const before = draw(note, note[2], note[3]);
-          const after = draw([to.left, to.top]);
-          const k = after.height / before.height;
-          const [x, y] = [to.left - note[0], to.top - note[1]];
+          const to = own[0]; const before = draw(note, note[2], note[3]); const after = draw([to.left, to.top]);
+          const k = after.height / before.height; const [x, y] = [to.left - note[0], to.top - note[1]];
           const start = `translate(${-x}px, ${-y}px) scale(${1 / k})`;
           Object.assign(after.copy.style, { transform: start, opacity: '0' });
-          const land = () => {
-            if (!layer.isConnected) return;
-            layer.remove();
-            root.removeAttribute('data-carry');
-          };
+          const land = () => { if (!layer.isConnected) return; layer.remove(); root.removeAttribute('data-carry'); };
           travel = () => {
             try {
-              const pace = getComputedStyle(root);
-              const veil = pace.getPropertyValue('--dur-veil').trim();
+              const pace = getComputedStyle(root); const veil = pace.getPropertyValue('--dur-veil').trim();
               const timing = { duration: parseFloat(veil) * (veil.endsWith('ms') ? 1 : 1000), easing: pace.getPropertyValue('--ease-morph').trim(), fill: 'both' };
               const moving = [
                 before.copy.animate({ transform: ['none', `translate(${x}px, ${y}px) scale(${k})`], opacity: [1, 0] }, timing),
                 after.copy.animate({ transform: [start, 'none'], opacity: [0, 1] }, timing),
               ];
-              Promise.all(moving.map((animation) => animation.finished)).then(land, () => {});
+              Promise.all(moving.map((animation) => animation.finished)).then(land, land);
             } catch { land(); }
           };
         } else root.removeAttribute('data-carry');
       } catch {
-        document.getElementById('carried-title')?.remove();
-        root.removeAttribute('data-carry');
+        document.getElementById('carried-title')?.remove(); root.removeAttribute('data-carry');
       }
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        root.removeAttribute('data-veil');
-        travel?.();
-      }));
+      requestAnimationFrame(() => requestAnimationFrame(() => { root.removeAttribute('data-veil'); travel?.(); }));
     })();
   </script>
   <script type="module" src="/site.js"></script>

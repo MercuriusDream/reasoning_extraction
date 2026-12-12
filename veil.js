@@ -18,6 +18,10 @@
 const LEAVE_MS = 170;
 
 export function leaveTo(href) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    location.assign(href);
+    return;
+  }
   const root = document.documentElement;
   const to = sendTitle(href);
   root.dataset.veil = '';
@@ -89,8 +93,8 @@ function dropTitle() {
 // Ahead of the press. Between the sky this page leaves and the home page's first frame there is
 // nothing to look at, and whatever the home page still has to fetch is spent there. So it is
 // fetched before: the page, and what its first frame waits for, which is its stylesheets, its
-// scripts, and what it preloads. Once when this page has loaded, and again when the pointer or the
-// focus reaches a link there, because what was fetched goes stale in minutes.
+// scripts, and what it preloads, when the pointer or the focus reaches the link. This deliberately
+// does not prefetch on idle: a reader who never goes home pays for no cross-origin requests.
 // The home page does the same for this site, in its public/morph.js.
 const FIRST_FRAME = 'link[rel~="stylesheet"][href], link[rel~="preload"][href], link[rel~="modulepreload"][href], script[src]';
 const AGAIN_AFTER = 5000;
@@ -113,18 +117,10 @@ export function readyAhead(href) {
     } catch {}
   }
 
-  const whenIdle = () => (window.requestIdleCallback ?? setTimeout)(ready);
-  if (document.readyState === 'complete') whenIdle();
-  else addEventListener('load', whenIdle, { once: true });
-
   const nearing = (event) => {
     if (event.target.closest?.('a[href]')?.href === href) ready();
   };
   addEventListener('pointerover', nearing, { passive: true });
   addEventListener('focusin', nearing);
 
-  // The browser's back button restores this page with what it had fetched, however long ago.
-  addEventListener('pageshow', (event) => {
-    if (event.persisted) whenIdle();
-  });
 }
