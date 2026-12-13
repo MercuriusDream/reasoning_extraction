@@ -145,7 +145,7 @@ function build(slug, title, description, alt, sections = []) {
     .replaceAll('Your Thoughts in AI', name)
     .replace(/((?:name="description|property="og:description|name="twitter:description)" content=")[^"]+/g, `$1${description}`)
     .replace(/(image:alt" content=")[^"]+/g, `$1${alt}`)
-    .replaceAll(site + 'social-04.png', canonical + 'social-04.png').replaceAll(site + '"', canonical + '"')
+    .replaceAll(site + 'social-05.png', canonical + 'social-04.png').replaceAll(site + '"', canonical + '"')
     .replace('report.pdf', slug + '.pdf');
   const header = between('<body>', '    <main').replace('home-link', 'family-link')
     .replace(' aria-current="page"', '').replace(`href="/${slug}/"`, `href="/${slug}/" aria-current="page"`)

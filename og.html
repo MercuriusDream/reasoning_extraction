@@ -44,32 +44,36 @@
     .diagram { inset: 0; width: 100%; fill: currentColor; }
     .diagram text { font-size: 43px; font-weight: 500; letter-spacing: -.035em; }
 
-    .home header { top: auto; bottom: 65px; }
-    .home header p { display: none; }
+    .home {
+      --paper: oklch(.2 .004 250); --ink: oklch(.95 .004 250);
+      --muted: oklch(.8 .006 250); --accent: #9bb9ff;
+      background: var(--paper); color: var(--ink);
+      display: grid; place-content: center; text-align: center;
+    }
+    .home header { display: none; }
+    .home .alias { font: 400 24px/1.4 ui-monospace, monospace; color: var(--muted); }
     .home h1 {
-      inset: 0; display: grid; place-items: center; white-space: nowrap;
-      font-size: 106px; letter-spacing: -.04em;
+      position: static; margin: 14px 0 23px; white-space: nowrap;
+      font: 500 99px/1.18 'Zalando Sans', sans-serif; letter-spacing: -.03em;
     }
-    em { font-style: normal; color: var(--accent); }
-    s { color: #62676e; position: relative; text-decoration: none; }
-    s::after {
-      content: ''; position: absolute; inset-inline: -.04em; top: 55%;
-      height: .065em; background: var(--accent); rotate: -8deg;
-    }
-    /* Keep the title clear as the essay’s quotation marks change shape. */
+    .home em { padding-left: .24em; font-style: normal; color: var(--accent); }
+    .original { position: relative; display: inline-block; color: var(--muted); }
+    .original::before { content: 'on'; }
+    .strike { position: absolute; inset: 54% 0 auto; height: .06em; background: currentColor; }
+    .invitation { font-size: 22px; line-height: 1.4; color: var(--muted); }
     .home .voices {
-      height: 184px; width: auto; fill: currentColor; text-anchor: middle;
-      font-size: 12px; word-spacing: 1.5px; font-weight: 575;
+      height: 174px; width: auto; color: var(--ink); opacity: .32; fill: currentColor;
+      text-anchor: middle; font-size: 12px; word-spacing: 1.5px;
     }
-    .singular { top: 56px; left: 80px; }
-    .plural { bottom: 56px; right: 80px; }
+    .singular { top: 40px; left: 48px; }
+    .plural { bottom: 40px; right: 48px; }
   </style>
 </head>
 <body>
   <header><span class="name" lang="ja">霧雲</span><p>Your Thoughts in AI</p></header>
 
   <template id="home">
-    <h1 aria-label="Your Thoughts in AI"><span>Your Thoughts <s aria-hidden="true">on</s> <em>in</em> AI</span></h1>
+    <p class="alias"></p>
   </template>
 
   <template id="playground">
@@ -159,12 +163,13 @@
     document.body.className = card;
     document.body.append(document.getElementById(card).content.cloneNode(true));
     if (card === 'home') {
-      // Use the essay’s opening “I” and closing “we” verbatim.
+      // Share only the final typesetting, not the navigation or release buttons.
       const html = await (await fetch('index.html')).text();
       const essay = new DOMParser().parseFromString(html, 'text/html');
       const marks = essay.querySelectorAll('svg.voices');
       if (marks.length !== 2) throw new Error('Missing quotation marks');
-      document.body.append(...marks);
+      document.querySelector('.alias').textContent = essay.querySelector('.alias summary').textContent;
+      document.body.append(essay.querySelector('.headline h1'), essay.querySelector('.invitation'), ...marks);
     } else if (card === 'deep-dive') {
       const { charts } = await (await fetch('losses.json')).json();
       const { points } = charts.find(chart => chart.id === 'pretrain');

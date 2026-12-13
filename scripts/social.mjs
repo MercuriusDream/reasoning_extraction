@@ -18,11 +18,14 @@ try {
   for (const card of ['home', 'deep-dive', 'system-card', 'model-card', 'paper', 'playground']) {
     await page.goto(`http://localhost/og.html?card=${card}`);
     await page.locator('body[data-ready]').waitFor();
-    const fontsLoaded = await page.evaluate(() => [...document.fonts].every(face => face.status === 'loaded'));
+    const fontsLoaded = await page.evaluate(() => [...document.fonts].every(face =>
+      face.status === 'loaded' || (document.body.classList.contains('home') && face.family.includes('Zen Kaku'))));
     if (!fontsLoaded) throw new Error(`${card}: missing local font`);
     const directory = root + (card === 'home' ? '' : `${card}/`);
     const png = await page.screenshot({ type: 'png' });
-    for (const name of ['og.png', 'social-04.png']) {
+    const names = ['og.png', 'social-04.png'];
+    if (card === 'home') names.push('social-05.png');
+    for (const name of names) {
       await writeFile(directory + name, png);
       console.log(directory + name);
     }
