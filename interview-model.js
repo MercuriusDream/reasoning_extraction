@@ -1,8 +1,8 @@
-// One pinned Foundation-005 base Q4_0 file. This is deliberately not a general GGUF loader.
+// reasoning_extraction, checkpoint Foundation-005, base Q4_0. Not a general GGUF loader.
 const bytes = 56238400;
 const digest = '11bb3021fb730a2474d358922c18de8ee6c2031b55e6250e1c37575a40a7cddc';
 export async function verify(buffer) {
-  if (buffer.byteLength !== bytes) throw Error('Expected the 56.24 MB Foundation-005 base Q4_0 file.');
+  if (buffer.byteLength !== bytes) throw Error('Expected the 56.24 MB base Q4_0 file for checkpoint Foundation-005.');
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256',buffer));
   if (Array.from(hash,v=>v.toString(16).padStart(2,'0')).join('') !== digest) {
     throw Error('Weight verification failed. Choose the original base Q4_0 file.');

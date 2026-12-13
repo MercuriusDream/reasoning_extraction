@@ -8,7 +8,7 @@ In the blind test, I paired each fictional passage with two questions requiring 
 
 ## What the memorization check covered
 
-I sampled 762 training pairs and 762 held-out pairs for `base`, the parent model. Each question and the first 40 answer tokens (units of text) had to fit in one 256-token window. I verified that each training window contributed to 005 language training and excluded repeated 40-token openings across both groups.
+For the parent checkpoint `base`, I sampled 762 training and 762 held-out pairs. Each question and the first 40 answer tokens (units of text) had to fit in one 256-token window. I verified that each training window contributed to 005 language training and excluded repeated 40-token openings across both groups.
 
 I supplied the full question and first eight answer tokens. For the next 32 positions, I compared the most likely allowed token with the actual token given the correct text so far. I counted consecutive matches until the first error. Three training answers and seven held-out answers matched at least four tokens. The longest runs were six and five tokens, respectively.
 

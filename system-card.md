@@ -2,7 +2,7 @@
 
 mercuriusdream · 13 December 2026
 
-[Online](https://extraction.mercuriusdream.com/system-card/) · [PDF](https://extraction.mercuriusdream.com/system-card.pdf) · [Foundation](https://extraction.mercuriusdream.com/deep-dive/#foundation) · [Stage data](https://extraction.mercuriusdream.com/stages.json) · [005 model card](https://extraction.mercuriusdream.com/model-card/) · [Weights](https://huggingface.co/MercuriusDream/reasoning_extraction)
+[Online](https://extraction.mercuriusdream.com/system-card/) · [PDF](https://extraction.mercuriusdream.com/system-card.pdf) · [Foundation](https://extraction.mercuriusdream.com/deep-dive/#foundation) · [Stage data](https://extraction.mercuriusdream.com/stages.json) · [Model card](https://extraction.mercuriusdream.com/model-card/) · [Weights](https://huggingface.co/MercuriusDream/reasoning_extraction)
 
 ## What this system does
 
@@ -16,15 +16,15 @@ A separate extractor groups participant answers by question and records claims, 
 
 ### Run the student offline
 
-The student is an English language model with 97.6 million parameters. It cannot search the index. Given an interview question alone, it generates a possible participant reply. Add a passage and it attempts a summary. With an explicit instruction, you can request an exact sentence or a quotation followed by a summary.
+The student, `reasoning_extraction`, is a 97.6M-parameter English model. It cannot search the index. Given an interview question alone, it generates a possible participant reply. Add a passage and it attempts a summary. With an explicit instruction, you can request an exact sentence or a quotation followed by a summary.
 
 For a controlled test, submit the same short fictional passage twice, each time with a different question and no conversation history. Check that each quotation appears verbatim and answers its question. Avoid automated citation, decisions about individuals and attribution of generated replies to participants.
 
 ### Compare checkpoints
 
-Foundation-001 through 005 name five research runs. All five downloadable checkpoints, or saved sets of model weights, derive from 005. I excluded interview transcripts from the release.
+Foundation-001 through Foundation-005 label checkpoints of the same model. A run can save weights at many steps. For example, I used 002’s supervised checkpoint at step 48 for 003.
 
-I trained the student to predict text from English interviews. In 005, two AI models supplied writing examples and judged competing responses. Compare the resulting `base` checkpoint with four revisions I trained further using only fictional passages, each paired with two questions targeting different sentences.
+All five Hub branches derive from 005. For `base`, I trained on English interviews with writing examples and judgments from two AI teachers. For the other four variants I continued on fictional passages alone, each with two questions targeting different sentences. I released no transcripts.
 
 *Records: README.md, Run it and Purpose; docs/search.md; docs/model/intro.md, Your first conversation and What fits in a turn; website docs/model-card.md, Intended uses, How to use the model, Training data and procedure, Bias, risks and limitations.*
 
@@ -42,7 +42,7 @@ For 001 and 002, I excluded 1,028 prior pilot and teacher interviews. I required
 
 I kept each interview in one split. Distinct interviews may share a participant. The 7,712 interviews shared by 001 and 002 span training, validation and testing. I reused original language validation and test samples for development in 002 and 003 and for comparison in 005.
 
-Run 003 added 8,192 language training interviews and 128 fresh language test interviews. Run 004 reused the 003 practice splits with rule-generated labels.
+For 003, I added 8,192 interviews for language training and 128 for fresh language tests. For 004, I reused the 003 practice splits with rule-generated labels.
 
 For 005, I allocated 42,784 new interviews: 41,344 for training, 416 for validation and 1,024 for testing. Language training drew 471,076 pairs from 32,768 interviews. Ignoring case and spacing, 190 of 3,800 new language test answers matched training or earlier material.
 
@@ -56,7 +56,7 @@ I excluded feedback interviews from supervised training. Of 384 training compari
 
 ## 001 · CPU pilot
 
-I trained Foundation-001 from random weights to predict the next token in English interviews and write short third-person summaries of participants’ answers. The model had 97.6 million parameters and a 256-token context. Its summaries were unreliable.
+For Foundation-001, I trained `reasoning_extraction` from scratch to predict the next token in English interviews and write short third-person summaries of replies. The 97.6M-parameter model had a 256-token context. Its summaries were unreliable.
 
 ### Training boundaries
 
@@ -82,7 +82,7 @@ I reused the interview splits, tokenizer, summaries, preferences and evaluation 
 
 ## 002 · GPU restart
 
-I trained 002 from random weights on an R9700 GPU, reusing 001’s interviews, tokenizer, teacher summaries, preference pairs and evaluation windows. Changes in batch size and schedule prevent isolating the GPU’s effect.
+For 002, I restarted from random weights on an R9700 GPU. I reused 001’s interviews, tokenizer, teacher summaries, preference pairs and evaluation windows. Batch size and schedule also changed, obscuring the GPU’s effect.
 
 ### Model and prediction targets
 
@@ -100,19 +100,19 @@ Supervised fine-tuning (SFT) scored only the two AI teachers’ summaries and th
 
 For direct preference optimization (DPO), I used 49 training pairs where both teachers preferred the same summary. I selected step 11 of 16 using 13 validation pairs. A win meant a higher preferred-to-rejected summary probability ratio than the frozen SFT model assigned. DPO won 4 of 14 test pairs. Rescoring in 32-bit floating point (FP32) reversed six results but left the total at four wins.
 
-On a synthetic check, SFT omitted two constraints and DPO repeated an unsupported claim. I started 003 from 002 SFT step 48 and trained on 8,388,608 more next-token targets.
+On a synthetic check, SFT omitted two constraints and DPO repeated an unsupported claim. For 003, I resumed 002 SFT step 48 for 8,388,608 more next-token targets.
 
 *Records: STUDENT.md, Foundation-002 · R9700, Foundation-001 · EPYC, What changed in the network, Data and Cloud boundary for 001 and 002, Foundation-003 — data, commands, checks and limitations; docs/model/measurements.json, series: 002.pretrain, 002.sft, 002.dpo.*
 
 ## 003 · Ranking and generation
 
-I would use the 003 ranker for two-speaker quotation matching. The summary models invented details.
+I’d use the 003 ranker for two-speaker quotation matching. The summary variants invented details.
 
 ### Training branches
 
-I resumed the validation-selected 002 supervised model for 8,388,608 next-token predictions on interview questions and answers. This language checkpoint initialized 005.
+I resumed the validation-selected 002 supervised checkpoint for 8,388,608 next-token predictions on interview turns. I used the resulting language weights for 005.
 
-I then trained on new summaries, repeated supervised fine-tuning (SFT) on earlier summaries and applied direct preference optimization (DPO) using 95 pairs of preferred and rejected responses. From the DPO checkpoint, I trained two branches with automatically verified rewards: direct choice and ranking. Ranking initialized 004.
+I then trained on new summaries, repeated supervised fine-tuning (SFT) on earlier summaries and applied direct preference optimization (DPO) using 95 pairs of preferred and rejected responses. From the DPO checkpoint, I trained two variants with automatically verified rewards: direct choice and ranking. I used the ranker for 004.
 
 ### Recognition and generation
 
@@ -122,7 +122,7 @@ Two AI reviewers per interview from one model family compared anonymous SFT and 
 
 ### Choice and verdict
 
-Direct choice compared A and B probabilities. Ranking scored the quotation after each excerpt or each action given a rule and facts, dividing log probability by the square root of candidate token count. Each model chose before seeing a proposal, then judged it correct or incorrect.
+Direct choice compared A and B probabilities. Ranking scored the quotation after each excerpt or each action given a rule and facts, dividing log probability by the square root of candidate token count. Each variant chose before seeing a proposal, then judged it correct or incorrect.
 
 Joint accuracy required a correct choice and verdict on the assigned proposal. Across 4,096 test prompts, direct choice scored 50%. With the ranking method unchanged, reward training raised joint accuracy from 33.8% to 73.6%. First-choice accuracy rose from 86.2% to 96.1% for speakers and 49.8% to 51.0% for rules (2,048 prompts each).
 
@@ -144,7 +144,7 @@ Training covered all four action inputs: two symbol orders times two rule outcom
 
 ### Matched controls
 
-After a shared supervised drill, I trained `bind` and the original-verb control `logic` on the same 4,096 cards in identical order, with eight attempts per card.
+After a shared supervised drill, both variants, `bind` and the original-verb control `logic`, saw the same 4,096 cards in order, with eight attempts per card.
 
 Greedy decoding takes the more probable choice at each step. I scored 4,096 proposals, two per card. Each required a correct option and verdict. `logic` scored 50.3% with verbs and 49.5% with symbols.
 
@@ -154,7 +154,7 @@ I reused 1,024 test pairs from 003. One changed fact reverses the correct action
 
 I selected checkpoints by the lowest probability of sampling any wrong decision, averaged over both proposals on 256 validation cards. Random exploration gives each wrong choice at least 2% probability. `bind` reached the five-step minimum of `1 − 0.98⁵`, about 9.608%.
 
-I continued 004 from `003/rank`. Quotation attribution fell from 96.1% to 83.3% under the same decoder. I started 005 from the earlier 003 language checkpoint, bypassing 004.
+For 004, I resumed `003/rank`. Quotation attribution fell from 96.1% to 83.3% under the same decoder. For 005, I used the earlier 003 language checkpoint, bypassing 004.
 
 *Records: RULES.md, Results and Training and verification; docs/model/results.md, The action-name experiment and What transferred, what was lost; docs/model/edition005/research.md, Ancestry.*
 
@@ -170,11 +170,11 @@ The two models supplying training examples and preferences also judged summaries
 
 ### Separate online experiments
 
-I trained two branches from `base` independently by rewarding their outputs. Restricted to displayed words, `locate` correctly returned three words before or after a cue on 467 of 2,048 requests versus 41 for `base`. On 512 requests specifying an interior excerpt’s start and length, `quote` solved 97 versus 11 for `base`. Rewording reduced those counts to 50 and zero.
+I trained two variants separately from `base` by rewarding their outputs. Restricted to displayed words, `locate` correctly returned three words before or after a cue on 467 of 2,048 requests versus 41 for `base`. On 512 requests specifying an interior excerpt’s start and length, `quote` solved 97 versus 11 for `base`. Rewording reduced those counts to 50 and zero.
 
 ### Synthetic quotation and selection
 
-From `base`, I trained `plain-control` and `tight-kl` on the same 288,000 fictional question pairs, varying instructions for `tight-kl`. I continued `tight-kl` training to produce `main`.
+Two runs from `base` used the same 288,000 fictional question pairs. I fixed instructions for `plain-control` and varied them for `tight-kl`. A new run from `tight-kl` produced `main`.
 
 Before blind testing, I selected `main` for the highest development accuracy within limits on how far language and summary predictions could shift from `base`. `unpinned-rep1` exceeded the language limit.
 
@@ -194,7 +194,7 @@ In the blind test, I paired each fictional passage with two questions requiring 
 
 ### What the memorization check covered
 
-I sampled 762 training pairs and 762 held-out pairs for `base`, the parent model. Each question and the first 40 answer tokens (units of text) had to fit in one 256-token window. I verified that each training window contributed to 005 language training and excluded repeated 40-token openings across both groups.
+For the parent checkpoint `base`, I sampled 762 training and 762 held-out pairs. Each question and the first 40 answer tokens (units of text) had to fit in one 256-token window. I verified that each training window contributed to 005 language training and excluded repeated 40-token openings across both groups.
 
 I supplied the full question and first eight answer tokens. For the next 32 positions, I compared the most likely allowed token with the actual token given the correct text so far. I counted consecutive matches until the first error. Three training answers and seven held-out answers matched at least four tokens. The longest runs were six and five tokens, respectively.
 
@@ -210,13 +210,13 @@ Use invented examples. Keep identifying details out of prompts and publications.
 
 ## What I released
 
-I released five branches of Foundation-005 on Hugging Face at `MercuriusDream/reasoning_extraction`. For the 21 original weight files selected across Foundation-001 through 005, this site provides only SHA-256 fingerprints. Each lets you verify a file you already have.
+I released five variants of `reasoning_extraction` from Foundation-005, one per Hugging Face branch at `MercuriusDream/reasoning_extraction`. For the 21 original weight files across checkpoints 001–005, this site lists only SHA-256 fingerprints.
 
 ### Choose a branch
 
 Start with `main` for quotation experiments. I selected it on development data before the blind test. Use `base` as the baseline after preference training and before synthetic quotation training.
 
-Compare `plain-control` with `tight-kl` to study fixed versus varied instructions. I trained `main` from `tight-kl`.
+Compare `plain-control` with `tight-kl` to study fixed versus varied instructions. I started the run for `main` from `tight-kl`.
 
 `unpinned-rep1` solved more blind test pairs than `main` but predicted interview reply tokens less well. Its training sequence also differed, so the comparison cannot isolate the effect of letting token representations change.
 

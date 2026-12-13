@@ -1,5 +1,5 @@
 <h2>What I carried forward</h2>
-<p>The model I call <code>base</code> inherited its language training from runs 002, 003 and 005. I counted 50,855,936 next-token targets across those three language stages, excluding replay.</p>
+<p><code>base</code> is the Foundation-005 preference checkpoint of <code>reasoning_extraction</code>. The language stages of runs 002, 003 and 005 supplied 50,855,936 next-token targets, excluding replay.</p>
 <p>I used 001 to test the pipeline on a CPU. For 002 I kept the tokenizer and test windows, started from random weights and trained on eight times as many targets. I also switched to a GPU and doubled the batch size. The difference between runs reflects all three changes.</p>
 <p>I chose each language checkpoint by validation loss, then tested all four on the same 4,096 targets across questions, replies and markers. Lower loss means the next token came as less of a surprise, on average.</p>
 <table>

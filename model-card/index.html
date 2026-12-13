@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your Thoughts in AI: Model card</title>
-  <meta name="description" content="Five checkpoints of an English decoder with 97,573,632 parameters. I use these weights to study how a change in the question affects which sentence the model quotes.">
+  <meta name="description" content="The model is reasoning_extraction, an English decoder with 97,573,632 parameters. I released five branches of its Foundation-005 checkpoint.">
   <meta name="author" content="mercuriusdream">
   <meta name="citation_title" content="Your Thoughts in AI: Model card">
   <meta name="citation_author" content="mercuriusdream">
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="霧雲">
   <meta property="og:title" content="Your Thoughts in AI: Model card">
-  <meta property="og:description" content="Five checkpoints of an English decoder with 97,573,632 parameters. I use these weights to study how a change in the question affects which sentence the model quotes.">
+  <meta property="og:description" content="The model is reasoning_extraction, an English decoder with 97,573,632 parameters. I released five branches of its Foundation-005 checkpoint.">
   <meta property="og:url" content="https://extraction.mercuriusdream.com/model-card/">
   <meta property="og:image" content="https://extraction.mercuriusdream.com/model-card/social-04.png">
   <meta property="og:image:type" content="image/png">
@@ -28,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@mercuriusdream">
   <meta name="twitter:title" content="Your Thoughts in AI: Model card">
-  <meta name="twitter:description" content="Five checkpoints of an English decoder with 97,573,632 parameters. I use these weights to study how a change in the question affects which sentence the model quotes.">
+  <meta name="twitter:description" content="The model is reasoning_extraction, an English decoder with 97,573,632 parameters. I released five branches of its Foundation-005 checkpoint.">
   <meta name="twitter:image" content="https://extraction.mercuriusdream.com/model-card/social-04.png">
   <meta name="twitter:image:alt" content="Your Thoughts in AI — Model card. Four burnt-orange stacks of three layers depict the 97,573,632-parameter decoder.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -40,7 +40,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="stage">
     <header class="top">
-      <a class="chip icon family-link" href="https://mercuriusdream.com/" aria-label="Back to 霧雲"><svg viewBox="0 0 16 16" aria-hidden="true" data-morph="arrow" data-morph-turn="180"><path d="M13 8H3M7 4 3 8l4 4"/></svg></a>
+      <a class="chip icon overview-link" href="/" aria-label="Back to overview"><svg viewBox="0 0 16 16" aria-hidden="true" data-morph="arrow" data-morph-turn="180"><path d="M13 8H3M7 4 3 8l4 4"/></svg></a>
       <nav class="editions" aria-label="Project pages">
         <button type="button" class="pages-toggle chip" aria-expanded="false" aria-controls="page-links" hidden>Pages</button>
         <div id="page-links">
@@ -75,7 +75,7 @@
       <use href="#block" y="94"/>
       <use href="#block"/>
     </svg></div>
-    <p class="deck">Five checkpoints of an English decoder with 97,573,632 parameters. I use these weights to study how a change in the question affects which sentence the model quotes.</p>
+    <p class="deck">The model is reasoning_extraction, an English decoder with 97,573,632 parameters. I released five branches of its Foundation-005 checkpoint.</p>
     <p class="byline">mercuriusdream · 13 December 2026</p>
     <div class="resources">
       <a href="/model-card.pdf">Model card (PDF)</a>
@@ -104,7 +104,7 @@
 <section id="model-details">
 <h2><span class="chapter-number" aria-hidden="true">01 / 09</span>Model details</h2>
 <p><code>reasoning_extraction</code> is a 97.6M-parameter English causal decoder. I built it to test <strong>whether changing only the question makes the model quote a different, relevant sentence from the same passage</strong>. It generates text directly, without intermediate reasoning traces.</p>
-<p><strong>Revision <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/main"><code>main</code></a>.</strong> I held the embeddings fixed through both stages of quotation training. I chose <code>main</code> on development data before opening the blind test. It quoted the correct sentence for both questions in <strong>162/768 pairs (21.09%)</strong>, up from 0/768 for <code>base</code>. It gave the same answer to both questions in <strong>440/768 pairs (57.29%)</strong>.</p>
+<p><strong>Revision <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/main"><code>main</code></a>.</strong> I held the embeddings fixed through both stages of quotation training. I chose step 1,500 on development data before the blind test. <code>main</code> quoted the correct sentence for both questions in <strong>162/768 pairs (21.09%)</strong>, up from 0/768 for <code>base</code>. It gave the same answer to both questions in <strong>440/768 pairs (57.29%)</strong>.</p>
 
 <table>
 <thead>
@@ -112,7 +112,9 @@
 </thead>
 <tbody>
 <tr><td data-field="Property"><span>Developer</span></td><td align="right" data-field="Specification"><span><a href="https://huggingface.co/MercuriusDream">mercuriusdream</a>, independent research</span></td></tr>
-<tr><td data-field="Property"><span>Checkpoint</span></td><td align="right" data-field="Specification"><span><code>v7-varied-rep1-cool-tight</code> in <a href="https://huggingface.co/MercuriusDream/reasoning_extraction">MercuriusDream/reasoning_extraction</a></span></td></tr>
+<tr><td data-field="Property"><span>Model</span></td><td align="right" data-field="Specification"><span><a href="https://huggingface.co/MercuriusDream/reasoning_extraction">reasoning_extraction</a></span></td></tr>
+<tr><td data-field="Property"><span>Checkpoint</span></td><td align="right" data-field="Specification"><span>Foundation-005</span></td></tr>
+<tr><td data-field="Property"><span>Run for <code>main</code></span></td><td align="right" data-field="Specification"><span><code>v7-varied-rep1-cool-tight</code></span></td></tr>
 <tr><td data-field="Property"><span>Architecture</span></td><td align="right" data-field="Specification"><span><code>Foundation005ForCausalLM</code>, 12 layers, width 768, 12 attention heads</span></td></tr>
 <tr><td data-field="Property"><span>Feed-forward and positions</span></td><td align="right" data-field="Specification"><span>SwiGLU width 2,048, RMSNorm (epsilon 1e-6), RoPE (theta 10,000)</span></td></tr>
 <tr><td data-field="Property"><span>Vocabulary</span></td><td align="right" data-field="Specification"><span>16,384 byte-level BPE tokens, tied input and output embeddings</span></td></tr>
@@ -121,12 +123,12 @@
 <tr><td data-field="Property"><span>License</span></td><td align="right" data-field="Specification"><span><a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</a></span></td></tr>
 </tbody>
 </table>
-<p>The decoder uses <a href="https://arxiv.org/abs/2603.15031">Block Attention Residuals</a> (Block AttnRes) in four blocks of three layers. At each token, 24 learned queries across the network mix information from the embeddings, completed blocks and the current partial block. All five revisions share the <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/config.json">configuration</a>, <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/tokenizer.json">tokenizer</a> and <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/native_model.py">standalone PyTorch implementation</a>.</p>
+<p>The decoder uses <a href="https://arxiv.org/abs/2603.15031">Block Attention Residuals</a> (Block AttnRes) in four blocks of three layers. At each token, 24 learned queries across the network mix information from the embeddings, completed blocks and the current partial block. All five Hub branches share the <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/config.json">configuration</a>, <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/tokenizer.json">tokenizer</a> and <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/native_model.py">standalone PyTorch implementation</a>.</p>
 </section>
 
 <section id="intended-uses">
 <h2><span class="chapter-number" aria-hidden="true">02 / 09</span>Intended uses</h2>
-<p>Use these checkpoints for controlled experiments with short, single-turn English inputs. You can vary the question, instruction or sentence order, then measure whether the model changes its answer appropriately. The revisions also let you measure how quotation training affects language modeling and summarization.</p>
+<p>The revisions here are Hub branches, one per variant of <code>reasoning_extraction</code>. For short, single-turn English inputs, vary the question, instruction or sentence order and check how the answer changes. Compare revisions to measure how quotation training affects language modeling and summarization.</p>
 <p>For any proposed quotation, check <strong>both</strong> that the words appear together in the source and that they support the claim in context. A verbatim sentence can refer to the wrong person, time or condition. Avoid automated citation, decisions about individuals and attribution of generated text to interview participants.</p>
 </section>
 
@@ -191,8 +193,8 @@ print(tok.decode(generated, skip_special_tokens=True).strip())
 <h2><span class="chapter-number" aria-hidden="true">04 / 09</span>Training data and procedure</h2>
 <h3>Interview training through <code>base</code></h3>
 <p>I used English interviews from Anthropic’s <a href="https://institute.anthropic.com/your-thoughts-on-ai/download/">Your thoughts on AI, public release v1</a>. Of 187,098 interviews across 82 language codes, 93,372 carry the English tag. I split by interview and drew separate pools for language training, writing and preference judgments.</p>
-<p>I initialized Foundation-002 at random, then continued from its supervised checkpoint with 8,192 additional language-training interviews in Foundation-003. The <strong>003 language checkpoint</strong> initialized Foundation-005. The separate 001 pilot, later 003 specializations and all of 004 fall outside this lineage. Across 002, 003 and 005, language training covered <strong>50,855,936 next-token targets</strong> before replay.</p>
-<p>Foundation-005 allocated 41,344 additional English interviews for training: 32,768 for language modeling, 4,096 for writing, 384 for feedback and 4,096 shared by two separate online experiments. Neither online experiment contributed updates to <code>base</code>. The language pool supplied 471,076 question–answer pairs and 155,648 windows of 256 prediction targets.</p>
+<p>Foundation-001 through Foundation-005 label checkpoints of <code>reasoning_extraction</code>. I started from random weights for 002, then resumed its supervised checkpoint for 003 with 8,192 more language-training interviews. For 005 I used the <strong>003 language checkpoint</strong>, bypassing later 003 variants and 004. The 001 pilot was separate. Language training across 002, 003 and 005 covered <strong>50,855,936 next-token targets</strong> before replay.</p>
+<p>For 005, I allocated 41,344 more English interviews for training: 32,768 for language modeling, 4,096 for writing, 384 for feedback and 4,096 shared by two separate online experiments. Neither online experiment contributed updates to <code>base</code>. The language pool supplied 471,076 question–answer pairs and 155,648 windows of 256 prediction targets.</p>
 <table>
 <thead>
 <tr><th scope="col">Foundation-005 stage</th><th scope="col" align="right">Selected step / full run</th><th scope="col" align="right">Training signal through selection</th></tr>
@@ -208,7 +210,7 @@ print(tok.decode(generated, skip_special_tokens=True).strip())
 <p><a href="https://extraction.mercuriusdream.com/#subset">English subset</a> · <a href="https://extraction.mercuriusdream.com/#pretraining">Training history</a> · <a href="https://extraction.mercuriusdream.com/#losses">Loss curves</a> · <a href="https://extraction.mercuriusdream.com/#reply-test">Reply test</a></p>
 <h3>Synthetic quotation training</h3>
 <p>After <code>base</code>, I used <strong>only fictional examples</strong>. Each pair presents the same passage with two questions and two different target sentences. The examples contrast similar objects, past and present actions, or activities the speaker allows and forbids. I excluded held-out passages from the training pool.</p>
-<p>The two first-stage runs used the same 288,000 pairs for one full pass. <code>plain-control</code> always used <code>Evidence:</code>. <code>tight-kl</code> varied the instruction. I initialized <code>main</code> from step 10,000 of <code>tight-kl</code> and ran a second stage at a lower learning rate.</p>
+<p>Two runs each saw the same 288,000 pairs once. I used only <code>Evidence:</code> for <code>plain-control</code> and varied instructions for <code>tight-kl</code>. From the <code>tight-kl</code> checkpoint at step 10,000, I ran a second stage at a lower learning rate to produce <code>main</code>.</p>
 <table class="wide">
 <thead>
 <tr><th scope="col">Revision</th><th scope="col" align="right">Released / scheduled steps</th><th scope="col" align="right">Peak learning rate</th><th scope="col" align="right">Warmup steps</th><th scope="col" align="right">KL weights</th></tr>
@@ -279,7 +281,7 @@ print(tok.decode(generated, skip_special_tokens=True).strip())
 </table>
 <p>Of the 1,168 literal outputs from <code>main</code>, <strong>347 quoted the sentence answering the other question</strong> and <strong>104 quoted the distractor</strong>. Only 29 of 192 passages received both correct quotations in all four formats.</p>
 <p>For the extra group I changed both the passage length and the reasoning required. The score reflects those changes together.</p>
-<p>On a separate two-line retrieval test, all seven evaluated checkpoints, including two unreleased runs, scored <strong>0/128 pairs</strong>. Each question requested one labeled eight-word line verbatim. <a href="https://extraction.mercuriusdream.com/#blind-test">Blind test and limitations</a> · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/evaluation.json">Full evaluation</a></p>
+<p>On a separate two-line retrieval test, all seven checkpoints, including two unreleased variants, scored <strong>0/128 pairs</strong>. Each question requested one labeled eight-word line verbatim. <a href="https://extraction.mercuriusdream.com/#blind-test">Blind test and limitations</a> · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/evaluation.json">Full evaluation</a></p>
 <h3>Retention on held-out interviews</h3>
 <p>I measured reply cross-entropy on 143,773 participant tokens from 256 held-out interviews. Lower loss is better. It fell from 4.415 to 3.996 nats per token during 005 language training, then rose during task training. These reply-only measurements use a separate sample from the validation losses used for checkpoint selection.</p>
 <p>The remaining columns count successes on 128 cases each:</p>
@@ -326,7 +328,7 @@ print(tok.decode(generated, skip_special_tokens=True).strip())
 
 <section id="files-and-reproducibility">
 <h2><span class="chapter-number" aria-hidden="true">08 / 09</span>Files and reproducibility</h2>
-<p>Each revision has its own <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/model.safetensors">weights</a>, <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/SHA256SUMS">integrity manifest</a> and <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/NOTICE.md">attribution and modification history</a>. Packaging adds only <code>format=&quot;pt&quot;</code> to the safetensors metadata. The tensor bytes are unchanged. Use the following SHA-256 digests to distinguish the Hub files from the original training artifacts recorded in the evaluation.</p>
+<p>Each branch has its own <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/model.safetensors">weights</a>, <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/SHA256SUMS">integrity manifest</a> and <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/NOTICE.md">attribution and modification history</a>. Packaging adds only <code>format=&quot;pt&quot;</code> to the safetensors metadata. The tensor bytes are unchanged. Use the following SHA-256 digests to distinguish the Hub files from the original training artifacts recorded in the evaluation.</p>
 <ul>
 <li><code>main</code> release: <code>60ee746396572ef9f962ef571546e677c6473a6ebf060f1f038efb28b66d0a6c</code></li>
 <li><code>main</code> training artifact: <code>5df9baf66e8261b43f2dcb2d2281261f5bc7c7c8718677cb00a309306494784d</code></li>
@@ -357,7 +359,7 @@ print(tok.decode(generated, skip_special_tokens=True).strip())
           <div>mercuriusdream. (2026). <a href="/supplement.pdf"><cite>Your Thoughts in AI: Methods and Results</cite></a>. Technical supplement (PDF). <a href="/training.json">Measurements</a> · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/NOTICE.md">Attribution and modifications</a>.</div>
         </li>
         <li id="ref-4"><a class="n" href="/#cite-4" aria-label="Back to [4] in the text">[4]</a>
-          <div>mercuriusdream. (2026). <a href="/losses.json"><cite>Foundation-005: Validation and test losses</cite></a>. Aggregate data, version 1 (JSON).</div>
+          <div>mercuriusdream. (2026). <a href="/losses.json"><cite>reasoning_extraction: Validation and test losses for checkpoint Foundation-005</cite></a>. Aggregate data, version 1 (JSON).</div>
         </li>
         <li id="ref-5"><a class="n" href="/#cite-5" aria-label="Back to [5] in the text">[5]</a>
           <div>Societal Impacts, The Anthropic Institute. (2026). <a href="https://institute.anthropic.com/your-thoughts-on-ai/about/"><cite>About this study</cite></a>. Methods appendix to Handa et al. [6], pp. 22–24. <a href="https://institute.anthropic.com/your-thoughts-on-ai/analysis/what-half-a-million-people-want-from-ai.pdf#page=22">PDF</a>.</div>

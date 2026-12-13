@@ -1,12 +1,12 @@
 # Inside a 97.6 million parameter model
 
-I set just 18,432 of Foundation-002’s 97,573,632 learned parameters to zero. On the same validation text, the decoder’s loss for predicting the next token more than doubled.
+I set just 18,432 of the 97,573,632 learned parameters in `reasoning_extraction` to zero. On the same validation text, the decoder’s loss for predicting the next token more than doubled.
 
 ## What fits in 256 positions
 
 I’ll follow one token through the decoder. I trained the tokenizer on pretraining questions and answers, excluding validation and test data. It uses byte-pair encoding: start with individual bytes, then repeatedly merge frequent adjacent pairs into single tokens. A common word can occupy one position while a less familiar spelling takes several. The resulting vocabulary has 16,384 entries, including five special tokens for padding, questions, answers, summaries and the end of a sequence.
 
-Foundation-002 and the released Foundation-005 share a 256-token context window. In the release, my prompt and requested output have to fit together. A 200-token prompt, including markers, leaves room for 56 more tokens.
+The Foundation-002 and Foundation-005 checkpoints share a 256-token context window. My prompt and requested output have to fit together. A 200-token prompt, including markers, leaves room for 56 more tokens.
 
 For pretraining, I shuffled pairs within each split and packed them end to end. From 257 consecutive tokens, I gave the decoder the first 256 as inputs and the last 256 as prediction targets. Sliding forward by 256 puts the last target of one window at the first input position of the next. That one-token overlap gives me 256 predictions per window without scoring a target twice.
 
@@ -42,7 +42,7 @@ At readout I score the resulting normalized vector against every row of the embe
 
 ## What broke when I equalized the weights
 
-After pretraining Foundation-002, I zeroed only the depth queries: `24 × 768 = 18,432` parameters. Every source now scored zero, forcing each mixer to average its sources equally. On the same 4,096 validation targets, next-token loss rose from 3.0374 to 7.2822. Loss here is the negative natural logarithm of the probability assigned to the actual next token, averaged over targets. The less likely the right token, the steeper the penalty.
+At the 002 language checkpoint I zeroed only the depth queries: `24 × 768 = 18,432` parameters. Every source now scored zero, forcing each mixer to average its sources equally. On the same 4,096 validation targets, next-token loss rose from 3.0374 to 7.2822. Loss here is the negative natural logarithm of the probability assigned to the actual next token, averaged over targets. The less likely the right token, the steeper the penalty.
 
 That experiment tells me how much this checkpoint relied on its learned mixtures. To find out how well a decoder with ordinary residual sums could do, I’d have to train one that way.
 

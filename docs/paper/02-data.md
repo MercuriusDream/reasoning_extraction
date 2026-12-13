@@ -6,15 +6,15 @@ Claude users chose whether to take part in Anthropic’s *Your thoughts on AI* a
 
 I drew from the 93,372 interviews labeled English. I excluded interviews with content warnings and screened adjacent questions and replies for length, contact details and sensitive terms. I assigned whole interviews to training, validation or testing, then filled separate quotas within each split.
 
-The first two runs shared 7,712 interviews. The third added 21,888, and the fourth reused the third run’s practice material. Before the fifth run I excluded those 29,600 interviews plus 1,028 from earlier pilot and teacher work. That explains why the exclusion list reached 30,628.
+I numbered the checkpoints of `reasoning_extraction` Foundation-001 through Foundation-005. The runs for 001 and 002 shared 7,712 interviews. The run for 003 added 21,888, and the run for 004 reused practice material from 003. For 005 I excluded those 29,600 interviews plus 1,028 from earlier pilot and teacher work, for a total of 30,628.
 
-In the fifth run I allocated 42,784 new interviews: 41,344 for training, 416 for validation and 1,024 for testing. I reserved task interviews first, favoring replies that qualified a claim. Writing, feedback and reward experiments accounted for 8,576 training interviews. The remaining 32,768 supplied 471,076 question–answer pairs for language modeling. An interview with several eligible exchanges could therefore contribute repeatedly to training.
+For 005 I allocated 42,784 new interviews: 41,344 for training, 416 for validation and 1,024 for testing. I reserved task interviews first, favoring replies that qualified a claim. Writing, feedback and reward experiments accounted for 8,576 training interviews. The remaining 32,768 supplied 471,076 question–answer pairs for language modeling. An interview with several eligible exchanges could therefore contribute repeatedly to training.
 
-Counting shared interviews once gives 72,384 across all five runs. This total includes held-out interviews and material for separate experiments. It would overstate the training sample for any one model.
+Counting shared interviews once gives 72,384 across all five runs. This total includes held-out interviews and material for separate experiments. It would overstate the training sample for any one checkpoint.
 
 ## Holding the reply fixed
 
-In the fifth run’s blind summary review, 24 of 96 questions also appeared in language training, each with a different reply. To isolate whether a model changes its selection when the question changes, I needed the reverse comparison.
+In the blind summary review for 005, 24 of 96 questions also appeared in language training, each with a different reply. To isolate whether a model changes its selection when the question changes, I needed the reverse comparison.
 
 I wrote 48 fictional scenarios. Two ways of assigning facts and two sentence orders gave me 192 distinct replies. For each reply I asked two questions separately, each requiring a different sentence. A model that copies the same sentence twice must fail at least once, even if it reproduces every word perfectly.
 

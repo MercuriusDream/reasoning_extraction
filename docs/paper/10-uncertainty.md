@@ -6,7 +6,7 @@ Before blind testing, I specified the primary contrast as the development-select
 
 ## What varies across resamples
 
-Treating all 768 pairs as independent would count repeated tests of the same material as fresh evidence. For each of 10,000 bootstrap samples, I drew 16 scenarios with replacement from each of the three groups. I kept all 16 pairs and both models’ results together whenever I drew a scenario. I sorted the resulting mean differences and used ranks 250 and 9,750 as the limits of the 95% percentile interval.
+Treating all 768 pairs as independent would count repeated tests of the same material as fresh evidence. For each of 10,000 bootstrap samples, I drew 16 scenarios with replacement from each of the three groups. I kept all 16 pairs and both checkpoints’ results together whenever I drew a scenario. I sorted the resulting mean differences and used ranks 250 and 9,750 as the limits of the 95% percentile interval.
 
 For the development-selected checkpoint, I estimated a gain of 21.09 percentage points over baseline (95% interval 14.06 to 28.39). For the unpinned checkpoint, the gain was 34.38 points (25.78 to 42.97). These intervals describe sensitivity to which handwritten scenarios recur, holding the group mix, instructions and trained weights fixed. They leave uncertainty across training runs and transfer to real interviews unmeasured.
 

@@ -1,5 +1,5 @@
 <h2>How I indexed participants’ replies</h2>
-<p>I built a local search index separate from the interview model I trained. The public release contains 187,098 interviews across 82 language codes. The vector file alone holds 3,023,595 passages. I calculated that count from the file size: each vector takes 1,536 bytes, two per dimension.</p>
+<p>I built a local search index separate from my interview model, <code>reasoning_extraction</code>. The public release contains 187,098 interviews across 82 language codes. The vector file alone holds 3,023,595 passages. I calculated that count from the file size: each vector takes 1,536 bytes, two per dimension.</p>
 <p>I indexed only nonempty participant replies, so the interviewer’s questions couldn’t produce matches on their own. I split long replies every 480 tokens and kept shorter replies intact. I saved each passage’s original text, turn number and starting character offset so I could locate a match within a reply.</p>
 <p>I used EmbeddingGemma to encode each passage and query as a vector of 768 numbers. To find similar passages even when the wording differed, I searched the first 256 dimensions, then rescored the candidates using all 768. Separately, I used SQLite’s BM25 to rank passages matching any query term.</p>
 <table>

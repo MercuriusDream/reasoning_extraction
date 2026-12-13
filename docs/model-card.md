@@ -11,7 +11,7 @@ tags: [custom_code, block-attnres, muonclip]
 
 `reasoning_extraction` is a 97.6M-parameter English causal decoder. I built it to test **whether changing only the question makes the model quote a different, relevant sentence from the same passage**. It generates text directly, without intermediate reasoning traces.
 
-**Revision [`main`](https://huggingface.co/MercuriusDream/reasoning_extraction/tree/main).** I held the embeddings fixed through both stages of quotation training. I chose `main` on development data before opening the blind test. It quoted the correct sentence for both questions in **162/768 pairs (21.09%)**, up from 0/768 for `base`. It gave the same answer to both questions in **440/768 pairs (57.29%)**.
+**Revision [`main`](https://huggingface.co/MercuriusDream/reasoning_extraction/tree/main).** I held the embeddings fixed through both stages of quotation training. I chose step 1,500 on development data before the blind test. `main` quoted the correct sentence for both questions in **162/768 pairs (21.09%)**, up from 0/768 for `base`. It gave the same answer to both questions in **440/768 pairs (57.29%)**.
 
 [Your Thoughts in AI](https://extraction.mercuriusdream.com/) · [Deep dive](https://extraction.mercuriusdream.com/deep-dive/) ([PDF](https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/deep-dive.pdf)) · [Main model card](https://extraction.mercuriusdream.com/model-card/) ([PDF](https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/model-card.pdf))
 
@@ -22,7 +22,9 @@ tags: [custom_code, block-attnres, muonclip]
 | Property | Specification |
 | --- | --- |
 | Developer | [mercuriusdream](https://huggingface.co/MercuriusDream), independent research |
-| Checkpoint | `v7-varied-rep1-cool-tight` in [MercuriusDream/reasoning_extraction](https://huggingface.co/MercuriusDream/reasoning_extraction) |
+| Model | [reasoning_extraction](https://huggingface.co/MercuriusDream/reasoning_extraction) |
+| Checkpoint | Foundation-005 |
+| Run for `main` | `v7-varied-rep1-cool-tight` |
 | Architecture | `Foundation005ForCausalLM`, 12 layers, width 768, 12 attention heads |
 | Feed-forward and positions | SwiGLU width 2,048, RMSNorm (epsilon 1e-6), RoPE (theta 10,000) |
 | Vocabulary | 16,384 byte-level BPE tokens, tied input and output embeddings |
@@ -30,11 +32,11 @@ tags: [custom_code, block-attnres, muonclip]
 | Weights | 97,573,632 parameters in 122 FP32 tensors, about 390 MB |
 | License | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) |
 
-The decoder uses [Block Attention Residuals](https://arxiv.org/abs/2603.15031) (Block AttnRes) in four blocks of three layers. At each token, 24 learned queries across the network mix information from the embeddings, completed blocks and the current partial block. All five revisions share the [configuration](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/config.json), [tokenizer](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/tokenizer.json) and [standalone PyTorch implementation](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/native_model.py).
+The decoder uses [Block Attention Residuals](https://arxiv.org/abs/2603.15031) (Block AttnRes) in four blocks of three layers. At each token, 24 learned queries across the network mix information from the embeddings, completed blocks and the current partial block. All five Hub branches share the [configuration](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/config.json), [tokenizer](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/tokenizer.json) and [standalone PyTorch implementation](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/native_model.py).
 
 ## Intended uses
 
-Use these checkpoints for controlled experiments with short, single-turn English inputs. You can vary the question, instruction or sentence order, then measure whether the model changes its answer appropriately. The revisions also let you measure how quotation training affects language modeling and summarization.
+The revisions here are Hub branches, one per variant of `reasoning_extraction`. For short, single-turn English inputs, vary the question, instruction or sentence order and check how the answer changes. Compare revisions to measure how quotation training affects language modeling and summarization.
 
 For any proposed quotation, check **both** that the words appear together in the source and that they support the claim in context. A verbatim sentence can refer to the wrong person, time or condition. Avoid automated citation, decisions about individuals and attribution of generated text to interview participants.
 
@@ -104,9 +106,9 @@ Verified output on `main`: `Reviews still take most of Friday.` Other revisions 
 
 I used English interviews from Anthropic’s [Your thoughts on AI, public release v1](https://institute.anthropic.com/your-thoughts-on-ai/download/). Of 187,098 interviews across 82 language codes, 93,372 carry the English tag. I split by interview and drew separate pools for language training, writing and preference judgments.
 
-I initialized Foundation-002 at random, then continued from its supervised checkpoint with 8,192 additional language-training interviews in Foundation-003. The **003 language checkpoint** initialized Foundation-005. The separate 001 pilot, later 003 specializations and all of 004 fall outside this lineage. Across 002, 003 and 005, language training covered **50,855,936 next-token targets** before replay.
+Foundation-001 through Foundation-005 label checkpoints of `reasoning_extraction`. I started from random weights for 002, then resumed its supervised checkpoint for 003 with 8,192 more language-training interviews. For 005 I used the **003 language checkpoint**, bypassing later 003 variants and 004. The 001 pilot was separate. Language training across 002, 003 and 005 covered **50,855,936 next-token targets** before replay.
 
-Foundation-005 allocated 41,344 additional English interviews for training: 32,768 for language modeling, 4,096 for writing, 384 for feedback and 4,096 shared by two separate online experiments. Neither online experiment contributed updates to `base`. The language pool supplied 471,076 question–answer pairs and 155,648 windows of 256 prediction targets.
+For 005, I allocated 41,344 more English interviews for training: 32,768 for language modeling, 4,096 for writing, 384 for feedback and 4,096 shared by two separate online experiments. Neither online experiment contributed updates to `base`. The language pool supplied 471,076 question–answer pairs and 155,648 windows of 256 prediction targets.
 
 | Foundation-005 stage | Selected step / full run | Training signal through selection |
 | --- | ---: | --- |
@@ -123,7 +125,7 @@ Evidence training and supervised fine-tuning mixed response loss (82%) with lang
 
 After `base`, I used **only fictional examples**. Each pair presents the same passage with two questions and two different target sentences. The examples contrast similar objects, past and present actions, or activities the speaker allows and forbids. I excluded held-out passages from the training pool.
 
-The two first-stage runs used the same 288,000 pairs for one full pass. `plain-control` always used `Evidence:`. `tight-kl` varied the instruction. I initialized `main` from step 10,000 of `tight-kl` and ran a second stage at a lower learning rate.
+Two runs each saw the same 288,000 pairs once. I used only `Evidence:` for `plain-control` and varied instructions for `tight-kl`. From the `tight-kl` checkpoint at step 10,000, I ran a second stage at a lower learning rate to produce `main`.
 
 | Revision | Released / scheduled steps | Peak learning rate | Warmup steps | KL weights |
 | --- | ---: | ---: | ---: | ---: |
@@ -191,7 +193,7 @@ Of the 1,168 literal outputs from `main`, **347 quoted the sentence answering th
 
 For the extra group I changed both the passage length and the reasoning required. The score reflects those changes together.
 
-On a separate two-line retrieval test, all seven evaluated checkpoints, including two unreleased runs, scored **0/128 pairs**. Each question requested one labeled eight-word line verbatim. [Blind test and limitations](https://extraction.mercuriusdream.com/#blind-test) · [Full evaluation](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/evaluation.json)
+On a separate two-line retrieval test, all seven checkpoints, including two unreleased variants, scored **0/128 pairs**. Each question requested one labeled eight-word line verbatim. [Blind test and limitations](https://extraction.mercuriusdream.com/#blind-test) · [Full evaluation](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/evaluation.json)
 
 ### Retention on held-out interviews
 
@@ -232,7 +234,7 @@ Together these runs took **29.4 minutes** in the training loop plus **1.9 minute
 
 ## Files and reproducibility
 
-Each revision has its own [weights](https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/model.safetensors), [integrity manifest](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/SHA256SUMS) and [attribution and modification history](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/NOTICE.md). Packaging adds only `format="pt"` to the safetensors metadata. The tensor bytes are unchanged. Use the following SHA-256 digests to distinguish the Hub files from the original training artifacts recorded in the evaluation.
+Each branch has its own [weights](https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/model.safetensors), [integrity manifest](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/SHA256SUMS) and [attribution and modification history](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/NOTICE.md). Packaging adds only `format="pt"` to the safetensors metadata. The tensor bytes are unchanged. Use the following SHA-256 digests to distinguish the Hub files from the original training artifacts recorded in the evaluation.
 
 - `main` release: `60ee746396572ef9f962ef571546e677c6473a6ebf060f1f038efb28b66d0a6c`
 - `main` training artifact: `5df9baf66e8261b43f2dcb2d2281261f5bc7c7c8718677cb00a309306494784d`

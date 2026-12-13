@@ -1,4 +1,6 @@
-"""Create or remeasure the public storage grid. See the release README for the input layout.
+"""Build or remeasure six storage formats for each of the five reasoning_extraction branches.
+
+All five branches come from the Foundation-005 checkpoint. See the release README for the input layout.
 
 Only the open, synthetic probes in probes.json enter the model. Predictions never leave
 this process. Each probe yields two orders x two questions x two candidate continuations.

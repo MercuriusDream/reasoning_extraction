@@ -1,5 +1,5 @@
 <h2>How I split the interviews</h2>
-<p>Across five Foundation runs, I selected 72,384 distinct English interviews, including 48,160 for pretraining. I counted each interview once, regardless of how many question–answer pairs or exercises it supplied.</p>
+<p>Across five training runs, I selected 72,384 distinct English interviews, including 48,160 for pretraining. I counted each interview once, however many question–answer pairs or exercises it supplied.</p>
 <p>I hashed each interview ID with <code>SHA-256</code> to assign it to one of 100 buckets: 80 for training, 10 for validation and 10 for testing. I then filled task quotas from those buckets. Each interview stayed in the same split across runs. Someone who gave two interviews could still appear in two splits.</p>
 <table>
 <caption>New interviews by run</caption>

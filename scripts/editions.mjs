@@ -129,7 +129,7 @@ function systemCard() {
     return {id, title: esc(title), body: html + (more ? `<div class="system-links">${more}</div>` : ''),
       text: `## ${title}\n\n${article}`};
   });
-  const text = `# Your Thoughts in AI: System card\n\nmercuriusdream · 13 December 2026\n\n[Online](${site}system-card/) · [PDF](${site}system-card.pdf) · [Foundation](${site}deep-dive/#foundation) · [Stage data](${site}stages.json) · [005 model card](${site}model-card/) · [Weights](${hub})\n\n${sections.map(s => s.text).join('\n\n')}\n\n[References and sources](${site}system-card/#references) · [Original public interview release](https://institute.anthropic.com/your-thoughts-on-ai/download/)\n`;
+  const text = `# Your Thoughts in AI: System card\n\nmercuriusdream · 13 December 2026\n\n[Online](${site}system-card/) · [PDF](${site}system-card.pdf) · [Foundation](${site}deep-dive/#foundation) · [Stage data](${site}stages.json) · [Model card](${site}model-card/) · [Weights](${hub})\n\n${sections.map(s => s.text).join('\n\n')}\n\n[References and sources](${site}system-card/#references) · [Original public interview release](https://institute.anthropic.com/your-thoughts-on-ai/download/)\n`;
   if (process.argv.includes('--check')) {
     if (read('system-card.md') !== text) throw Error('Stale system card');
   } else writeFileSync(new URL('system-card.md', root), text);
@@ -139,15 +139,18 @@ function systemCard() {
 function build(slug, title, description, alt, sections = []) {
   const canonical = site + slug + '/';
   const paper = slug === 'paper';
+  const cover = slug === 'playground' ? 'social-05.png' : 'social-04.png';
   const name = paper ? paperTitle + ': ' + subtitle : 'Your Thoughts in AI: ' + title;
   const head = between('<!doctype html>', '  <link rel="preload" href="/veil.js"')
     .replace('<html lang="en">', `<html lang="en" data-edition="${slug}">`)
     .replaceAll('Your Thoughts in AI', name)
     .replace(/((?:name="description|property="og:description|name="twitter:description)" content=")[^"]+/g, `$1${description}`)
     .replace(/(image:alt" content=")[^"]+/g, `$1${alt}`)
-    .replaceAll(site + 'social-05.png', canonical + 'social-04.png').replaceAll(site + '"', canonical + '"')
+    .replaceAll(site + 'social-05.png', canonical + cover).replaceAll(site + '"', canonical + '"')
     .replace('report.pdf', slug + '.pdf');
-  const header = between('<body>', '    <main').replace('home-link', 'family-link')
+  const header = between('<body>', '    <main')
+    .replace('home-link" href="https://mercuriusdream.com/" aria-label="Back to 霧雲"',
+             'overview-link" href="/" aria-label="Back to overview"')
     .replace(' aria-current="page"', '').replace(`href="/${slug}/"`, `href="/${slug}/" aria-current="page"`)
     .replace('href="/system-card/"', slug === 'model-card' ? 'href="/system-card/" aria-current="location"' : 'href="/system-card/"');
   if (slug === 'playground') {
@@ -181,7 +184,7 @@ ${header}<main id="main" tabindex="-1">
     <div class="resources">
       <a href="/${slug}.pdf">${title} (PDF)</a>
       ${paper ? '<a href="#glance">At a glance</a><a href="#sizes">Precision</a><a href="/paper.md">Markdown</a>' : slug === 'deep-dive' ? '<a href="#foundation">Foundation · 15 articles</a>' : '<a href="/deep-dive/#foundation">Foundation</a>'}
-${system ? '      <a href="/model-card/">005 model card</a><a href="https://huggingface.co/datasets/MercuriusDream/foundation-measurements">Dataset</a>' : slug === 'model-card' ? `      <a href="${hub}#run-locally">Run on CPU</a>` : ''}
+${system ? '      <a href="/model-card/">Model card</a><a href="https://huggingface.co/datasets/MercuriusDream/foundation-measurements">Dataset</a>' : slug === 'model-card' ? `      <a href="${hub}#run-locally">Run on CPU</a>` : ''}
       <a href="/references.bib">BibTeX</a>
       <a href="${hub}"><img src="/huggingface.svg" alt="" width="95" height="88">Weights</a>
     </div>
@@ -207,16 +210,16 @@ ${footer}`;
   } else writeFileSync(new URL(path, root), html);
   console.log(`${path}: ${sections.length} sections`);
 }
-build('playground', 'Playground', 'Interview Foundation-005 in your browser. Try a follow-up, change the sampling settings or ask again. Your conversation stays on your device.',
-  'Playground. Interview Foundation-005 on your device with WebGPU.');
-build('paper', 'Paper', 'A model copied valid spans on both questions in 524 pairs, yet chose both requested sentences on just 162. Compare five checkpoints, three controls and six storage formats.',
+build('playground', 'Playground', 'Interview reasoning_extraction in your browser using the Foundation-005 checkpoint. Try a follow-up or change the sampling settings. Your conversation stays on your device.',
+  'Playground. Interview reasoning_extraction on your device with WebGPU.');
+build('paper', 'Paper', 'On 524 question pairs, reasoning_extraction copied two valid spans. Only 162 pairs had both requested sentences. Compare five branches, three controls and six storage formats.',
   'When copying is not answering. Out of 768 pairs, the model got both right on 162, one on 393 and neither on 213.', manuscript());
 build('deep-dive', 'Deep dive',
-  'My model matched 128 summaries to the right replies. When I asked it to copy a few words, it succeeded 66 times. I rephrased the request. It missed all 128.',
+  'I trained reasoning_extraction to match summaries to replies. It matched all 128. When I asked it to copy a few words, it succeeded 66 times. I rephrased the request. It missed all 128.',
   'Your Thoughts in AI — Deep dive. A teal curve shows validation loss falling from 2.676 to 2.384 over 9,728 updates.', dive());
 build('system-card', 'System card',
-  'I trained five generations of a small language model. Here’s what each one saw, what I tested, where it failed and which weights you can use.',
+  'I trained reasoning_extraction across five experiments. Here’s what each checkpoint saw, what I tested, where it failed and which weights you can use.',
   'Your Thoughts in AI — System card. The 001 pilot stands alone. Training continued from 002 to 003, then branched to 004 and 005.', systemCard());
 build('model-card', 'Model card',
-  'Five checkpoints of an English decoder with 97,573,632 parameters. I use these weights to study how a change in the question affects which sentence the model quotes.',
+  'The model is reasoning_extraction, an English decoder with 97,573,632 parameters. I released five branches of its Foundation-005 checkpoint.',
   'Your Thoughts in AI — Model card. Four burnt-orange stacks of three layers depict the 97,573,632-parameter decoder.', card());

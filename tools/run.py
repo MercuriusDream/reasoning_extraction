@@ -1,4 +1,6 @@
-"""Run Foundation-005 locally with the adjacent native_model.py. No network access.
+"""Run reasoning_extraction locally with the adjacent native_model.py. No network access.
+
+Choose weights from the Foundation-005 checkpoint or one of its quotation branches.
 
 The GGUF layouts require this decoder. Compressed matrices are expanded to FP32
 before inference. Scaled E4M3FN uses SafeTensors plus an adjacent tokenizer.json.
@@ -21,6 +23,7 @@ def export_gguf(path, state, tokenizer, precision='f32'):
     if path.exists():
         raise FileExistsError(f'Refusing to replace {path}')
     writer = GGUFWriter(path, ARCH)
+    # Preserve the published GGUF metadata for byte-for-byte reproduction.
     writer.add_name('Foundation-005 · native ' + ('FP32' if precision == 'f32' else precision.upper()))
     writer.add_context_length(256)
     writer.add_embedding_length(768)
@@ -97,7 +100,7 @@ def load(path):
     from gguf import GGUFReader, GGMLQuantizationType as Type, dequantize
     reader = GGUFReader(path)
     if reader.get_field('general.architecture').contents() != ARCH or len(reader.tensors) != 122:
-        raise ValueError('Expected a Foundation-005 GGUF produced by this runner')
+        raise ValueError('Expected a reasoning_extraction GGUF with the foundation005 architecture produced by this runner')
     if any(t.tensor_type not in (Type.F32, Type.F16, Type.Q8_0, Type.Q6_K, Type.Q4_0) for t in reader.tensors):
         raise ValueError('Unsupported tensor encoding')
     state = {t.name: torch.from_numpy(dequantize(t.data, t.tensor_type).copy()) for t in reader.tensors}
@@ -123,7 +126,8 @@ def generate(model, tokenizer, question, passage):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--model', type=Path, default=ROOT / 'model.safetensors')
+    parser.add_argument('--model', type=Path, default=ROOT / 'model.safetensors',
+                        help='path to a GGUF or SafeTensors file (default: model.safetensors beside this script)')
     output = parser.add_mutually_exclusive_group()
     output.add_argument('--export-gguf', type=Path, help='write a custom GGUF; requires gguf==0.19.0')
     output.add_argument('--export-fp8', type=Path, help='write scaled FP8 SafeTensors; keep tokenizer.json alongside')

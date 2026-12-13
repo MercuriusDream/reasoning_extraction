@@ -25,7 +25,7 @@ const entries = readdirSync(chapters).filter(f => f.endsWith('.md')).sort().map(
 if (entries.length !== 15) throw Error('Expected 15 Foundation articles');
 const words = entries.reduce((n, article) => n + article.words, 0);
 const dataset = 'https://huggingface.co/datasets/MercuriusDream/foundation-measurements';
-const lead = 'I started by looking for a better way to search interviews. I ended up training five generations of a language model. Here are the choices I made along the way, including the experiments I left out of the final weights.';
+const lead = 'I started by looking for a better way to search interviews. I ended up training a language model, reasoning_extraction. Foundation-001 through Foundation-005 are its numbered checkpoints. Here’s how I trained them and which weights I carried forward.';
 const book = `# Your Thoughts in AI: Foundation
 
 mercuriusdream · 13 December 2026
@@ -42,7 +42,7 @@ ${entries.map(({id, title, text}) => `## ${id} · ${title}\n\n${text}`).join('\n
 
 ## Sources and scope
 
-The records lines identify my experimental notes and measurement snapshots. The [public articles](https://github.com/MercuriusDream/extraction/tree/main/docs/foundation) and [stage histories](${origin}/stages.json) include the measured outcomes. The downloadable model branches are the five checkpoints from the final release. An earlier checkpoint’s fingerprint records which weights I evaluated; it is not a download link.
+The records lines identify my experimental notes and measurement snapshots. The [public articles](https://github.com/MercuriusDream/extraction/tree/main/docs/foundation) and [stage histories](${origin}/stages.json) include the measured outcomes. The five downloadable branches hold the Foundation-005 preference checkpoint (\`base\`) and four checkpoints trained from it. An earlier checkpoint’s fingerprint records which weights I evaluated; it is not a download link.
 
 Interview source: Anthropic Institute, [Your thoughts on AI, public release v1](https://institute.anthropic.com/your-thoughts-on-ai/download/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I counted metadata, selected English training examples, trained models and computed aggregate evaluations. I have omitted the interviews. This is independent research, separate from the [Institute’s analysis](https://institute.anthropic.com/your-thoughts-on-ai/analysis/). [References and technical papers](${origin}/deep-dive/#references).
 `;

@@ -1,14 +1,14 @@
 # How single answers hide paired errors
 
-The unpinned model answered 878 of 1,536 questions correctly. For 350 of those correct answers, it missed the other question about the same passage. Those answers account for the entire gap between 57.16% accuracy on individual questions and 34.38% accuracy on pairs.
+The unpinned checkpoint answered 878 of 1,536 questions correctly. For 350 of those correct answers, it missed the other question about the same passage. Those answers account for the entire gap between 57.16% accuracy on individual questions and 34.38% accuracy on pairs.
 
 I recovered the distribution of errors from two counts. Let E count exact answers and B count pairs with both answers exact. Each solved pair contributes two to E. The remaining E − 2B correct answers each belong to a different pair with exactly one success. That leaves 768 − E + B pairs with neither answer correct. A pair with one success earns half credit under individual scoring and zero under paired scoring.
 
-In order of **two, one and zero** correct answers, I found 0, 33 and 735 pairs for the base model and 37, 95 and 636 for the plain control. The counts were 174, 406 and 188 for the varied-wording pinned model and 162, 393 and 213 for its continuation. The unpinned model had 264, 350 and 154. Only for this last model did most correct answers belong to fully solved pairs: 528 of 878.
+In order of **two, one and zero** correct answers, I found 0, 33 and 735 pairs for `base` and 37, 95 and 636 for `plain-control`. The counts were 174, 406 and 188 for `tight-kl` and 162, 393 and 213 for its continuation, `main`. Only `unpinned-rep1` (264, 350 and 154) had most of its correct answers in fully solved pairs: 528 of 878.
 
 ## How often did the model repeat a target sentence?
 
-The unpinned model gave identical replies on 294 pairs. I asked how often it repeated a sentence that answered one of the two questions. Each such repetition yields one correct answer and one selection of the opposite question’s target.
+The unpinned checkpoint gave identical replies on 294 pairs. I asked how often it repeated a sentence that answered one of the two questions. Each such repetition yields one correct answer and one selection of the opposite question’s target.
 
 For two-sentence passages I could recover the count exactly. Every literal copy was a complete target sentence. Of 381 pairs with two literal copies, 264 were fully correct. Each of the remaining 117 pairs required at least one opposite selection. I counted exactly 117 opposite selections across all 512 pairs in this group. So in each of those 117 pairs, the model gave the same target sentence twice.
 

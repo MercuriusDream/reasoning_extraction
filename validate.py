@@ -23,7 +23,7 @@ SCRIPTS = ('site.js', 'veil.js', 'interview.js', 'interview-model.js', 'intervie
 PUBLIC = (
     'paper.md', 'comparisons.json', 'precision.json', 'CNAME', 'LICENSE', 'favicon.svg', 'huggingface.svg', 'losses.json', 'corpus.json',
     'robots.txt', 'sitemap.xml', 'llms.txt', 'compute.json', 'training.json', 'styles.css', *SCRIPTS,
-    'playground.css', 'social-05.png',
+    'playground.css', 'social-05.png', 'playground/social-05.png',
     *(directory + name for directory in ROUTES for name in ('index.html', 'og.png', 'social-04.png')),
     *PAGES.values(), 'supplement.pdf', 'references.bib', 'foundation.md', 'foundation.pdf', 'stages.json', 'system-card.md',
     'fonts/zalando-sans-latin.woff2', 'fonts/zen-kaku-gothic-new-kirigumo.woff2',
@@ -165,7 +165,8 @@ def validate_page(root, directory):
     check_aggregate_text(''.join(page.text), name, ''.join(page.prose))
     require(page.canonicals == [canonical] and page.meta.get('og:url') == canonical,
             f'incorrect canonical or og:url in {name}')
-    cover = 'social-04.png' if directory else 'social-05.png'
+    require('reasoning_extraction' in page.meta.get('description', ''), f'missing model name in {name}')
+    cover = 'social-05.png' if page.essay or page.playground else 'social-04.png'
     require(page.meta.get('og:image') == canonical + cover, f'incorrect og:image in {name}')
     for field in ('title', 'description', 'image', 'image:alt'):
         require(page.meta.get('og:' + field) and page.meta.get('twitter:' + field) == page.meta['og:' + field],
@@ -176,8 +177,8 @@ def validate_page(root, directory):
     else:
         require(page.meta.get('citation_pdf_url') == ORIGIN + PAGES[directory], f'incorrect citation_pdf_url in {name}')
     image = (root / directory / cover).read_bytes()
-    if not directory:
-        require(image == (root / 'social-04.png').read_bytes(), 'stale previous social URL')
+    if cover == 'social-05.png':
+        require(image == (root / directory / 'social-04.png').read_bytes(), f'stale previous social URL for {name}')
     require(image == (root / directory / 'og.png').read_bytes(), f'stale OG fallback in {name}')
     require(image.startswith(b'\x89PNG\r\n\x1a\n') and len(image) > 24 and
             struct.unpack('>II', image[16:24]) == (2400, 1260), f'expected a 2400x1260 PNG: {directory}og.png')

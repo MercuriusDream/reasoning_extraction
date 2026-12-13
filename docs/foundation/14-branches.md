@@ -1,6 +1,6 @@
 # 005 · What happened after preferences
 
-Foundation-005 met my target for improvement in summary writing, even though 77 of its 96 summaries failed. In a separate test, exact quotations fell from 66 in 128 attempts to zero when I reworded the request.
+The Foundation-005 preference checkpoint met my target for improvement in writing, though 77 of its 96 summaries failed. In a separate test, exact quotations fell from 66 in 128 attempts to zero when I reworded the request.
 
 ## What counted as usable writing
 

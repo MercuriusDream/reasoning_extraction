@@ -1,5 +1,5 @@
 <h2>A blind test of sentence choice</h2>
-<p>A word-overlap rule solved 412 of 768 question pairs on my blind test. My model, <code>main</code>, solved 162. I chose the model using separate development data, then ran the blind test once.</p>
+<p>A word-overlap rule solved 412 of 768 question pairs on my blind test. The <code>main</code> checkpoint solved 162. I chose it using separate development data, then ran the blind test once.</p>
 <p>I built 16 pairs for each of 48 fictional scenarios by combining two ways of assigning the facts, two sentence orders and four instruction formats. Within each pair I kept the passage fixed and changed only the question. Each question required a different sentence. I counted a pair as correct only if both replies matched their target sentences exactly.</p>
 <p>Always choosing the first sentence solved zero pairs, as did always choosing the last. To measure word overlap, I counted the distinct lowercase ASCII words each sentence shared with the full request. I chose the sentence with the most matches, taking the first in a tie.</p>
 <p><em>Invented example:</em> “A kiln heats clay. A kettle heats water.” For “What heats water?” the second sentence wins by two matches to one. For “What heats the liquid?” the only match in either sentence is “heats”. The tie goes to the kiln.</p>

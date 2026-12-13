@@ -250,14 +250,14 @@ configs:
 
 # Foundation measurements
 
-I trained a small language model on interviews about AI, then asked it to pick the sentence
+I trained `reasoning_extraction` on interviews about AI, then asked it to pick the sentence
 that answered a question. On 440 of 768 fictional test pairs, changing the question did
 nothing to its answer. [Foundation](./foundation.md) is my account of how I got there.
 The [system card](./system-card.md) compares 001–005 and documents what I released.
 
-These are my aggregate results from Foundation-001 through Foundation-005 and later
-synthetic training runs. Use these tables to plot loss curves, audit checkpoint
-selection or compare paired scores. They contain no interview text, individual
+Foundation-001 through Foundation-005 are checkpoint names for `reasoning_extraction`.
+The tables cover the five experiments and later synthetic training runs. Use them to
+plot loss curves, audit checkpoint selection or compare paired scores. They contain no interview text, individual
 observations or model weights. `train` is the Hub's table split, not a training set.
 
 | Config (also the CSV stem) | Rows |
@@ -300,8 +300,8 @@ print(curve.filter(lambda row: row["selected"])[:])
 - `development` counts pairs with both answers correct; plain is total correct minus
   varied. KL is relative to base. Selection maximizes correct pairs within both KL
   limits. `main` starts at the selected `tight-kl` update. Development is not blind.
-- `released_checkpoints` compares five released checkpoints. `both_correct` requires
-  two exact answers per pair. `identical_pairs` counts identical responses within a
+- `released_checkpoints` compares the five released branches of Foundation-005.
+  `both_correct` requires two exact answers per pair. `identical_pairs` counts identical responses within a
   pair. `matches` uses a separate supplied-summary answer-matching task. `blind_groups`
   partitions the same pairs another way and adds the `word_overlap` rule baseline.
   Do not add format and group totals or treat repeated scenarios as independent.

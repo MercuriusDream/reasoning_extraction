@@ -80,7 +80,7 @@ def panel(blind):
                      f'<span aria-hidden="true"><i style="width:{total/(3*n):.4%}"></i></span>'
                      f'<span>{total} / {3*n}</span></li>')
     lines += ['  </ul>', '  <figcaption>Each group contributes 256 pairs. The word-overlap rule wins overall. '
-              'All five checkpoints and the rule solve fewer than 6% of the three-sentence pairs.</figcaption>', '</figure>']
+              'All five branches and the rule solve fewer than 6% of the three-sentence pairs.</figcaption>', '</figure>']
     return '\n'.join(lines)
 
 
@@ -104,7 +104,7 @@ def tradeoff(blind):
     main = blind['released']['main']
     lines += ['  </div>', '  <div class="x-label">Correct quotation pairs out of 768</div>',
               f'  <div class="reading" aria-live="polite">main: {main["matches"]}/128 matched replies · {main["both_correct"]}/768 correct pairs</div>',
-              '  <figcaption>Each point is a checkpoint. I tested matching on interview replies and quotation on fictional passages. '
+              '  <figcaption>Each point is a released branch. I tested matching on interview replies and quotation on fictional passages. '
               '<code>base</code> matched every reply and solved zero quotation pairs. <code>unpinned-rep1</code> solved the most pairs '
               'and missed ten matches. The vertical axis starts at 116 to show the differences.</figcaption>', '</figure>']
     return '\n'.join(lines)
@@ -131,7 +131,7 @@ def training_figures(data):
                         [(key, row['test_nats_per_target'], f'{row["test_nats_per_target"]:.3f}') for key, row in runs.items()], 5,
                         'I scored the same 4,096 next-token targets each time. Shorter bars mean better predictions. '
                         'Each score reflects changes to both the data and the training schedule.'),
-        'stage-time': bars('stage-time', 'Foundation-005 · time by stage',
+        'stage-time': bars('stage-time', 'Checkpoint Foundation-005 · time by stage',
                            [('Language' if key == 'pretrain' else names[key],
                              row['seconds'], f'{row["seconds"] / 60:.2f} min') for key, row in stages.items()],
                            max(row['seconds'] for row in stages.values()),
@@ -147,7 +147,7 @@ def training_figures(data):
         'swap': bars('swap', 'Both questions correct · 576 reworded pairs',
                      [(branch, row['reworded'], str(row['reworded'])) for branch, row in blind['released'].items()],
                      blind['reworded_pairs'],
-                     'These are the five released checkpoints. The highest score came from <code>unpinned-rep1</code>, '
+                     'These are the five released branches of Foundation-005. The highest score came from <code>unpinned-rep1</code>, '
                      'which had already failed the development check for changes to the model’s language predictions.'),
     }
 

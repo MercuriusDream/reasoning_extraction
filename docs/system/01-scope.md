@@ -10,14 +10,14 @@ A separate extractor groups participant answers by question and records claims, 
 
 ## Run the student offline
 
-The student is an English language model with 97.6 million parameters. It cannot search the index. Given an interview question alone, it generates a possible participant reply. Add a passage and it attempts a summary. With an explicit instruction, you can request an exact sentence or a quotation followed by a summary.
+The student, `reasoning_extraction`, is a 97.6M-parameter English model. It cannot search the index. Given an interview question alone, it generates a possible participant reply. Add a passage and it attempts a summary. With an explicit instruction, you can request an exact sentence or a quotation followed by a summary.
 
 For a controlled test, submit the same short fictional passage twice, each time with a different question and no conversation history. Check that each quotation appears verbatim and answers its question. Avoid automated citation, decisions about individuals and attribution of generated replies to participants.
 
 ## Compare checkpoints
 
-Foundation-001 through 005 name five research runs. All five downloadable checkpoints, or saved sets of model weights, derive from 005. I excluded interview transcripts from the release.
+Foundation-001 through Foundation-005 label checkpoints of the same model. A run can save weights at many steps. For example, I used 002’s supervised checkpoint at step 48 for 003.
 
-I trained the student to predict text from English interviews. In 005, two AI models supplied writing examples and judged competing responses. Compare the resulting `base` checkpoint with four revisions I trained further using only fictional passages, each paired with two questions targeting different sentences.
+All five Hub branches derive from 005. For `base`, I trained on English interviews with writing examples and judgments from two AI teachers. For the other four variants I continued on fictional passages alone, each with two questions targeting different sentences. I released no transcripts.
 
 *Records: README.md, Run it and Purpose; docs/search.md; docs/model/intro.md, Your first conversation and What fits in a turn; website docs/model-card.md, Intended uses, How to use the model, Training data and procedure, Bias, risks and limitations.*

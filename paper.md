@@ -8,7 +8,7 @@ mercuriusdream · 13 December 2026 · Independent working paper
 
 ## Abstract
 
-I asked two questions about each fictional passage, changing which sentence the model should return. My development-selected checkpoint copied valid spans for both questions on 524 of 768 pairs, but returned both requested sentences on only 162 (21.09%). The gain over its parent was 21.09 percentage points (95% scenario-bootstrap interval 14.06–28.39). A word-overlap rule solved 412 pairs. The highest-scoring checkpoint solved 264, yet failed on every three-sentence pair and exceeded a development limit on language drift. I separate copying from assignment, measure how rankings change with the test mix and compare six storage formats on a second, public set of 24 passages.
+For each fictional passage, I asked reasoning_extraction two questions that called for different sentences. My development-selected checkpoint (main) copied valid spans for both questions on 524 of 768 pairs, but returned both requested sentences on only 162 (21.09%). Its gain over the baseline (base) was 21.09 percentage points (95% scenario-bootstrap interval 14.06–28.39). A word-overlap rule solved 412 pairs. The highest-scoring checkpoint (unpinned-rep1) solved 264, yet failed on every three-sentence pair and exceeded a development limit on language drift. I separate copying from assignment, measure how rankings change with the test mix and compare six storage formats on a second, public set of 24 passages.
 
 ## Question and contribution
 
@@ -18,7 +18,7 @@ I test whether changing the question alone can redirect the model from one sente
 
 Any deterministic rule that ranks sentences using only the reply and the fixed instructions must return the same text twice. It can answer at most one question correctly. A single successful pair therefore rules out such a rule as a complete account of the model’s behavior. The converse does not hold. A model could use the question to locate the right passage and stop a few words short.
 
-I distinguish two checkpoints throughout. I chose `main` on development data before opening the test. It returned two different answers on 328 pairs and got both right on 162. I also examine `unpinned-rep1`, the highest scorer among six candidates on this test. This retrospective comparison cannot change the selection: the unpinned checkpoint exceeded the development limit on language drift. Across 192 fictional replies presented in four instruction formats, the unpinned checkpoint gave different answers on 474 of 768 pairs. It answered both questions exactly on 264 pairs. Those successes account for just under half of the 539 pairs on which it produced two valid verbatim spans.
+I focus on two checkpoints of `reasoning_extraction`, identified by their release branches. I chose `main` on development data before opening the test. It returned two different answers on 328 pairs and got both right on 162. I also examine `unpinned-rep1`, the highest scorer among six candidates on this test. This retrospective comparison cannot change the selection: the unpinned checkpoint exceeded the development limit on language drift. Across 192 fictional replies presented in four instruction formats, the unpinned checkpoint gave different answers on 474 of 768 pairs. It answered both questions exactly on 264 pairs. Those successes account for just under half of the 539 pairs on which it produced two valid verbatim spans.
 
 The model could identify which information the question asks for, or it could simply favor sentences that share words with the request. I can pass 412 pairs by choosing the sentence with the most distinct words in common with the full request, breaking ties in favor of the earliest sentence. Paired success establishes question sensitivity on these fixed prompts. It leaves open how the model selects a sentence and how often it would succeed on real interviews.
 
@@ -46,27 +46,27 @@ Claude users chose whether to take part in Anthropic’s *Your thoughts on AI* a
 
 I drew from the 93,372 interviews labeled English. I excluded interviews with content warnings and screened adjacent questions and replies for length, contact details and sensitive terms. I assigned whole interviews to training, validation or testing, then filled separate quotas within each split.
 
-The first two runs shared 7,712 interviews. The third added 21,888, and the fourth reused the third run’s practice material. Before the fifth run I excluded those 29,600 interviews plus 1,028 from earlier pilot and teacher work. That explains why the exclusion list reached 30,628.
+I numbered the checkpoints of `reasoning_extraction` Foundation-001 through Foundation-005. The runs for 001 and 002 shared 7,712 interviews. The run for 003 added 21,888, and the run for 004 reused practice material from 003. For 005 I excluded those 29,600 interviews plus 1,028 from earlier pilot and teacher work, for a total of 30,628.
 
-In the fifth run I allocated 42,784 new interviews: 41,344 for training, 416 for validation and 1,024 for testing. I reserved task interviews first, favoring replies that qualified a claim. Writing, feedback and reward experiments accounted for 8,576 training interviews. The remaining 32,768 supplied 471,076 question–answer pairs for language modeling. An interview with several eligible exchanges could therefore contribute repeatedly to training.
+For 005 I allocated 42,784 new interviews: 41,344 for training, 416 for validation and 1,024 for testing. I reserved task interviews first, favoring replies that qualified a claim. Writing, feedback and reward experiments accounted for 8,576 training interviews. The remaining 32,768 supplied 471,076 question–answer pairs for language modeling. An interview with several eligible exchanges could therefore contribute repeatedly to training.
 
-Counting shared interviews once gives 72,384 across all five runs. This total includes held-out interviews and material for separate experiments. It would overstate the training sample for any one model.
+Counting shared interviews once gives 72,384 across all five runs. This total includes held-out interviews and material for separate experiments. It would overstate the training sample for any one checkpoint.
 
 ### Holding the reply fixed
 
-In the fifth run’s blind summary review, 24 of 96 questions also appeared in language training, each with a different reply. To isolate whether a model changes its selection when the question changes, I needed the reverse comparison.
+In the blind summary review for 005, 24 of 96 questions also appeared in language training, each with a different reply. To isolate whether a model changes its selection when the question changes, I needed the reverse comparison.
 
 I wrote 48 fictional scenarios. Two ways of assigning facts and two sentence orders gave me 192 distinct replies. For each reply I asked two questions separately, each requiring a different sentence. A model that copies the same sentence twice must fail at least once, even if it reproduces every word perfectly.
 
 I repeated each comparison in four prompt formats, yielding 768 paired tests. Each scenario thus contributes 16 times, regardless of how often a comparable situation arises in conversation. I can measure the error under these conditions. Estimating its prevalence in volunteer interviews would require knowing how often those interviews present comparable choices and how the model handles them in the original wording.
 
-## Training and model selection
+## Training and checkpoint selection
 
-I used the same 97.6-million-parameter causal decoder throughout Foundation-005. Its 12 layers each have 12 attention heads and a hidden width of 768. One table represents the 16,384 tokens on input and scores them on output. The prompt and response share a 256-token window.
+I used the same 97.6-million-parameter causal decoder at every stage of training for checkpoint Foundation-005. Its 12 layers each have 12 attention heads and a hidden width of 768. One table represents the 16,384 tokens on input and scores them on output. The prompt and response share a 256-token window.
 
-From the 003 language checkpoint I resumed next-token prediction on English interviews. I then taught the decoder to copy and select excerpts before introducing summaries and quotation followed by summary. In both supervised stages I weighted response loss at 82% and language loss at 18%.
+I resumed next-token prediction on English interviews from the language stage of Foundation-003, bypassing its later specializations and all of Foundation-004. I then taught the decoder to copy and select excerpts before introducing summaries and quotation followed by summary. In both supervised stages I weighted response loss at 82% and language loss at 18%.
 
-I selected the lowest summary validation loss at update 456 of 1,524, before the second pass introduced reworded instructions. From that checkpoint I applied direct preference optimization to 331 summary pairs on which two teacher models agreed. The objective rewarded increases in the preferred summary’s log odds over its rival relative to the frozen checkpoint. I call the resulting model `base`.
+I selected the lowest summary validation loss at update 456 of 1,524, before the second pass introduced reworded instructions. From that checkpoint I applied direct preference optimization to 331 summary pairs on which two teacher models agreed. The objective rewarded increases in the preferred summary’s log odds over its rival relative to the frozen checkpoint. I released the resulting checkpoint on the `base` branch.
 
 ### Training the choice between sentences
 
@@ -102,7 +102,7 @@ I then ask whether the unpinned checkpoint passes the exact test twice. Holding 
 
 ## What the controls can solve
 
-I compared the unpinned model with three deterministic rules. I split each reply into sentences at periods, kept the punctuation and marked each rule’s selection as a stopped response. All three rules therefore pass the strict copying test on all 1,536 prompts by construction. The model passes on 1,233. This gives the rules an advantage: they only have to select a sentence, while the model also has to reproduce it and stop.
+I compared `unpinned-rep1` with three deterministic rules. I split each reply into sentences at periods, kept the punctuation and marked each rule’s selection as a stopped response. All three rules therefore pass the strict copying test on all 1,536 prompts by construction. The model passes on 1,233. This gives the rules an advantage: they only have to select a sentence, while the model also has to reproduce it and stop.
 
 ### The ceiling for a fixed position
 
@@ -120,15 +120,15 @@ Word overlap leads in every format. Of 192 pairs per format, it solves 106 in pl
 
 ## How single answers hide paired errors
 
-The unpinned model answered 878 of 1,536 questions correctly. For 350 of those correct answers, it missed the other question about the same passage. Those answers account for the entire gap between 57.16% accuracy on individual questions and 34.38% accuracy on pairs.
+The unpinned checkpoint answered 878 of 1,536 questions correctly. For 350 of those correct answers, it missed the other question about the same passage. Those answers account for the entire gap between 57.16% accuracy on individual questions and 34.38% accuracy on pairs.
 
 I recovered the distribution of errors from two counts. Let E count exact answers and B count pairs with both answers exact. Each solved pair contributes two to E. The remaining E − 2B correct answers each belong to a different pair with exactly one success. That leaves 768 − E + B pairs with neither answer correct. A pair with one success earns half credit under individual scoring and zero under paired scoring.
 
-In order of **two, one and zero** correct answers, I found 0, 33 and 735 pairs for the base model and 37, 95 and 636 for the plain control. The counts were 174, 406 and 188 for the varied-wording pinned model and 162, 393 and 213 for its continuation. The unpinned model had 264, 350 and 154. Only for this last model did most correct answers belong to fully solved pairs: 528 of 878.
+In order of **two, one and zero** correct answers, I found 0, 33 and 735 pairs for `base` and 37, 95 and 636 for `plain-control`. The counts were 174, 406 and 188 for `tight-kl` and 162, 393 and 213 for its continuation, `main`. Only `unpinned-rep1` (264, 350 and 154) had most of its correct answers in fully solved pairs: 528 of 878.
 
 ### How often did the model repeat a target sentence?
 
-The unpinned model gave identical replies on 294 pairs. I asked how often it repeated a sentence that answered one of the two questions. Each such repetition yields one correct answer and one selection of the opposite question’s target.
+The unpinned checkpoint gave identical replies on 294 pairs. I asked how often it repeated a sentence that answered one of the two questions. Each such repetition yields one correct answer and one selection of the opposite question’s target.
 
 For two-sentence passages I could recover the count exactly. Every literal copy was a complete target sentence. Of 381 pairs with two literal copies, 264 were fully correct. Each of the remaining 117 pairs required at least one opposite selection. I counted exactly 117 opposite selections across all 512 pairs in this group. So in each of those 117 pairs, the model gave the same target sentence twice.
 
@@ -138,19 +138,19 @@ Across both groups, repeating a target accounted for 160 to 224 of the 350 pairs
 
 ## When the ranking reverses
 
-On three-sentence replies, the unpinned model copied a valid span for both questions more often than the first pinned stage did: 158 pairs against 140. When I required the exact sentence each question asked for, the ranking reversed. The first pinned stage got 13 pairs right. The unpinned model got none. Its 110 exact answers across 512 prompts fell on 110 different pairs.
+On three-sentence replies, `unpinned-rep1` copied a valid span for both questions more often than `tight-kl` did: 158 pairs against 140. When I required the exact sentence each question asked for, the ranking reversed. The `tight-kl` checkpoint got 13 pairs right. The unpinned checkpoint got none. Its 110 exact answers across 512 prompts fell on 110 different pairs.
 
 I scored 256 pairs per stratum, requiring the model to stop after each answer. Direct replies contained two sentences with distinct cues. Near replies also contained two sentences, with similar cues or facts that differed only slightly. In the extra stratum I added a third sentence and asked questions that called for recognizing a paraphrase or drawing an inference. I cannot separate the effects of those changes.
 
-The unpinned model led on both direct and near, with 139 and 125 correct pairs. The two pinned models trained on varied instructions came within one pair of each other on direct (109 at the first stage, 110 at the second) and extra (13 and 12). Near accounted for their entire 12-pair gap overall: 52 against 40. The plain control scored 28, 8 and 1 on direct, near and extra respectively. The base model scored zero throughout.
+The unpinned checkpoint led on both direct and near, with 139 and 125 correct pairs. The two pinned checkpoints trained on varied instructions came within one pair of each other on direct (109 for `tight-kl`, 110 for `main`) and extra (13 and 12). Near accounted for their entire 12-pair gap overall: 52 against 40. The plain control scored 28, 8 and 1 on direct, near and extra respectively. The baseline, `base`, scored zero throughout.
 
 ### How much weight would change the winner?
 
 I varied the share w assigned to extra from the panel’s one third to 100%, splitting the remaining weight equally between direct and near. For counts D, N and E, the weighted success rate is [(1 − w)(D + N)/2 + wE] / 256.
 
-Across the two shorter strata the unpinned model averaged 132 successes against 80.5 for the first pinned stage. On extra it trailed by 13. The two scores meet when 51.5(1 − w) = 13w, or w = 103/129 (79.84%). Above that share the first pinned stage leads all five models. At 80%, the scores are 10.35% against 10.31%. If the first pinned stage had missed one more extra pair, the unpinned model would still lead.
+Across the two shorter strata `unpinned-rep1` averaged 132 successes against 80.5 for `tight-kl`. On extra it trailed by 13. The two scores meet when 51.5(1 − w) = 13w, or w = 103/129 (79.84%). Above that share `tight-kl` leads all five checkpoints. At 80%, the scores are 10.35% against 10.31%. If `tight-kl` had missed one more extra pair, the unpinned checkpoint would still lead.
 
-The unpinned model falls behind the second pinned stage as w passes 82.61%, then behind the plain control as w passes 99.13%. At 100% the unpinned model ties the base model for last, and even the winner gets only 13 of 256 pairs right (5.08%). I held the mix of 16 scenarios within each stratum fixed. This calculation cannot tell me how often such requests occur or how stable the ranking would be on new scenarios.
+The unpinned checkpoint falls behind `main` as w passes 82.61%, then behind the plain control as w passes 99.13%. At 100% it ties `base` for last, and even the winner gets only 13 of 256 pairs right (5.08%). I held the mix of 16 scenarios within each stratum fixed. This calculation cannot tell me how often such requests occur or how stable the ranking would be on new scenarios.
 
 ## What if I shuffled the answers?
 
@@ -184,9 +184,9 @@ I reversed the sentence order while holding the facts fixed. Separately, I held 
 
 The unpinned checkpoint passed both orders in 96 of 384 comparisons. It passed exactly one order in 72 and failed both in 216. Exchanging the facts gave a similar split: 98 of 384 passed both assignments, 68 passed one and 218 failed both. These counts show how often the outcome changed without identifying a preferred order or assignment.
 
-I measured robustness as the fraction of the 264 successful pairs whose counterpart also passed. Each comparison with two passes contributed twice to the numerator. Reversing order preserved 192 successes (72.7%); exchanging facts preserved 196 (74.2%). Simple agreement in pass status would also credit double failures. The parent model illustrates the problem: it agreed with itself in every comparison because it never passed.
+I measured robustness as the fraction of the 264 successful pairs whose counterpart also passed. Each comparison with two passes contributed twice to the numerator. Reversing order preserved 192 successes (72.7%); exchanging facts preserved 196 (74.2%). Simple agreement in pass status would also credit double failures. The `base` checkpoint illustrates the problem: it agreed with itself in every comparison because it never passed.
 
-I then required eight exact answers per scenario and format: two questions in both orders under both assignments. Across 48 scenarios and four formats, the unpinned checkpoint passed 30 of 192 sets, the first-stage pinned model 16, its cooled successor 12, the plain-only control four and the parent zero. Each complete set contributed four successful pairs. Only 120 of the unpinned checkpoint’s 264 successes (45.5%) survived every combination of order and assignment at a fixed instruction.
+I then required eight exact answers per scenario and format: two questions in both orders under both assignments. Across 48 scenarios and four formats, `unpinned-rep1` passed 30 of 192 sets, `tight-kl` 16, its cooled successor `main` 12, `plain-control` four and `base` zero. Each complete set contributed four successful pairs. Only 120 of the unpinned checkpoint’s 264 successes (45.5%) survived every combination of order and assignment at a fixed instruction.
 
 ## Recognition and generation diverge
 
@@ -216,7 +216,7 @@ Before blind testing, I specified the primary contrast as the development-select
 
 ### What varies across resamples
 
-Treating all 768 pairs as independent would count repeated tests of the same material as fresh evidence. For each of 10,000 bootstrap samples, I drew 16 scenarios with replacement from each of the three groups. I kept all 16 pairs and both models’ results together whenever I drew a scenario. I sorted the resulting mean differences and used ranks 250 and 9,750 as the limits of the 95% percentile interval.
+Treating all 768 pairs as independent would count repeated tests of the same material as fresh evidence. For each of 10,000 bootstrap samples, I drew 16 scenarios with replacement from each of the three groups. I kept all 16 pairs and both checkpoints’ results together whenever I drew a scenario. I sorted the resulting mean differences and used ranks 250 and 9,750 as the limits of the 95% percentile interval.
 
 For the development-selected checkpoint, I estimated a gain of 21.09 percentage points over baseline (95% interval 14.06 to 28.39). For the unpinned checkpoint, the gain was 34.38 points (25.78 to 42.97). These intervals describe sensitivity to which handwritten scenarios recur, holding the group mix, instructions and trained weights fixed. They leave uncertainty across training runs and transfer to real interviews unmeasured.
 
@@ -286,7 +286,7 @@ I measured relative weight error as the Euclidean norm of the difference divided
 
 For `main`, I saw no changed top choices at the 1,342 target positions after FP16 or Q8_0 conversion. The two reconstructions were numerically different: their relative weight errors were 0.0174% and 0.4555%. Of the five Q8_0 files, only `main` preserved every measured choice. Across all five, eight decisions changed. None changed whether a requested sequence passed. A token can change from one wrong choice to another, or change after a prefix the model would never generate.
 
-The smaller Q6_K file changed fewer choices than FP8 on four checkpoints and tied it on the fifth. I counted 20 changed choices for Q6_K and 31 for FP8 across the five runs. The nominal number of bits misses two differences: Q6_K shares scales locally instead of across a whole matrix, and its integer levels are evenly spaced within each group. I did not vary these properties independently.
+The smaller Q6_K file changed fewer choices than FP8 on four checkpoints and tied it on the fifth. Across those checkpoints I counted 20 changed choices for Q6_K and 31 for FP8. The nominal number of bits misses two differences: Q6_K shares scales locally instead of across a whole matrix, and its integer levels are evenly spaced within each group. I did not vary these properties independently.
 
 ### The same score can hide different failures
 
@@ -300,7 +300,7 @@ For `main`, Q4_0 reduced the GGUF from 391.46 to 56.24 decimal megabytes, an 85.
 
 ## Portability of the decoder
 
-I packaged the main checkpoint in [a single GGUF file](https://huggingface.co/MercuriusDream/foundation005-native-gguf) without quantizing it. The file preserves all 122 tensors in single precision and stores the tokenizer under `foundation005.tokenizer_json`. It names the decoder architecture in `general.architecture` but contains no implementation of the decoder. My [Python runner](https://huggingface.co/MercuriusDream/foundation005-native-gguf/blob/main/run.py) reads either GGUF or SafeTensors and uses the same PyTorch decoder for both.
+I packaged the `main` checkpoint of `reasoning_extraction` in [a single GGUF file](https://huggingface.co/MercuriusDream/foundation005-native-gguf) without quantizing it. The file preserves all 122 tensors in single precision and stores the tokenizer under `foundation005.tokenizer_json`. The `general.architecture` field identifies the decoder as `foundation005`. The file contains no implementation of that decoder. My [Python runner](https://huggingface.co/MercuriusDream/foundation005-native-gguf/blob/main/run.py) reads either GGUF or SafeTensors and uses the same PyTorch decoder for both.
 
 The distinction matters at the residual connections. In my [reference implementation](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/461e507af09b125753ac0db0867bc19de65f8cae/native_model.py), I group twelve layers into four blocks of three. At each mixing site, I use a learned query to score the token embedding, the sums of sublayer outputs from each completed block and, when available, the partial sum of the current block. I apply RMS normalization to each source before scoring it at each token position. A softmax across these sources weights the original, unnormalized vectors. I use eleven such mixtures before attention, twelve before the feed-forward networks and one at readout. Even at readout, the relative contributions of the embedding and four completed blocks can differ from token to token.
 
@@ -320,7 +320,7 @@ I distinguish an audit of the published counts from a rerun on the restricted te
 
 Before opening the test panel, I would record the model revisions, weight and tokenizer hashes, evaluator version, precision and hardware. I would compare the [development-selected checkpoint](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/a779fd254c76885e374852915760b19157df1f23/README.md) (`main`) with `base` and label `unpinned-rep1` exploratory. With authorized access, I would verify the protocol and prompt hashes. For each reply and instruction format, I would ask two questions targeting different sentences, decoding each independently and greedily. A pair passes only if both answers stop within 64 decisions each and match their targets exactly after trimming outer whitespace.
 
-I would report the published benchmarks alongside the rerun: 717 exact answers in 1,536 prompts for `main`, but only 162 successful pairs in 768, against 0 in 768 for `base`. I would report the paired accuracy difference in percentage points with a 95% percentile interval from 10,000 paired bootstrap draws (seed 912005, nearest-rank limits). I would resample 16 scenarios with replacement within each difficulty group, keeping both models and all repetitions together. I would report accuracy by format and count successes across both sentence orders at fixed assignment, then across both fact assignments at fixed order (384 tests each).
+I would report the published benchmarks alongside the rerun: 717 exact answers in 1,536 prompts for `main`, but only 162 successful pairs in 768, against 0 in 768 for `base`. I would report the paired accuracy difference in percentage points with a 95% percentile interval from 10,000 paired bootstrap draws (seed 912005, nearest-rank limits). I would resample 16 scenarios with replacement within each difficulty group, keeping results for both checkpoints and all repetitions together. I would report accuracy by format and count successes across both sentence orders at fixed assignment, then across both fact assignments at fixed order (384 tests each).
 
 ### A follow-up on lexical overlap
 
@@ -342,7 +342,7 @@ I would independently vary the presence of an irrelevant sentence and the wordin
 
 I tested 48 handwritten fictional scenarios with fixed prompts and greedy decoding. Repeating them across formats gives me no estimate of error rates in interviews. For each citation, I would locate the exact words, read the surrounding passage for qualifications, and state which part of the claim the quotation supports. If the passage supports a narrower claim, I would narrow the claim before citing it.
 
-I would use invented passages for the proposed tests and keep identifying details out of prompts. I gave the parent model the full question and the first eight tokens of the answer, then counted consecutive matches with the withheld text. That check leaves disclosure by the unpinned checkpoint unmeasured.
+I would use invented passages for the proposed tests and keep identifying details out of prompts. I gave the `base` checkpoint the full question and the first eight tokens of the answer, then counted consecutive matches with the withheld text. That check leaves disclosure by the unpinned checkpoint unmeasured.
 
 ## Data and code availability
 

@@ -21,6 +21,9 @@ PAPERS = {
 }
 
 
+KEYWORDS = 'reasoning_extraction, English interviews, language modeling, evidence selection, Foundation-005'
+
+
 def check(name, metadata):
     path = ROOT / name
     count, title, expected = PAPERS[name]
@@ -28,14 +31,15 @@ def check(name, metadata):
         with pymupdf.open(path) as doc:
             doc.set_metadata({**doc.metadata, 'author': 'mercuriusdream',
                               'subject': 'Independent research on language modeling and question-conditioned quotation',
-                              'keywords': 'English interviews, language modeling, evidence selection, Foundation-005'})
+                              'keywords': KEYWORDS})
             raw = doc.tobytes(garbage=3, deflate=True)
         path.write_bytes(raw)
     with pymupdf.open(path) as doc:
         assert (len(doc), doc.metadata['title'], doc.metadata['author']) == (count, title, 'mercuriusdream')
         assert doc.get_toc() and doc.xref_get_key(doc.pdf_catalog(), 'StructTreeRoot')[0] == 'xref'
         text = ' '.join(' '.join(p.get_text().split()) for p in doc)
-        for phrase in expected + ['References', 'Handa', 'Kimi Team', 'Rafailov']:
+        assert doc.metadata['keywords'] == KEYWORDS, name
+        for phrase in expected + ['reasoning_extraction', 'References', 'Handa', 'Kimi Team', 'Rafailov']:
             assert phrase in text, (name, phrase)
         for i, page in enumerate(doc, 1):
             assert f'{i} / {count}' in page.get_text(), (name, i)
@@ -64,5 +68,5 @@ if __name__ == '__main__':
     args = parser.parse_args()
     for filename in PAPERS:
         with pymupdf.open(ROOT / filename) as source:
-            needs_author = source.metadata['author'] != 'mercuriusdream'
-        check(filename, args.metadata and needs_author)
+            stale = source.metadata['author'] != 'mercuriusdream' or source.metadata['keywords'] != KEYWORDS
+        check(filename, args.metadata and stale)

@@ -1,4 +1,4 @@
-// Foundation-005, one token per pass. All 12 layers share a rolling scratchpad.
+// reasoning_extraction (checkpoint Foundation-005), one token per pass. All 12 layers share a rolling scratchpad.
 // Completed residual blocks occupy slots 1..4 after the embedding in slot 0.
 // Cache entries for earlier positions belong only to this question. A fresh
 // question starts at position 0 and cannot attend to leftover entries.

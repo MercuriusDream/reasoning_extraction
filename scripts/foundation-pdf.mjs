@@ -36,7 +36,8 @@ async function compose() {
     <p class="editions-online"><a href="/deep-dive/#foundation">Read online</a> · <a href="/report.pdf">Research report</a> · <a href="/supplement.pdf">Methods and results</a> · <a href="/model-card.pdf">Model card</a></p>`;
   const emblem = document.querySelector('.book-title .emblem');
   if (emblem) cover.querySelector('.book-title').append(emblem);
-  cover.querySelector('.byline').textContent = document.querySelector('.cover .byline')?.textContent ?? 'mercuriusdream';
+  const byline = document.querySelector('.cover .byline')?.textContent ?? 'mercuriusdream';
+  cover.querySelector('.byline').textContent = `${byline} · Model: reasoning_extraction`;
   const index = cover.querySelector('ol');
   function addLink(id, title, ordinal = '', minutes = '') {
     const row = document.createElement('li');

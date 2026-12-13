@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const origin = 'https://extraction.mercuriusdream.com';
-const cover = path => path === '/' ? '/social-05.png' : `${path}social-04.png`;
+const cover = path => `${path}${['/', '/playground/'].includes(path) ? 'social-05.png' : 'social-04.png'}`;
 const publications = [
   ['/', '/report.pdf'],
   ['/deep-dive/', '/deep-dive.pdf'],
@@ -67,6 +67,17 @@ for (const [path, pdf] of publications) {
     expect(errors).toEqual([]);
   });
 }
+
+test('live playground shows the model and checkpoint separately', async ({ page }) => {
+  await page.goto(`${origin}/playground/`);
+  await expect(page.locator('.welcome p').first()).toContainText('Interview reasoning_extraction');
+  await expect(page.locator('.model-spec strong')).toHaveText('reasoning_extraction');
+  await expect(page.locator('.model-spec')).toContainText('Checkpoint: Foundation-005 · base');
+  await expect(page.locator('[property="og:image"]')).toHaveAttribute('content', origin + cover('/playground/'));
+  await page.locator('.top > a').click();
+  await expect(page).toHaveURL(origin + '/');
+  await expect(page.locator('.reel')).toHaveCount(0);
+});
 
 test('live assets and machine-readable evidence support cross-origin fetches', async ({ page }) => {
   await page.goto('https://mercuriusdream.com/');

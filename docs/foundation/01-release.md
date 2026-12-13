@@ -38,9 +38,9 @@ For my first model experiments I chose English interviews. That one decision lef
 
 My first draw came to 7,712 distinct interviews, about 8.3% of the English total. That included interviews for summaries, feedback and testing. I allocated 7,200 to training the model to predict the next piece of text, called a token.
 
-For that exercise I paired each interviewer turn with the participant reply immediately following it. A follow-up could now supply another pair. In a later experiment, Foundation-005, I drew 32,768 more English interviews for language training. They supplied 471,076 pairs.
+For that exercise I paired each interviewer turn with the participant reply immediately following it. A follow-up could now supply another pair. For run 005, I drew 32,768 more English interviews for language training. They supplied 471,076 pairs.
 
-The Foundation-005 language test drew on 3,800 pairs from 256 fresh interviews. Of the 311,296 tokens I scored, 156,131 came from the interviewer, 143,773 from participants and 11,392 from markers separating the parts of the exchange. A single score over all that text would give the interviewer more weight than the people answering.
+I tested the Foundation-005 language checkpoint on 3,800 pairs from 256 fresh interviews. Of the 311,296 tokens I scored, 156,131 came from the interviewer, 143,773 from participants and 11,392 from markers separating the parts of the exchange. A single score over all that text would give the interviewer more weight than the people answering.
 
 Even counting participant replies alone, I got two quite different measures of repetition. After I ignored capitalization and standardized spacing, 190 of the 3,800 replies matched replies in training or earlier material. That’s 5%. All 190 were eight words or shorter. Leaving them out of the score removed just 610 of the 143,773 participant tokens, or 0.42%.
 

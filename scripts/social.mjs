@@ -24,7 +24,7 @@ try {
     const directory = root + (card === 'home' ? '' : `${card}/`);
     const png = await page.screenshot({ type: 'png' });
     const names = ['og.png', 'social-04.png'];
-    if (card === 'home') names.push('social-05.png');
+    if (card === 'home' || card === 'playground') names.push('social-05.png');
     for (const name of names) {
       await writeFile(directory + name, png);
       console.log(directory + name);

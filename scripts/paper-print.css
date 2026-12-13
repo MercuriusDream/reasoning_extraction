@@ -2,7 +2,7 @@
   size: A4; margin: 24mm 29mm 23mm;
   font: 9pt 'Zalando Sans',sans-serif; color:#454c51;
   @top-left { content:'When copying is not answering'; }
-  @top-right { content:'Foundation-005'; }
+  @top-right { content:'reasoning_extraction'; }
   @bottom-left { content:'Independent working paper  ·  December 2026'; }
   @bottom-right { content:counter(page) ' / ' counter(pages); }
 }

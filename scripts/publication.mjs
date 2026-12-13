@@ -84,23 +84,23 @@ async function compose({ kind, data, losses }) {
   const pages = report ? [
     `<h1>${title}</h1><p class="title-line">Training a small language model on interviews about AI</p>${author}
      <h3>Abstract</h3>
-     <p>I trained a 97.6-million-parameter English language model on public interviews from the Anthropic Institute [1, 2]. I wanted to know whether a model that recognizes a reply can also quote the sentence that answers a particular question.</p>
+     <p>I trained <code>reasoning_extraction</code>, a 97.6-million-parameter English language model, on public interviews from the Anthropic Institute [1, 2]. Could it recognize a reply and quote the sentence that answers a specific question?</p>
      <p>Continued language training cut loss on held-out replies from 4.415 to 3.996 nats per token. After training on summaries and excerpts, the model matched all 128 supplied summaries to the right replies. It failed all 128 reworded requests for an exact excerpt.</p>
-     <p>I then trained on fictional passages with two questions apiece. My selected model answered both questions correctly on 162 of 768 test pairs (21.09%). A rule that counted shared words solved 412 of 768 (53.65%).</p>
+     <p>I then trained on two questions per fictional passage. My selected checkpoint, <code>main</code>, answered both correctly on 162 of 768 test pairs (21.09%). A rule that counted shared words solved 412 of 768 (53.65%).</p>
      <h3>Figure 1. Predicting a reply</h3>
      <div id="reply-test">${html('#reply-test figure')}</div>
      <p>I scored the same 143,773 reply tokens from 256 held-out interviews at each checkpoint. The drop of 0.419 nats raised the geometric mean probability of the observed tokens by a factor of 1.52. I tested the model’s ability to match a summary to its source separately.</p>
      <p class="note"><a href="/supplement.pdf">Methods, results and measurement limits</a> · <a href="${hf}">Open weights</a></p>`,
     `<h2>1. Which interviews shaped the model?</h2>
      <p>People chose whether to take part and whether to share their conversations. I counted 187,098 public interviews across 82 language codes [2]. I drew my training data from the 93,372 English interviews. Anthropic’s wider study includes private interviews [5, 6]. The training subset reflects the choices of English-speaking volunteers.</p>
-     <p>I trained the model to predict each token in questions, replies and the markers between them. After a pilot (001), I started 002 from fresh random weights. I trained the model to predict tokens and then write summaries. I resumed next-token training in 003. For 005 I returned to that language checkpoint, bypassing the later 003 specializations and all of 004 [3].</p>
+     <p>I numbered the checkpoints Foundation-001 through Foundation-005 [3]. After the 001 pilot I started 002 from random weights, first predicting tokens in questions, replies and markers, then writing summaries. I resumed next-token training for 003. For 005 I returned to the 003 language checkpoint, skipping its later specializations and all of 004.</p>
      <h3>Figure 2. Training volume and the shared test</h3>
      ${html('#exposure')}${html('#holdout')}
      <p>For 005 I drew 155,648 windows from 471,076 question–answer pairs in 32,768 new training interviews. Each window contributed 256 predictions. Repeated words count each time they appear.</p>
      <h3>What I held fixed</h3>
      <p>I used a 12-layer decoder with Block AttnRes [7], a 16,384-entry tokenizer, a 256-token context and an adaptation of MuonClip [8]. At each 005 stage I chose the first checkpoint with the lowest validation loss [4]. I reserved the test sets for evaluation.</p>`,
     `<h2>2. Recognizing a reply and copying it</h2>
-     <p>After language training, I taught the model to copy excerpts, then to write summaries and cite evidence. Other models judged pairs of candidate answers. I used those judgments to shift probability toward the preferred answer through direct preference optimization (DPO) [9]. I call the resulting checkpoint <code>base</code>.</p>
+     <p>After language training, I taught the model to copy excerpts, then to write summaries and cite evidence. Other models judged pairs of answers. I used direct preference optimization (DPO) [9] to shift probability toward the preferred answer. I released that checkpoint on the <code>base</code> branch.</p>
      <h3>Figure 3. Ranking replies and generating excerpts</h3>
      <p>I held the question and a machine-written summary fixed. I scored that summary against the original reply and three alternatives. The model passed when the original reply gave the highest mean log probability per summary token.</p>
      ${html('#matching')}
@@ -108,7 +108,7 @@ async function compose({ kind, data, losses }) {
      ${html('#wording')}
      <p>An exact excerpt from the start of a reply passed even when it missed the point. I needed a test where changing the question changed the only acceptable sentence.</p>`,
     `<h2>3. How I chose a checkpoint</h2>
-     <p>I used only fictional passages for this training. I paired each passage with two questions that required different sentences. The model had to return both sentences exactly. I set aside 1,024 plain and 1,024 varied pairs for development.</p>
+     <p>I trained only on fictional passages. Each came with two questions requiring different sentences. Both answers had to match exactly. I tested the same 1,024 development pairs under plain and varied instructions.</p>
      <p>I started two runs from <code>base</code>. I varied the instructions in one and used a single format in the control. Both had the same training budget and optimizer settings. I continued the varied run from <code>tight-kl</code> to produce <code>main</code>.</p>
      <h3>Figure 4. Development performance</h3>
      <p>I used Kullback–Leibler (KL) divergence to measure how far predictions moved from <code>base</code>. I excluded checkpoints above 0.15 for language or 0.30 for plain summaries (hollow dots). I chose the highest remaining score in each run (large dots). The second plot uses a narrower scale.</p>
@@ -130,23 +130,23 @@ async function compose({ kind, data, losses }) {
      <p>Each group contributes 256 pairs. Direct and similar cues appear in two-sentence passages. The third group combines an extra sentence with requests that require paraphrase or inference. Loss change measures the increase from <code>base</code> in nats per held-out reply token.</p>
      ${table(['Method', 'Direct', 'Similar', 'Three sentences', 'All', 'Rate', 'Loss change'], groupRows)}
      <p>Word overlap solved 412 of 768 pairs: 80.47% of the two-sentence cases and none of the three-sentence cases. Similar cues accounted for 198 of its 250-pair lead over <code>main</code>. With three sentences, the strongest checkpoint, <code>tight-kl</code>, solved just 13 of 256 (5.08%).</p>
-     <h3>Why I kept the lower-scoring model</h3>
+     <h3>Why I kept the lower-scoring checkpoint</h3>
      <p>Continuing <code>tight-kl</code> added 30 correct pairs on development. On the blind test <code>main</code> scored one more in the direct group, 12 fewer in the similar group and one fewer with a distractor. Switching checkpoints now would turn the blind test into a second development set.</p>
-     <p>I froze the shared embedding weights in both stages to preserve language prediction. The earlier <code>unpinned-rep1</code> run solved 102 more blind pairs than <code>main</code>. All 264 successes came on two-sentence passages. Its development language KL of 0.1927 exceeded my 0.15 limit.</p>
+     <p>I froze the shared embedding weights in both stages to preserve language prediction. The earlier checkpoint <code>unpinned-rep1</code> solved 102 more blind pairs than <code>main</code>. All 264 successes came on two-sentence passages. Its development language KL of 0.1927 exceeded my 0.15 limit.</p>
      <p>A second unpinned run solved 245 pairs, two with a distractor. It also exceeded the limit (0.2305), and reply loss rose by 0.3807 nats per token. A second pinned run solved 146 pairs and exceeded both KL limits. A controlled test of embedding freezing would keep the starting checkpoint, learning rate and penalties fixed. Here all three varied.</p>
      <p class="note"><a href="/supplement.pdf">Methods and results, S5–S6</a> · <a href="/deep-dive/">Deep dive</a> · <a href="/model-card/">Model card</a></p>`,
     refs,
   ] : [
     `<h1>Methods and Results</h1><p class="title-line">Technical supplement to <a href="/report.pdf"><cite>${title}</cite></a></p>${author}
      <h3>S1. Interview selection and separation</h3>
-     <p>I used public release v1 [1, 2]. The wider study also covers private interviews [5, 6]. I selected 7,712 English interviews for the initial experiments and assigned 7,200 to language training in 001 and 002. I added 8,192 language-training interviews in 003. For 005 I dropped the earlier filter on question text.</p>
+     <p>I numbered the <code>reasoning_extraction</code> checkpoints Foundation-001 through Foundation-005. I chose 7,712 English interviews from public release v1 [1, 2]. I used 7,200 for language training in 001 and 002, adding 8,192 in 003. For 005 I dropped the question-text filter. The wider study includes private interviews [5, 6].</p>
      ${table(['005 allocation', 'Training', 'Validation', 'Test'], [['Language', '32,768', 0, 256], ['Writer', '4,096', 128, 128], ['Preference feedback', 384, 32, 32], ['Blind summary review', 0, 0, 96], ['Online experiments', '4,096', 256, 512], ['Total', '41,344', 416, '1,024']])}
      <p>The two online experiments shared a roster. I counted those interviews once and left both experiments’ updates out of <code>base</code>. I kept interview IDs separate across splits. Different IDs can still belong to the same person. After normalization, 190 of 3,800 fresh language answers also appeared in training or earlier inventories.</p>
      <h3>S2. Architecture and optimizer</h3>
      <p>The decoder has 97,573,632 parameters in 12 layers of width 768. Each layer has 12 attention heads and a 2,048-wide SwiGLU hidden layer. I used rotary positions and a 256-token context. I fitted a byte-level BPE tokenizer with 16,384 entries on the original training text and froze it. The input and output embeddings share weights.</p>
      <p>Block AttnRes [7] groups the layers into four blocks of three. I ramped up the scale in the initial run. The 005 continuation inherited the learned routing. I adapted MuonClip [8] to dense multi-head attention. All heads stayed below the clipping threshold of 100 throughout the recorded 005 stages, so the clipping rule stayed inactive.</p>`,
-    `<h2>S3. The checkpoints behind base</h2>
-     <p>Multiply updates by batch size and 256 targets per window to recover each run’s training volume. I scored all four runs on the same 4,096 question, reply and marker targets. Excluding the separate 001 pilot leaves 50,855,936 training targets before replay.</p>
+    `<h2>S3. Language runs and the path to base</h2>
+     <p>Training targets equal updates × batch size × 256 targets per window. I scored the four language checkpoints on the same 4,096 question, reply and marker targets. Excluding the separate 001 pilot leaves 50,855,936 training targets before replay.</p>
      ${table(['Run', 'Updates', 'Batch', 'Targets', 'Test (nats/target)'], Object.entries(data.language.runs).map(([key, r]) => [key, number(r.updates), r.batch, number(r.targets), r.test_nats_per_target.toFixed(5)]))}
      <h3>Validation selection and held-out tests</h3>
      ${table(['005 stage', 'Selected / run', 'Validation', 'Test', 'Seconds'], losses.charts.map(c => {
@@ -154,12 +154,12 @@ async function compose({ kind, data, losses }) {
        return [c.title, `${number(stage.best_step)} / ${number(stage.steps)}`, Math.min(...c.points.map(p => p[1])).toFixed(5), c.test.toFixed(5), seconds(stage.seconds, 3)];
      }))}
      <p>I chose the earliest update with the lowest validation loss at each stage [4]. The first three rows report cross-entropy in nats per target. I scored excerpts in midtraining and summaries in supervised fine-tuning (SFT), excluding prompts and replay. DPO reports logistic loss on 26 validation and 27 test preference pairs.</p>
-     <h3>Which updates reached the released model?</h3>
+     <h3>Which updates reached base?</h3>
      <p>In midtraining and SFT I weighted response loss at 82% and separately normalized language replay loss at 18%. Up to the selected steps I used 1,096,025 supervised targets and 1,294,848 replay targets. I selected SFT update 456 before the second pass, when I began varying instructions.</p>
      <p>For direct preference optimization (DPO) I used 331 machine-judged pairs, a frozen SFT reference and β = 0.1 [9]. The four stages contributed 14,869 selected updates. I moved language training from CPU to a Radeon AI PRO R9700 after update 325. The 70.19 minutes cover all updates and local evaluation. They exclude earlier runs, setup, teacher calls and verification.</p>
      <p class="note"><a href="/losses.json">All 50 validation observations</a> · <a href="/corpus.json">Corpus and reply losses</a> · <a href="/training.json">Training records</a></p>`,
     `<h2>S4. Development and selection</h2>
-     <p>I tested both first-stage runs on 1,024 plain and 1,024 varied pairs. I required both sentences to match exactly. Both runs started from <code>base</code>. The plain-only control solved zero varied pairs at every evaluation. I began the second stage at update 10,000 of the varied run, <code>tight-kl</code>.</p>
+     <p>Both first-stage runs started from <code>base</code>. I tested each on 1,024 pairs in plain and varied formats, requiring two exact matches. The plain-only control solved zero varied pairs at every evaluation. I began the second stage at update 10,000 of the varied run, <code>tight-kl</code>.</p>
      <h3>First stage · correct pairs by training condition</h3>
      ${table(['Update', 'Control', 'Varied', 'Update', 'Control', 'Varied'], Array.from({ length: 7 }, (_, i) => [i, i + 7].flatMap(j => {
        const point = dev['tight-kl'].points[j];
@@ -169,8 +169,8 @@ async function compose({ kind, data, losses }) {
      ${table(['Update', 'Plain', 'Varied', 'Total', 'Language KL', 'Summary KL', 'Eligible'], dev.main.points.map(p => [number(p.step), p.correct - p.varied, p.varied, p.correct, p.language_kl.toFixed(4), p.summary_kl.toFixed(4), p.eligible ? 'Yes' : 'No']))}
      <p>I required language KL ≤ 0.15 and plain-summary KL ≤ 0.30. Update 2,000 scored 565 but exceeded the language limit. I chose update 1,500, the highest eligible total (560), and <a href="${snapshot}/selection.json">recorded that choice</a> before the blind test.</p>`,
     `<h2>S5. What the scores count</h2>
-     <p>I ran the blind panel once on seven checkpoints [10]. I released the five below. Plain and reworded counts sum to the pairs with both answers correct. I counted identical responses separately. Repeating an answer always misses at least one target.</p>
-     ${table(['Revision', 'Plain /192', 'Reworded /576', 'Both /768', 'Identical /768'], rows.map(([key, r]) => [key, r.plain, r.reworded, r.both_correct, r.identical]))}
+     <p>I tested seven checkpoints once on the blind panel [10] and released five on the branches below. Plain and reworded counts sum to pairs with both answers correct. I counted repeats separately: they always miss at least one target.</p>
+     ${table(['Branch', 'Plain /192', 'Reworded /576', 'Both /768', 'Identical /768'], rows.map(([key, r]) => [key, r.plain, r.reworded, r.both_correct, r.identical]))}
      <p>I also tested a simpler retrieval task: copy a requested eight-word line from two lines labeled North and South. All seven checkpoints scored zero of 128 pairs.</p>
      <h3>Separate interview tests</h3>
      <p>I measured reply loss on 143,773 participant tokens in 256 held-out interviews. Loss rose from 4.1896 nats per token on <code>base</code> to 4.2617 on <code>main</code>. On 128 held-out writer interviews, the number of correctly matched replies for supplied summaries fell from 128 to 125.</p>
@@ -189,7 +189,7 @@ async function compose({ kind, data, losses }) {
      <h3>Compute for the two runs leading to main</h3>
      <p>I used one NVIDIA H200 per run with FP32 parameters and BF16 autocast. I counted supervised response tokens and positions scored for language and summary KL separately. Peak MiB measures PyTorch allocation. Prep covers reference generation.</p>
      ${table(['Stage', 'Selected / run', 'Response tokens', 'KL positions', 'Loop (s)', 'Prep (s)', 'Peak MiB'], [...stages.map(s => computeRow(s.revision, [s])), computeRow('Total', stages)])}
-     <p>The loops include development checks and 3,000 updates past selection. Total time was 1,765.09 + 114.09 = 1,879.18 seconds (31.32 minutes). I excluded parent training, other runs, setup, step-zero evaluation, export and final tests. I report elapsed time for these runs. The separate FLOP estimates in the deep dive cover language training.</p>
+     <p>The loops include development checks and 3,000 updates past selection. Elapsed time was 1,765.09 + 114.09 = 1,879.18 seconds (31.32 minutes). I excluded training through <code>base</code>, other runs, setup, step-zero evaluation, export and final tests. The separate FLOP estimates in the deep dive cover language training.</p>
      <p class="note"><a href="/compute.json">Compute record</a> · <a href="/training.json">Training and test counts</a> · <a href="/report.pdf">Research report, §5</a> · <a href="/deep-dive/">Deep dive</a> · <a href="/model-card/">Model card</a></p>`,
     refs,
   ];

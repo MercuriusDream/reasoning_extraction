@@ -4,7 +4,7 @@ I could score 50% on my new test without reading a word of evidence. All I had t
 
 ## What I could check
 
-Late in Foundation-003, I gave the student a smaller job than writing an interview summary. I wanted a decision I could check exactly, down to what should happen if I changed one fact.
+Late in run 003, I gave the student a smaller job than writing an interview summary. I wanted a decision I could check exactly, down to what should happen if I changed one fact.
 
 I built 49,150 practice prompts from 12,288 interviews, arranging the prompts in pairs. In the quotation exercise, I asked which of two speakers a quotation belonged to, then swapped the speaker assignments. In the rule exercise, I gave the student a hypothetical rule and a card of facts, then flipped one true-or-false fact. The options stayed in place, but the correct choice switched sides. That’s why always picking A gets exactly one question right in every pair.
 
@@ -44,6 +44,6 @@ For a stricter test, I tried both possible proposals on both members of each pai
 
 The ranking specialist passed 983 of 1,024 quotation groups. It passed just 107 of 1,024 rule groups. When I swapped the speakers, the student usually followed the quotation. When I changed the fact that determined the action, it failed the full test nearly nine times in ten.
 
-I carried the ranking specialist’s weights into Foundation-004 with a narrower question. How much difference would it make to keep the facts and rules fixed and change only how I named the actions?
+I took the Foundation-003 ranking checkpoint into run 004 with a narrower question. How much difference would it make to keep the facts and rules fixed and change only how I named the actions?
 
 *Records: CONTINUATION.md · What changed, What the verifiable rewards taught; rewards.md · Two ways to commit, How the verifier assigns credit; results.md · What ranking actually changed, The action-name experiment.*

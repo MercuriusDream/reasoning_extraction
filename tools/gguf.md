@@ -6,17 +6,17 @@ base_model: MercuriusDream/reasoning_extraction
 tags: [foundation005, custom_code, pytorch, quantized]
 ---
 
-# Foundation-005 · five checkpoints, six storage formats
+# reasoning_extraction · five branches, six storage formats
 
 **These weights need the native Python decoder. They do not load as ordinary Llama models in llama.cpp, Ollama or LM Studio.** The optional [LM Studio tool](#lm-studio) runs Python separately. I restored each variant to FP32 on CPU before evaluation. Smaller downloads do not reduce the size of the restored tensors.
 
-[Working paper](./paper.pdf) · [Interactive figures](https://extraction.mercuriusdream.com/paper/) · [Measurements](./precision.json) · [Probes](./probes.json) · [Source models](https://huggingface.co/MercuriusDream/reasoning_extraction) · [System card](https://extraction.mercuriusdream.com/system-card/)
+[Working paper](./paper.pdf) · [Interactive figures](https://extraction.mercuriusdream.com/paper/) · [Measurements](./precision.json) · [Probes](./probes.json) · [Source model](https://huggingface.co/MercuriusDream/reasoning_extraction) · [System card](https://extraction.mercuriusdream.com/system-card/)
 
-I trained this 97,573,632-parameter decoder to select evidence from short English passages. I released the five checkpoints below, all derived from Foundation-005. They have the same tokenizer and computation graph. On the original evaluation, `main` answered both questions correctly on 162 of 768 fictional pairs, compared with 412 for a word-overlap rule. None of the compressed copies has a new score on that sealed test.
+I trained `reasoning_extraction`, a 97,573,632-parameter decoder, to select evidence from short English passages. The five release branches share the Foundation-005 checkpoint from training run 005. The `base` branch holds that checkpoint before quotation training. The other four branches continue from it on synthetic examples. All five use the same tokenizer and computation graph. On the original evaluation, `main` answered both questions correctly on 162 of 768 fictional pairs, compared with 412 for a word-overlap rule. None of the compressed copies has a new score on that sealed test.
 
 ## Run locally
 
-Use Python 3.12 in a new environment and install the Hugging Face CLI. Pick **one** model. This example downloads the 56 MB Q4_0 version of `main`. Review the Python files and requirements before running them.
+Use Python 3.12 in a new environment and install the Hugging Face CLI. Pick **one** weights file. This example downloads the 56 MB Q4_0 version of `main`. Review the Python files and requirements before running them.
 
 ```sh
 hf download MercuriusDream/foundation005-native-gguf --local-dir foundation run.py native_model.py requirements.txt foundation005-main-q4_0.gguf
@@ -35,7 +35,7 @@ The model may repeat text, return the wrong sentence or invent a reply. I check 
 
 ## Choose a file
 
-Names are `foundation005-<branch>-<format>.gguf` except for FP8. Replace `main` with `base`, `plain-control`, `tight-kl` or `unpinned-rep1` to change the training history. [All 30 links by checkpoint](https://extraction.mercuriusdream.com/paper/#downloads).
+Names are `foundation005-<branch>-<format>.gguf` except for FP8. Replace `main` with `base`, `plain-control`, `tight-kl` or `unpinned-rep1` to choose a different branch. [All 30 links by branch](https://extraction.mercuriusdream.com/paper/#downloads).
 
 | Main file | MB | Changed next-token choices / 1,342 | Exact pairs / 48 |
 |---|---:|---:|---:|
@@ -72,14 +72,14 @@ GGUF choices: `f32`, `f16`, `q8_0`, `q6_k`, `q4_0`. Q6_K **export only** needs a
 
 ## LM Studio
 
-I tested the FP32 and Q4_0 files with the LM Studio 0.4.26+4 CLI and its llama.cpp 2.86.1 runtime. Neither appeared as a loadable model. Standalone llama.cpp build 11669 rejected the `foundation005` architecture. Relabeling the graph as Llama would silently change the residual computation.
+I tested the FP32 and Q4_0 files with the LM Studio 0.4.26+4 CLI and its llama.cpp 2.86.1 runtime. Neither appeared as a loadable model. Standalone llama.cpp build 11669 rejected the `foundation005` architecture. The files retain `foundation005` as the architecture identifier and `Foundation-005` in the GGUF name for reproducibility. Relabeling the graph as Llama would silently change the residual computation.
 
-For tool-capable chats, download [lm_tool.py](./lm_tool.py) next to the runner and install `mcp==1.30.0` into the same Python environment. In [LM Studio’s MCP configuration](https://lmstudio.ai/docs/app/mcp), merge this server entry with existing entries, substituting absolute paths. The Python process loads one fixed file and exposes `extract_quote(question, passage)` over stdio.
+For tool-capable chats, download [lm_tool.py](./lm_tool.py) next to the runner and install `mcp==1.30.0` into the same Python environment. In [LM Studio’s MCP configuration](https://lmstudio.ai/docs/app/mcp), merge this server entry with existing entries, substituting absolute paths. The Python process loads one fixed file and exposes `extract_quote(question, passage)` over stdio. The MCP server still identifies itself as `Foundation-005` for compatibility.
 
 ```json
 {
   "mcpServers": {
-    "foundation005": {
+    "reasoning_extraction": {
       "command": "/path/to/venv/bin/python",
       "args": ["/path/to/foundation/lm_tool.py", "--model", "/path/to/foundation/foundation005-main-q4_0.gguf"]
     }

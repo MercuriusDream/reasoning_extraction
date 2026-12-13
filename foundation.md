@@ -2,7 +2,7 @@
 
 mercuriusdream · 13 December 2026
 
-I started by looking for a better way to search interviews. I ended up training five generations of a language model. Here are the choices I made along the way, including the experiments I left out of the final weights.
+I started by looking for a better way to search interviews. I ended up training a language model, reasoning_extraction. Foundation-001 through Foundation-005 are its numbered checkpoints. Here’s how I trained them and which weights I carried forward.
 
 [Read online](https://extraction.mercuriusdream.com/deep-dive/#foundation) · [PDF](https://extraction.mercuriusdream.com/foundation.pdf) · [Stage histories](https://extraction.mercuriusdream.com/stages.json) · [Dataset](https://huggingface.co/datasets/MercuriusDream/foundation-measurements) · [Weights](https://huggingface.co/MercuriusDream/reasoning_extraction)
 
@@ -64,9 +64,9 @@ For my first model experiments I chose English interviews. That one decision lef
 
 My first draw came to 7,712 distinct interviews, about 8.3% of the English total. That included interviews for summaries, feedback and testing. I allocated 7,200 to training the model to predict the next piece of text, called a token.
 
-For that exercise I paired each interviewer turn with the participant reply immediately following it. A follow-up could now supply another pair. In a later experiment, Foundation-005, I drew 32,768 more English interviews for language training. They supplied 471,076 pairs.
+For that exercise I paired each interviewer turn with the participant reply immediately following it. A follow-up could now supply another pair. For run 005, I drew 32,768 more English interviews for language training. They supplied 471,076 pairs.
 
-The Foundation-005 language test drew on 3,800 pairs from 256 fresh interviews. Of the 311,296 tokens I scored, 156,131 came from the interviewer, 143,773 from participants and 11,392 from markers separating the parts of the exchange. A single score over all that text would give the interviewer more weight than the people answering.
+I tested the Foundation-005 language checkpoint on 3,800 pairs from 256 fresh interviews. Of the 311,296 tokens I scored, 156,131 came from the interviewer, 143,773 from participants and 11,392 from markers separating the parts of the exchange. A single score over all that text would give the interviewer more weight than the people answering.
 
 Even counting participant replies alone, I got two quite different measures of repetition. After I ignored capitalization and standardized spacing, 190 of the 3,800 replies matched replies in training or earlier material. That’s 5%. All 190 were eight words or shorter. Leaving them out of the score removed just 610 of the 143,773 participant tokens, or 0.42%.
 
@@ -166,7 +166,7 @@ A passage that comes in 61st twice can beat the best match in my keyword index. 
 
 ### What counts as a match
 
-I built a search engine that runs locally on Apple Silicon, separate from the interview model I trained. I can type words I expect someone to have used or describe an idea in my own words. The engine looks for both matching terms and similar meanings.
+My search engine runs locally on Apple Silicon, separate from my interview model, `reasoning_extraction`. I can type words I expect someone to have used or describe an idea in my own words. The engine looks for both matching terms and similar meanings.
 
 The public release contains 187,098 interviews across 82 language codes. If I indexed each conversation as a whole, I could get a match on the strength of a question the interviewer asked. Even a close match might tell me very little about the reply.
 
@@ -210,7 +210,7 @@ I return up to 20 passages. Several can come from one interview, even from one t
 
 ## 05 · Who went into which split
 
-I set aside 96 interviews for a blind review in Foundation-005. Twenty-four of the questions turned up in that run’s language training set, too, paired with different answers.
+I set aside 96 interviews for a blind review in run 005. Twenty-four of the questions turned up in that run’s language training set, too, paired with different answers.
 
 ### Where I drew the line
 
@@ -222,7 +222,7 @@ I used a hash, a calculation that always puts the same interview in the same num
 
 ### Two draws covered the first four runs
 
-For Foundation-001 I excluded 1,028 interviews already used for pilot and teacher work. Each interview needed at least one qualifying exchange: a question of 40 to 240 characters with a question mark, a reply of 90 to 340 characters and the letters `ai` anywhere in the combined text, even inside a longer word, ignoring case.
+For run 001 I excluded 1,028 interviews already used for pilot and teacher work. Each interview needed at least one qualifying exchange: a question of 40 to 240 characters with a question mark, a reply of 90 to 340 characters and the letters `ai` anywhere in the combined text, even inside a longer word, ignoring case.
 
 The first draw totaled 7,712 interviews. I list counts in training, validation and test order throughout.
 
@@ -230,20 +230,20 @@ The first draw totaled 7,712 interviews. I list counts in training, validation a
 - Summary writing: 96 / 16 / 16. Two AI teachers wrote a summary apiece, giving me 192 training summaries from 96 interviews.
 - Feedback: 80 / 24 / 24. The teachers judged their competing summaries and agreed on a winner in 49 / 13 / 14 cases.
 
-Foundation-002 used the same draw. In 002 and 003 I reused the original language validation and test samples for development comparisons. Each covered 4,096 tokens, the units of text the model predicts. For 003 I added 8,192 language training interviews and 128 fresh test interviews. I scored 68,209 tokens of participant replies on that new test.
+I reused that draw in run 002. In 002 and 003 I reused the original language validation and test samples for development comparisons. Each covered 4,096 tokens, the units of text the model predicts. For 003 I added 8,192 language training interviews and 128 fresh test interviews. I scored 68,209 tokens of participant replies on that new test.
 
 In 003 I also drew 1,280 interviews for new teacher summaries. I split the writing examples 1,024 / 64 / 64 and the feedback cases 96 / 16 / 16. Two judges compared each teacher’s summary with my model’s. One disagreement left 95 / 16 / 16 preferences. I also reused the original summary examples.
 
-The 003 practice exercises drew on 10,240 / 1,024 / 1,024 interviews. Those 12,288 interviews yielded 49,150 prompts. Foundation-004 reused that pool and its splits. Altogether 003 added 21,888 interviews. Along with the first draw and the earlier 1,028 exclusions, that accounts for all 30,628 interviews I set aside before 005.
+The 003 practice exercises drew on 10,240 / 1,024 / 1,024 interviews. Those 12,288 interviews yielded 49,150 prompts. Run 004 reused that pool and its splits. Altogether 003 added 21,888 interviews. Along with the first draw and the earlier 1,028 exclusions, that accounts for all 30,628 interviews I set aside before 005.
 
-### Five pools in Foundation-005
+### Five pools in run 005
 
 I reserved the task interviews first. They needed a question of 32 to 184 characters with a question mark and an English reply of 18 to 60 words and 119 to 286 characters. I favored replies with qualifications. For language modeling I dropped the original qualifying exchange requirement but kept basic length and content screens.
 
 - Language: 32,768 / 0 / 256. I reused the original validation and test samples alongside the fresh test. The new training interviews supplied 471,076 question–answer pairs.
 - Writing: 4,096 / 128 / 128. Each teacher assignment called for a summary and a supporting excerpt.
 - Feedback: 384 / 32 / 32. I kept these interviews out of supervised writing practice.
-- Blind review: 0 / 0 / 96. Two judges saw each comparison in both orders, giving 384 ratings. The 005 preference model earned all four approvals on 19 interviews and fell short on 77.
+- Blind review: 0 / 0 / 96. Two judges saw each comparison in both orders, giving 384 ratings. The 005 preference checkpoint earned all four approvals on 19 interviews and fell short on 77.
 - Reward experiments: 4,096 / 256 / 512. Two models practiced different copying tasks on this same roster. I count it once.
 
 The writing and feedback pools together account for all 4,800 teacher assignments. Of 4,096 writing assignments for training, 4,071 summaries passed screening and 4,045 excerpts matched the source. Those groups overlap on 4,034 interviews.
@@ -254,25 +254,25 @@ Of the 448 feedback comparisons, the two AI teachers acting as judges agreed on 
 
 The five pools give me 41,344 training, 416 validation and 1,024 test interviews, or 42,784 new interviews in 005. Across the three draws I count 72,384 distinct interviews: 68,272 allocated to training, 1,688 to validation and 2,424 to testing. I can’t tell how many distinct people they represent.
 
-No single model trained on all those pools. I started 005 from the 003 language model, before the later 003 and 004 exercises.
+No checkpoint drew on all those pools. I started 005 from the 003 language checkpoint, before the later 003 and 004 exercises.
 
 I reused one pair per 005 language training interview for copying and selection exercises. I also mixed in replay: predicting tokens again from passages already used in language training. The full 005 schedule replayed 1,568,256 token targets. I chose an earlier version during summary training, so the preference model inherited 1,294,848 of those targets.
 
 All 9,760 task answers in 005 were distinct even when I ignored case and differences in spacing. I excluded those answers from the language pool. The questions could repeat.
 
-The 3,800 fresh language test pairs had no exact matches in current or earlier training data. After the same cleanup, 13 pairs matched. Looking at replies alone raised that count to 190. All were eight words or shorter. I scored participant text again without them. With or without those replies, the 005 preference model beat the 003 language model by the same margin to three decimal places: 0.225 nats per token. A nat measures how surprising the text was to the model. Lower scores mean better predictions.
+The 3,800 fresh language test pairs had no exact matches in current or earlier training data. After the same cleanup, 13 pairs matched. Looking at replies alone raised that count to 190. All were eight words or shorter. I scored participant text again without them. With or without those replies, the 005 preference checkpoint beat the 003 language checkpoint by the same margin to three decimal places: 0.225 nats per token. A nat measures how surprising the text was to the model. Lower scores mean better predictions.
 
 *Records: data.md · Original interview counts; STUDENT.md · Foundation-001 · EPYC; curriculum.py · SIZES; CONTINUATION.md · What the verifiable rewards taught; RULES.md · Training and verification; FOUNDATION-005.md · Sampling and separation; research.md · Training history.*
 
 ## 06 · Inside a 97.6 million parameter model
 
-I set just 18,432 of Foundation-002’s 97,573,632 learned parameters to zero. On the same validation text, the decoder’s loss for predicting the next token more than doubled.
+I set just 18,432 of the 97,573,632 learned parameters in `reasoning_extraction` to zero. On the same validation text, the decoder’s loss for predicting the next token more than doubled.
 
 ### What fits in 256 positions
 
 I’ll follow one token through the decoder. I trained the tokenizer on pretraining questions and answers, excluding validation and test data. It uses byte-pair encoding: start with individual bytes, then repeatedly merge frequent adjacent pairs into single tokens. A common word can occupy one position while a less familiar spelling takes several. The resulting vocabulary has 16,384 entries, including five special tokens for padding, questions, answers, summaries and the end of a sequence.
 
-Foundation-002 and the released Foundation-005 share a 256-token context window. In the release, my prompt and requested output have to fit together. A 200-token prompt, including markers, leaves room for 56 more tokens.
+The Foundation-002 and Foundation-005 checkpoints share a 256-token context window. My prompt and requested output have to fit together. A 200-token prompt, including markers, leaves room for 56 more tokens.
 
 For pretraining, I shuffled pairs within each split and packed them end to end. From 257 consecutive tokens, I gave the decoder the first 256 as inputs and the last 256 as prediction targets. Sliding forward by 256 puts the last target of one window at the first input position of the next. That one-token overlap gives me 256 predictions per window without scoring a target twice.
 
@@ -308,7 +308,7 @@ At readout I score the resulting normalized vector against every row of the embe
 
 ### What broke when I equalized the weights
 
-After pretraining Foundation-002, I zeroed only the depth queries: `24 × 768 = 18,432` parameters. Every source now scored zero, forcing each mixer to average its sources equally. On the same 4,096 validation targets, next-token loss rose from 3.0374 to 7.2822. Loss here is the negative natural logarithm of the probability assigned to the actual next token, averaged over targets. The less likely the right token, the steeper the penalty.
+At the 002 language checkpoint I zeroed only the depth queries: `24 × 768 = 18,432` parameters. Every source now scored zero, forcing each mixer to average its sources equally. On the same 4,096 validation targets, next-token loss rose from 3.0374 to 7.2822. Loss here is the negative natural logarithm of the probability assigned to the actual next token, averaged over targets. The less likely the right token, the steeper the penalty.
 
 That experiment tells me how much this checkpoint relied on its learned mixtures. To find out how well a decoder with ordinary residual sums could do, I’d have to train one that way.
 
@@ -320,7 +320,7 @@ On the thirteenth preference update, a single pair of summaries had the whole ba
 
 ### What went into one step
 
-I trained the original student twice from random weights: Foundation-001 on a CPU and Foundation-002 on a GPU. I shuffled the examples before each pass. For each batch I cleared the old gradients, ran the model once and reduced its prediction errors to one number, the loss. Backpropagation calculated how sensitive that number was to each weight. The optimizer used those sensitivities, the gradients, to update the weights.
+I trained `reasoning_extraction` twice from random weights: run 001 on a CPU and run 002 on a GPU. I shuffled the examples before each pass. For each batch I cleared the old gradients, ran the model once and reduced its prediction errors to one number, the loss. Backpropagation calculated how sensitive that number was to each weight. The optimizer used those sensitivities, the gradients, to update the weights.
 
 I cut the question and answer stream into windows of 257 tokens, the pieces of text the model reads. The first 256 were inputs, the last 256 their next-token targets. I advanced the window by 256, so the last target of one window became the first input of the next.
 
@@ -354,7 +354,7 @@ An attention head compares a token’s query with keys at the current and earlie
 
 I raised the learning rate linearly to 0.0012 over 16 language updates in 001 and 64 in 002. SFT reached 0.00015 in four updates and DPO reached 0.00002 on its first. After each peak I followed a cosine curve down to one tenth of the peak by the final step.
 
-Both runs used BF16, a 16-bit floating-point format, for selected operations. I kept weights, running sums between layers, momentum and token loss calculations in 32 bits. The five matrix iterations ran in 32 bits on the CPU and BF16 on the GPU. In Foundation-003 I switched preference scoring to 32 bits.
+Both runs used BF16, a 16-bit floating-point format, for selected operations. I kept weights, running sums between layers, momentum and token loss calculations in 32 bits. The five matrix iterations ran in 32 bits on the CPU and BF16 on the GPU. In run 003 I switched preference scoring to 32 bits.
 
 By preference step 13 the learning rate was down to 18.6% of its peak. That put the predicted step length for each mixing vector at `0.0000206`. Momentum still carried information from all twelve earlier batches.
 
@@ -364,11 +364,11 @@ Across the same 13 validation pairs, average loss fell from 0.6885 to 0.6879 on 
 
 ## 08 · 001 · The CPU pilot
 
-Foundation-001 found the interviewer’s words much easier to predict than the participant’s. When I asked it to write a summary before and after a round of feedback, it repeated the same unsupported claim.
+At the Foundation-001 language checkpoint, `reasoning_extraction` predicted the interviewer’s words more easily than the participant’s. Its summaries before and after feedback repeated the same unsupported claim.
 
 ### Nine minutes of pretraining
 
-An interactive chat session was using the R9700 graphics processor. I left it running and trained 001 on an EPYC CPU. I started with 97.6 million parameters, the model’s adjustable numbers. From a random start the model had to predict the next token: a word, part of a word or a marker separating turns.
+An interactive chat session was using the R9700 graphics processor. I left it running and used an EPYC CPU for run 001. I started with 97.6 million parameters, the model’s adjustable numbers. From a random start the model had to predict the next token: a word, part of a word or a marker separating turns.
 
 I packed questions and answers into a continuous stream. Each training step took eight windows from that stream, with 256 predictions per window. In 536.7 seconds I got through 160 steps, or 327,680 predictions. The training pool held 8,904,984 tokens. The run amounted to less than 4% of one pass through the pool.
 
@@ -422,7 +422,7 @@ With eight times as much practice, my new model predicted the same interview pas
 
 ### What I carried over from the CPU
 
-For Foundation-002 I trained the same 97.6-million-parameter model from scratch on a Radeon AI PRO R9700. I kept the interviews from 001 and the tokenizer that breaks text into pieces called tokens. I’d saved both teacher models’ summaries and judgments, so I didn’t need to call them again.
+For run 002 I trained the same 97.6-million-parameter model from scratch on a Radeon AI PRO R9700. I kept the interviews from 001 and the tokenizer that breaks text into pieces called tokens. I’d saved both teacher models’ summaries and judgments, so I didn’t need to call them again.
 
 I went from 160 updates with eight windows of text apiece on the CPU to 640 with sixteen apiece on the GPU. At 256 next-token predictions per window, that took me from 327,680 predictions to 2,621,440. Even the longer run covered only part of the 8,904,984-token training pool.
 
@@ -468,7 +468,7 @@ Given a summary and four possible answers, my model matched the summary to the r
 
 ### Where I picked up from 002
 
-I started Foundation-003 from the version of 002 trained to imitate summaries, before preference training. I kept all 97.6 million parameters and the vocabulary of 16,384 tokens, the pieces of text the model predicts. I reset the optimizer’s momentum, its memory of past updates, at each stage.
+I started run 003 from the Foundation-002 supervised checkpoint, trained to imitate summaries before preference training. I kept all 97.6 million parameters and the vocabulary of 16,384 tokens, the pieces of text the model predicts. I reset the optimizer’s momentum, its memory of past updates, at each stage.
 
 After excluding earlier interviews and exact duplicates of previously staged question-answer pairs, I had 8,192 training interviews. Over 2,048 updates the model made 8,388,608 next-token predictions without reusing a training window of 256 targets.
 
@@ -516,7 +516,7 @@ I could score 50% on my new test without reading a word of evidence. All I had t
 
 ### What I could check
 
-Late in Foundation-003, I gave the student a smaller job than writing an interview summary. I wanted a decision I could check exactly, down to what should happen if I changed one fact.
+Late in run 003, I gave the student a smaller job than writing an interview summary. I wanted a decision I could check exactly, down to what should happen if I changed one fact.
 
 I built 49,150 practice prompts from 12,288 interviews, arranging the prompts in pairs. In the quotation exercise, I asked which of two speakers a quotation belonged to, then swapped the speaker assignments. In the rule exercise, I gave the student a hypothetical rule and a card of facts, then flipped one true-or-false fact. The options stayed in place, but the correct choice switched sides. That’s why always picking A gets exactly one question right in every pair.
 
@@ -556,17 +556,17 @@ For a stricter test, I tried both possible proposals on both members of each pai
 
 The ranking specialist passed 983 of 1,024 quotation groups. It passed just 107 of 1,024 rule groups. When I swapped the speakers, the student usually followed the quotation. When I changed the fact that determined the action, it failed the full test nearly nine times in ten.
 
-I carried the ranking specialist’s weights into Foundation-004 with a narrower question. How much difference would it make to keep the facts and rules fixed and change only how I named the actions?
+I took the Foundation-003 ranking checkpoint into run 004 with a narrower question. How much difference would it make to keep the facts and rules fixed and change only how I named the actions?
 
 *Records: CONTINUATION.md · What changed, What the verifiable rewards taught; rewards.md · Two ways to commit, How the verifier assigns credit; results.md · What ranking actually changed, The action-name experiment.*
 
 ## 12 · 004 · The verbs mattered
 
-With the verbs replaced by X and Z, one Foundation-004 model solved all 1,024 pairs of rule questions from start to finish. When I put the verbs back, it solved 97.
+With X and Z in place of verbs, the Foundation-004 `bind` checkpoint solved all 1,024 pairs of rule questions from start to finish. When I put the verbs back, it solved 97.
 
 ### Where the answer went wrong
 
-Foundation-003 scored 96.1% on quotation attribution and 51.0% on conditional rules. Could it tell whether a condition held, yet stumble over matching the resulting action to one of two choices?
+The Foundation-003 ranking checkpoint scored 96.1% on quotation attribution and 51.0% on conditional rules. Could it tell whether a condition held, yet stumble over matching the resulting action to one of two choices?
 
 I reused the 2,048 rule cards from 003. In each pair, changing one fact changed the correct action. I split the task into five decisions.
 
@@ -574,7 +574,7 @@ The model checked two claims, each against its own fact. Its third decision was 
 
 I took the model’s more likely answer at each step, letting mistakes carry forward. I tried each option as the proposal on every card. I counted a success only if the model got both the option and the verdict right.
 
-The unchanged 003 model got both claims right on 21.4% of cards and the gate right on 50.0%. Option-and-verdict accuracy averaged 25.0% with either verbs or X/Z. I reproduced the 51.0% score separately under the old procedure: two decisions, one assigned proposal per card.
+The unchanged 003 checkpoint got both claims right on 21.4% of cards and the gate right on 50.0%. Option-and-verdict accuracy averaged 25.0% with either verbs or X/Z. I reproduced the 51.0% score separately under the old procedure: two decisions, one assigned proposal per card.
 
 ### What the parser did for the model
 
@@ -614,9 +614,9 @@ The perfect score depended on handing the parser the job that still tripped up t
 
 ## 13 · 005 · Returning to language training
 
-I ran three passes of supervised fine-tuning for Foundation-005, teaching the model to quote and summarize interview answers. The version I carried forward came from update 456 of 1,524, before the first pass was over.
+In run 005 I used three passes of supervised fine-tuning to teach `reasoning_extraction` to quote and summarize interview answers. The version I carried forward came from update 456 of 1,524, before the first pass was over.
 
-### Which model I inherited
+### Which weights I inherited
 
 I started 005 from the 003 language checkpoint, a saved set of model weights. In 002 I’d trained on 192 summaries from 96 interviews, then continued language training in 003. I branched off before the later 003 preference and quotation training and the 004 rule experiments.
 
@@ -662,13 +662,13 @@ One pass in batches of up to four pairs took 83 updates. The last had the lowest
 
 On 27 separate test pairs, the gap moved in the preferred direction 22 times. Only nine winners became more probable. Every rejected summary became less probable. In the end, the model gave the judges’ winner higher probability than the alternative on just five pairs.
 
-That checkpoint carried 14,869 updates from 005. The locator and quotation experiments each started from it independently.
+The preference checkpoint carried 14,869 updates from run 005. The locator and quotation experiments each started from it independently.
 
 *Records: FOUNDATION-005.md · Design and data, What actually trained, Language modeling and answer matching, Retention on the older tasks, What the preference score means; research.md · Ancestry, Supervised training and replay, Learning curves, Preference learning.*
 
 ## 14 · 005 · What happened after preferences
 
-Foundation-005 met my target for improvement in summary writing, even though 77 of its 96 summaries failed. In a separate test, exact quotations fell from 66 in 128 attempts to zero when I reworded the request.
+The Foundation-005 preference checkpoint met my target for improvement in writing, though 77 of its 96 summaries failed. In a separate test, exact quotations fell from 66 in 128 attempts to zero when I reworded the request.
 
 ### What counted as usable writing
 
@@ -720,7 +720,7 @@ My model answered both questions correctly in 560 of 2,048 trials on the develop
 
 ### A question the model could ignore
 
-I released the preference-trained Foundation-005 model as `base`. Given a summary and four interview replies, it matched the summary to the right reply in all 128 cases. Could it pick the right sentence to quote when I changed the question?
+I released the Foundation-005 preference checkpoint of `reasoning_extraction` as `base`. Given a summary and four interview replies, it matched the summary to the right reply in all 128 cases. Could it pick the right sentence to quote when I changed the question?
 
 I asked two questions about each of 64 fictional passages. Each question called for a different detail. On the CPU, `base` returned the exact sentence 22 times in 128 attempts. All 22 hits came from the first sentence. On the GPU I got 21 hits, again all from the first sentence. Neither run answered both questions correctly on a single passage.
 
@@ -756,7 +756,7 @@ A rule that picked the sentence sharing the most distinct words with the request
 
 ### What repeated and what slipped
 
-For the fifth release, `unpinned-rep1`, I let the embeddings change. This branch took a different training route from `base`, so I can’t isolate the effect of freeing that table. Its language divergence of 0.1927 missed the cutoff. It solved 264/768 blind pairs, the best of the seven models, yet missed every three-sentence pair.
+For the fifth branch, `unpinned-rep1`, I let the embeddings change. This branch took a different training route from `base`, so I can’t isolate the effect of freeing that table. Its language divergence of 0.1927 missed the cutoff. It solved 264/768 blind pairs, the best of the seven checkpoints, yet missed every three-sentence pair.
 
 I evaluated two more candidates without releasing them. Neither qualified on development data. I repeated the pinned training on a separate set of fictional pairs. This time I started stage two from the final checkpoint of stage one and changed the learning rate and penalties. This model solved 146/768 blind pairs, including 102/576 reworded pairs. The second unpinned run solved 245/768, including 186/576 reworded.
 
@@ -766,6 +766,6 @@ Both unpinned models did worse at predicting interview replies. Across 143,773 r
 
 ## Sources and scope
 
-The records lines identify my experimental notes and measurement snapshots. The [public articles](https://github.com/MercuriusDream/extraction/tree/main/docs/foundation) and [stage histories](https://extraction.mercuriusdream.com/stages.json) include the measured outcomes. The downloadable model branches are the five checkpoints from the final release. An earlier checkpoint’s fingerprint records which weights I evaluated; it is not a download link.
+The records lines identify my experimental notes and measurement snapshots. The [public articles](https://github.com/MercuriusDream/extraction/tree/main/docs/foundation) and [stage histories](https://extraction.mercuriusdream.com/stages.json) include the measured outcomes. The five downloadable branches hold the Foundation-005 preference checkpoint (`base`) and four checkpoints trained from it. An earlier checkpoint’s fingerprint records which weights I evaluated; it is not a download link.
 
 Interview source: Anthropic Institute, [Your thoughts on AI, public release v1](https://institute.anthropic.com/your-thoughts-on-ai/download/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I counted metadata, selected English training examples, trained models and computed aggregate evaluations. I have omitted the interviews. This is independent research, separate from the [Institute’s analysis](https://institute.anthropic.com/your-thoughts-on-ai/analysis/). [References and technical papers](https://extraction.mercuriusdream.com/deep-dive/#references).

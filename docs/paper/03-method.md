@@ -1,10 +1,10 @@
-# Training and model selection
+# Training and checkpoint selection
 
-I used the same 97.6-million-parameter causal decoder throughout Foundation-005. Its 12 layers each have 12 attention heads and a hidden width of 768. One table represents the 16,384 tokens on input and scores them on output. The prompt and response share a 256-token window.
+I used the same 97.6-million-parameter causal decoder at every stage of training for checkpoint Foundation-005. Its 12 layers each have 12 attention heads and a hidden width of 768. One table represents the 16,384 tokens on input and scores them on output. The prompt and response share a 256-token window.
 
-From the 003 language checkpoint I resumed next-token prediction on English interviews. I then taught the decoder to copy and select excerpts before introducing summaries and quotation followed by summary. In both supervised stages I weighted response loss at 82% and language loss at 18%.
+I resumed next-token prediction on English interviews from the language stage of Foundation-003, bypassing its later specializations and all of Foundation-004. I then taught the decoder to copy and select excerpts before introducing summaries and quotation followed by summary. In both supervised stages I weighted response loss at 82% and language loss at 18%.
 
-I selected the lowest summary validation loss at update 456 of 1,524, before the second pass introduced reworded instructions. From that checkpoint I applied direct preference optimization to 331 summary pairs on which two teacher models agreed. The objective rewarded increases in the preferred summary’s log odds over its rival relative to the frozen checkpoint. I call the resulting model `base`.
+I selected the lowest summary validation loss at update 456 of 1,524, before the second pass introduced reworded instructions. From that checkpoint I applied direct preference optimization to 331 summary pairs on which two teacher models agreed. The objective rewarded increases in the preferred summary’s log odds over its rival relative to the frozen checkpoint. I released the resulting checkpoint on the `base` branch.
 
 ## Training the choice between sentences
 

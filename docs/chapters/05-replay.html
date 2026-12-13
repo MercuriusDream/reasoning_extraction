@@ -1,5 +1,5 @@
 <h2>From copying to preferences</h2>
-<p>After language modeling, I trained Foundation-005 to copy whole replies, extract passages starting at a cue and select one speaker’s words. Over two midtraining passes, loss on held-out quotations fell from 4.502 to 0.620 nats per token. Summary loss rose from 4.767 to 6.075.</p>
+<p>After language modeling in run 005, I trained the model to copy whole replies, extract passages starting at a cue and select one speaker’s words. Over two midtraining passes, loss on held-out quotations fell from 4.502 to 0.620 nats per token. Summary loss rose from 4.767 to 6.075.</p>
 <p>Two models, <code>deepseek-v4.1-flash</code> and <code>inkling-2-small</code>, selected excerpts of 6 to 18 words and wrote summaries. I used 4,045 excerpts in midtraining after my parser matched them to the original replies. For supervised fine-tuning (SFT), I mixed summaries, quotations and two-line responses combining both.</p>
 <p>In both stages, I weighted mean response loss at 82% and replay loss at 18%. At each update, I calculated replay loss by averaging next-token loss over two 128-target segments from earlier language training.</p>
 <table>

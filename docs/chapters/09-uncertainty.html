@@ -1,8 +1,8 @@
 <h2>What counts as an independent observation?</h2>
 <p>I treated each of 48 fictional scenarios as one independent observation because its prompts shared the same facts. Two sentence orders, two fact assignments and four request formats gave me 16 question pairs per scenario: 768 pairs, or 1,536 prompts. Both answers had to reproduce the requested sentences exactly.</p>
 <p><code>main</code> passed 162/768 pairs against 0/768 for <code>base</code>, a gain of 21.09 percentage points. I counted 26 gains and 22 ties. The two-sided sign test excluded ties (p = 2.98 × 10⁻⁸). With a zero baseline, declines were impossible.</p>
-<p>For each of 10,000 bootstrap draws, I sampled 16 scenarios with replacement from each of three categories. I kept both models’ scores together across all 16 pairs per scenario, then averaged the 48 differences in pass rates.</p>
-<p>The middle 95% of those averages spanned 14.06 to 28.39 percentage points. This interval measures how sensitive the gain is to scenario selection within categories. Repeating the training run asks a different question: how much does the score move when I train a new model?</p>
+<p>For each of 10,000 bootstrap draws, I sampled 16 scenarios with replacement from each of three categories. I kept both checkpoints’ scores together across all 16 pairs per scenario, then averaged the 48 differences in pass rates.</p>
+<p>The middle 95% of those averages spanned 14.06 to 28.39 percentage points. This interval measures how sensitive the gain is to scenario selection within categories. Repeating the training run asks a different question: how much does the score move when I train again?</p>
 <table>
 <caption>Six experiments, including two unreleased runs · 768 pairs, 576 reworded</caption>
 <thead><tr><th scope="col">Run</th><th scope="col">All</th><th scope="col">Reworded</th></tr></thead>

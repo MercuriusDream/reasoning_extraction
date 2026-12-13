@@ -4,7 +4,7 @@ A passage that comes in 61st twice can beat the best match in my keyword index. 
 
 ## What counts as a match
 
-I built a search engine that runs locally on Apple Silicon, separate from the interview model I trained. I can type words I expect someone to have used or describe an idea in my own words. The engine looks for both matching terms and similar meanings.
+My search engine runs locally on Apple Silicon, separate from my interview model, `reasoning_extraction`. I can type words I expect someone to have used or describe an idea in my own words. The engine looks for both matching terms and similar meanings.
 
 The public release contains 187,098 interviews across 82 language codes. If I indexed each conversation as a whole, I could get a match on the strength of a question the interviewer asked. Even a close match might tell me very little about the reply.
 

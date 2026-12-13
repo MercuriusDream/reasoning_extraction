@@ -75,7 +75,8 @@ test('the back control and page links share a plain resting state and hover fill
     await page.mouse.move(0,0);
     await page.goto(path);
     const back = page.locator('.top > a');
-    await expect(back).toHaveAccessibleName('Back to 霧雲');
+    await expect(back).toHaveAccessibleName(path === '/' ? 'Back to 霧雲' : 'Back to overview');
+    await expect(back).toHaveAttribute('href', path === '/' ? home : '/');
     await expect(back).toHaveCSS('width', '44px');
     await expect(back.locator('svg[data-morph="arrow"]')).toHaveCSS('width', '20px');
     await expect(back.locator('path')).toHaveAttribute('d', 'M13 8H3M7 4 3 8l4 4');
@@ -92,6 +93,18 @@ test('the back control and page links share a plain resting state and hover fill
       await link.hover();
       expect(await link.evaluate(appearance)).toEqual(hover);
     }
+  }
+});
+
+test('back arrows on all project pages return to the overview without replaying the intro', async ({page}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  for (const path of ['/playground/', '/paper/', '/deep-dive/', '/system-card/', '/model-card/']) {
+    await page.goto(path);
+    await page.getByRole('link', { name: 'Back to overview', exact: true }).click();
+    await expect(page).toHaveURL('/');
+    await expect(page.locator('.home-link')).toHaveAttribute('href', home);
+    await expect(page.locator('[data-intro], .reel, [data-veil]')).toHaveCount(0);
+    await expect(page.locator('.release-actions')).toHaveCSS('opacity', '1');
   }
 });
 

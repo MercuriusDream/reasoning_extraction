@@ -12,7 +12,7 @@ For 001 and 002, I excluded 1,028 prior pilot and teacher interviews. I required
 
 I kept each interview in one split. Distinct interviews may share a participant. The 7,712 interviews shared by 001 and 002 span training, validation and testing. I reused original language validation and test samples for development in 002 and 003 and for comparison in 005.
 
-Run 003 added 8,192 language training interviews and 128 fresh language test interviews. Run 004 reused the 003 practice splits with rule-generated labels.
+For 003, I added 8,192 interviews for language training and 128 for fresh language tests. For 004, I reused the 003 practice splits with rule-generated labels.
 
 For 005, I allocated 42,784 new interviews: 41,344 for training, 416 for validation and 1,024 for testing. Language training drew 471,076 pairs from 32,768 interviews. Ignoring case and spacing, 190 of 3,800 new language test answers matched training or earlier material.
 

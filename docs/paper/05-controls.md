@@ -1,6 +1,6 @@
 # What the controls can solve
 
-I compared the unpinned model with three deterministic rules. I split each reply into sentences at periods, kept the punctuation and marked each rule’s selection as a stopped response. All three rules therefore pass the strict copying test on all 1,536 prompts by construction. The model passes on 1,233. This gives the rules an advantage: they only have to select a sentence, while the model also has to reproduce it and stop.
+I compared `unpinned-rep1` with three deterministic rules. I split each reply into sentences at periods, kept the punctuation and marked each rule’s selection as a stopped response. All three rules therefore pass the strict copying test on all 1,536 prompts by construction. The model passes on 1,233. This gives the rules an advantage: they only have to select a sentence, while the model also has to reproduce it and stop.
 
 ## The ceiling for a fixed position
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your Thoughts in AI: System card</title>
-  <meta name="description" content="I trained five generations of a small language model. Here’s what each one saw, what I tested, where it failed and which weights you can use.">
+  <meta name="description" content="I trained reasoning_extraction across five experiments. Here’s what each checkpoint saw, what I tested, where it failed and which weights you can use.">
   <meta name="author" content="mercuriusdream">
   <meta name="citation_title" content="Your Thoughts in AI: System card">
   <meta name="citation_author" content="mercuriusdream">
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="霧雲">
   <meta property="og:title" content="Your Thoughts in AI: System card">
-  <meta property="og:description" content="I trained five generations of a small language model. Here’s what each one saw, what I tested, where it failed and which weights you can use.">
+  <meta property="og:description" content="I trained reasoning_extraction across five experiments. Here’s what each checkpoint saw, what I tested, where it failed and which weights you can use.">
   <meta property="og:url" content="https://extraction.mercuriusdream.com/system-card/">
   <meta property="og:image" content="https://extraction.mercuriusdream.com/system-card/social-04.png">
   <meta property="og:image:type" content="image/png">
@@ -28,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@mercuriusdream">
   <meta name="twitter:title" content="Your Thoughts in AI: System card">
-  <meta name="twitter:description" content="I trained five generations of a small language model. Here’s what each one saw, what I tested, where it failed and which weights you can use.">
+  <meta name="twitter:description" content="I trained reasoning_extraction across five experiments. Here’s what each checkpoint saw, what I tested, where it failed and which weights you can use.">
   <meta name="twitter:image" content="https://extraction.mercuriusdream.com/system-card/social-04.png">
   <meta name="twitter:image:alt" content="Your Thoughts in AI — System card. The 001 pilot stands alone. Training continued from 002 to 003, then branched to 004 and 005.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -40,7 +40,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="stage">
     <header class="top">
-      <a class="chip icon family-link" href="https://mercuriusdream.com/" aria-label="Back to 霧雲"><svg viewBox="0 0 16 16" aria-hidden="true" data-morph="arrow" data-morph-turn="180"><path d="M13 8H3M7 4 3 8l4 4"/></svg></a>
+      <a class="chip icon overview-link" href="/" aria-label="Back to overview"><svg viewBox="0 0 16 16" aria-hidden="true" data-morph="arrow" data-morph-turn="180"><path d="M13 8H3M7 4 3 8l4 4"/></svg></a>
       <nav class="editions" aria-label="Project pages">
         <button type="button" class="pages-toggle chip" aria-expanded="false" aria-controls="page-links" hidden>Pages</button>
         <div id="page-links">
@@ -61,12 +61,12 @@
     <path d="M36 48H132M68 48C86 48 87 15 110 15" fill="none" stroke="currentColor" stroke-width="3" pathLength="1"/>
     <circle cx="7" cy="48" r="6"/><circle cx="36" cy="48" r="6"/><circle cx="68" cy="48" r="6"/>
     <circle cx="110" cy="15" r="6"/><circle cx="132" cy="48" r="6"/></svg></div>
-    <p class="deck">I trained five generations of a small language model. Here’s what each one saw, what I tested, where it failed and which weights you can use.</p>
+    <p class="deck">I trained reasoning_extraction across five experiments. Here’s what each checkpoint saw, what I tested, where it failed and which weights you can use.</p>
     <p class="byline">mercuriusdream · 13 December 2026</p>
     <div class="resources">
       <a href="/system-card.pdf">System card (PDF)</a>
       <a href="/deep-dive/#foundation">Foundation</a>
-      <a href="/model-card/">005 model card</a><a href="https://huggingface.co/datasets/MercuriusDream/foundation-measurements">Dataset</a>
+      <a href="/model-card/">Model card</a><a href="https://huggingface.co/datasets/MercuriusDream/foundation-measurements">Dataset</a>
       <a href="/references.bib">BibTeX</a>
       <a href="https://huggingface.co/MercuriusDream/reasoning_extraction"><img src="/huggingface.svg" alt="" width="95" height="88">Weights</a>
     </div>
@@ -94,11 +94,11 @@
 <p>The local index covers only participant responses. A text query returns ranked passages with the original wording, language and location in the interview. Several hits can come from one interview. Treat the index and results as sensitive source material.</p>
 <p>A separate extractor groups participant answers by question and records claims, actors, actions and conditions with references to the source turns. I excluded its unreviewed labels from student training.</p>
 <h3>Run the student offline</h3>
-<p>The student is an English language model with 97.6 million parameters. It cannot search the index. Given an interview question alone, it generates a possible participant reply. Add a passage and it attempts a summary. With an explicit instruction, you can request an exact sentence or a quotation followed by a summary.</p>
+<p>The student, <code>reasoning_extraction</code>, is a 97.6M-parameter English model. It cannot search the index. Given an interview question alone, it generates a possible participant reply. Add a passage and it attempts a summary. With an explicit instruction, you can request an exact sentence or a quotation followed by a summary.</p>
 <p>For a controlled test, submit the same short fictional passage twice, each time with a different question and no conversation history. Check that each quotation appears verbatim and answers its question. Avoid automated citation, decisions about individuals and attribution of generated replies to participants.</p>
 <h3>Compare checkpoints</h3>
-<p>Foundation-001 through 005 name five research runs. All five downloadable checkpoints, or saved sets of model weights, derive from 005. I excluded interview transcripts from the release.</p>
-<p>I trained the student to predict text from English interviews. In 005, two AI models supplied writing examples and judged competing responses. Compare the resulting <code>base</code> checkpoint with four revisions I trained further using only fictional passages, each paired with two questions targeting different sentences.</p>
+<p>Foundation-001 through Foundation-005 label checkpoints of the same model. A run can save weights at many steps. For example, I used 002’s supervised checkpoint at step 48 for 003.</p>
+<p>All five Hub branches derive from 005. For <code>base</code>, I trained on English interviews with writing examples and judgments from two AI teachers. For the other four variants I continued on fictional passages alone, each with two questions targeting different sentences. I released no transcripts.</p>
 <p><em>Records: README.md, Run it and Purpose; docs/search.md; docs/model/intro.md, Your first conversation and What fits in a turn; website docs/model-card.md, Intended uses, How to use the model, Training data and procedure, Bias, risks and limitations.</em></p>
 </section>
 
@@ -110,7 +110,7 @@
 <p>For 001 and 002, I excluded 1,028 prior pilot and teacher interviews. I required one pair within length limits with a question mark in the question and <code>ai</code> anywhere in either turn, ignoring case. For 005, I dropped this requirement for language training and reserved task interviews first, favoring answers that qualified a claim.</p>
 <h3>What the counts include</h3>
 <p>I kept each interview in one split. Distinct interviews may share a participant. The 7,712 interviews shared by 001 and 002 span training, validation and testing. I reused original language validation and test samples for development in 002 and 003 and for comparison in 005.</p>
-<p>Run 003 added 8,192 language training interviews and 128 fresh language test interviews. Run 004 reused the 003 practice splits with rule-generated labels.</p>
+<p>For 003, I added 8,192 interviews for language training and 128 for fresh language tests. For 004, I reused the 003 practice splits with rule-generated labels.</p>
 <p>For 005, I allocated 42,784 new interviews: 41,344 for training, 416 for validation and 1,024 for testing. Language training drew 471,076 pairs from 32,768 interviews. Ignoring case and spacing, 190 of 3,800 new language test answers matched training or earlier material.</p>
 <h3>Who supplied the labels</h3>
 <p>For 005, I sent screened excerpts to two AI teachers on Ollama Cloud. Of 4,096 training assignments, 4,071 summaries passed format checks and 4,045 excerpts matched the source answer. Summaries can still misstate claims. Exact excerpts can omit qualifications.</p>
@@ -120,7 +120,7 @@
 
 <div class="switcher profiles" role="group" aria-label="Foundation profiles" data-options="001|002|003|004|005"><section id="foundation-001">
 <h2><span class="chapter-number" aria-hidden="true">03 / 09</span>001 · CPU pilot</h2>
-<p>I trained Foundation-001 from random weights to predict the next token in English interviews and write short third-person summaries of participants’ answers. The model had 97.6 million parameters and a 256-token context. Its summaries were unreliable.</p>
+<p>For Foundation-001, I trained <code>reasoning_extraction</code> from scratch to predict the next token in English interviews and write short third-person summaries of replies. The 97.6M-parameter model had a 256-token context. Its summaries were unreliable.</p>
 <h3>Training boundaries</h3>
 <p>From the public v1 release, I selected English interviews with a qualifying AI exchange, excluding 1,028 used earlier. I kept interviews separate across stages and across training, validation and test sets. I trained the tokenizer, which splits text into prediction units, solely on the 7,200 interviews used for pretraining.</p>
 <p>Two cloud models each summarized 96 additional training exchanges. I fine-tuned on the 192 summaries for 48 steps, scoring only the response and its end marker. For a separate set of exchanges, the same models wrote and judged competing summaries. I trained for 16 more steps on 49 pairs where both judges preferred the same summary.</p>
@@ -137,7 +137,7 @@
 
 <section id="foundation-002">
 <h2><span class="chapter-number" aria-hidden="true">04 / 09</span>002 · GPU restart</h2>
-<p>I trained 002 from random weights on an R9700 GPU, reusing 001’s interviews, tokenizer, teacher summaries, preference pairs and evaluation windows. Changes in batch size and schedule prevent isolating the GPU’s effect.</p>
+<p>For 002, I restarted from random weights on an R9700 GPU. I reused 001’s interviews, tokenizer, teacher summaries, preference pairs and evaluation windows. Batch size and schedule also changed, obscuring the GPU’s effect.</p>
 <h3>Model and prediction targets</h3>
 <p>The 97.6-million-parameter decoder has 12 layers and a 256-token context. Its 16,384-entry tokenizer uses byte pair encoding, starting with individual bytes and repeatedly merging frequent adjacent pairs. I trained the tokenizer only on the 7,200 interviews used for pretraining.</p>
 <p>I packed questions and answers with end markers. Over 640 updates, 16 sequences of 256 tokens per update yielded 2,621,440 next-token targets.</p>
@@ -146,22 +146,22 @@
 <h3>Checkpoint selection</h3>
 <p>Supervised fine-tuning (SFT) scored only the two AI teachers’ summaries and their end markers. Validation loss fell from 5.6837 to 4.8403 over 48 updates.</p>
 <p>For direct preference optimization (DPO), I used 49 training pairs where both teachers preferred the same summary. I selected step 11 of 16 using 13 validation pairs. A win meant a higher preferred-to-rejected summary probability ratio than the frozen SFT model assigned. DPO won 4 of 14 test pairs. Rescoring in 32-bit floating point (FP32) reversed six results but left the total at four wins.</p>
-<p>On a synthetic check, SFT omitted two constraints and DPO repeated an unsupported claim. I started 003 from 002 SFT step 48 and trained on 8,388,608 more next-token targets.</p>
+<p>On a synthetic check, SFT omitted two constraints and DPO repeated an unsupported claim. For 003, I resumed 002 SFT step 48 for 8,388,608 more next-token targets.</p>
 <p><em>Records: STUDENT.md, Foundation-002 · R9700, Foundation-001 · EPYC, What changed in the network, Data and Cloud boundary for 001 and 002, Foundation-003 — data, commands, checks and limitations; docs/model/measurements.json, series: 002.pretrain, 002.sft, 002.dpo.</em></p>
 <div class="system-links"><a href="/deep-dive/#run-002">Inspect 002 stages</a> · <a href="/stages.json">Stage data</a></div>
 </section>
 
 <section id="foundation-003">
 <h2><span class="chapter-number" aria-hidden="true">05 / 09</span>003 · Ranking and generation</h2>
-<p>I would use the 003 ranker for two-speaker quotation matching. The summary models invented details.</p>
+<p>I’d use the 003 ranker for two-speaker quotation matching. The summary variants invented details.</p>
 <h3>Training branches</h3>
-<p>I resumed the validation-selected 002 supervised model for 8,388,608 next-token predictions on interview questions and answers. This language checkpoint initialized 005.</p>
-<p>I then trained on new summaries, repeated supervised fine-tuning (SFT) on earlier summaries and applied direct preference optimization (DPO) using 95 pairs of preferred and rejected responses. From the DPO checkpoint, I trained two branches with automatically verified rewards: direct choice and ranking. Ranking initialized 004.</p>
+<p>I resumed the validation-selected 002 supervised checkpoint for 8,388,608 next-token predictions on interview turns. I used the resulting language weights for 005.</p>
+<p>I then trained on new summaries, repeated supervised fine-tuning (SFT) on earlier summaries and applied direct preference optimization (DPO) using 95 pairs of preferred and rejected responses. From the DPO checkpoint, I trained two variants with automatically verified rewards: direct choice and ranking. I used the ranker for 004.</p>
 <h3>Recognition and generation</h3>
 <p>For each of 64 interviews, I scored the same summary’s average token log probability given the question and each of four similar-length answers in turn. The actual answer ranked first in 35 cases initially and 58 after SFT.</p>
 <p>Two AI reviewers per interview from one model family compared anonymous SFT and DPO summaries. They agreed neither summary was usable in 62 cases. By consensus, 1 of 64 SFT summaries and 2 of 64 DPO summaries were usable.</p>
 <h3>Choice and verdict</h3>
-<p>Direct choice compared A and B probabilities. Ranking scored the quotation after each excerpt or each action given a rule and facts, dividing log probability by the square root of candidate token count. Each model chose before seeing a proposal, then judged it correct or incorrect.</p>
+<p>Direct choice compared A and B probabilities. Ranking scored the quotation after each excerpt or each action given a rule and facts, dividing log probability by the square root of candidate token count. Each variant chose before seeing a proposal, then judged it correct or incorrect.</p>
 <p>Joint accuracy required a correct choice and verdict on the assigned proposal. Across 4,096 test prompts, direct choice scored 50%. With the ranking method unchanged, reward training raised joint accuracy from 33.8% to 73.6%. First-choice accuracy rose from 86.2% to 96.1% for speakers and 49.8% to 51.0% for rules (2,048 prompts each).</p>
 <p>I paired prompts by swapping speakers or reversing one fact. The ranker answered correctly under both proposals on both variants for 983 of 1,024 speaker pairs and 107 of 1,024 rule pairs. Direct choice passed none.</p>
 <p><em>Records: CONTINUATION.md, opening and What changed; docs/model/results.md, Recognition versus generation and What ranking actually changed; docs/model/edition005/research.md, Ancestry.</em></p>
@@ -176,12 +176,12 @@
 <p>The model checks each claim against its fact, combines the results, selects an option and judges a proposal visible only at this fifth step.</p>
 <p>Training covered all four action inputs: two symbol orders times two rule outcomes. I draw no conclusions about matching unfamiliar verbs or interpreting arbitrary interview conditions.</p>
 <h3>Matched controls</h3>
-<p>After a shared supervised drill, I trained <code>bind</code> and the original-verb control <code>logic</code> on the same 4,096 cards in identical order, with eight attempts per card.</p>
+<p>After a shared supervised drill, both variants, <code>bind</code> and the original-verb control <code>logic</code>, saw the same 4,096 cards in order, with eight attempts per card.</p>
 <p>Greedy decoding takes the more probable choice at each step. I scored 4,096 proposals, two per card. Each required a correct option and verdict. <code>logic</code> scored 50.3% with verbs and 49.5% with symbols.</p>
 <p>I reused 1,024 test pairs from 003. One changed fact reverses the correct action within each pair. To pass, all five decisions must be correct for both proposals on both cards. <code>bind</code> passed all 1,024 pairs with symbols and 97 with verbs.</p>
 <h3>Validation and inheritance</h3>
 <p>I selected checkpoints by the lowest probability of sampling any wrong decision, averaged over both proposals on 256 validation cards. Random exploration gives each wrong choice at least 2% probability. <code>bind</code> reached the five-step minimum of <code>1 − 0.98⁵</code>, about 9.608%.</p>
-<p>I continued 004 from <code>003/rank</code>. Quotation attribution fell from 96.1% to 83.3% under the same decoder. I started 005 from the earlier 003 language checkpoint, bypassing 004.</p>
+<p>For 004, I resumed <code>003/rank</code>. Quotation attribution fell from 96.1% to 83.3% under the same decoder. For 005, I used the earlier 003 language checkpoint, bypassing 004.</p>
 <p><em>Records: RULES.md, Results and Training and verification; docs/model/results.md, The action-name experiment and What transferred, what was lost; docs/model/edition005/research.md, Ancestry.</em></p>
 <div class="system-links"><a href="/deep-dive/#run-004">Inspect 004 stages</a> · <a href="/stages.json">Stage data</a></div>
 </section>
@@ -193,9 +193,9 @@
 <p>From the 003 language checkpoint, I continued language training, taught evidence copying and selection, then supervised summaries, excerpts and combined responses. Direct preference optimization on 331 preferred–rejected response pairs produced <code>base</code>.</p>
 <p>The two models supplying training examples and preferences also judged summaries from 96 unseen English interviews. Approval from both judges in both presentation orders was required. <code>base</code> passed 19 cases versus one for supervised 003. No humans rated the summaries. This comparison cannot isolate the effect of preference training.</p>
 <h3>Separate online experiments</h3>
-<p>I trained two branches from <code>base</code> independently by rewarding their outputs. Restricted to displayed words, <code>locate</code> correctly returned three words before or after a cue on 467 of 2,048 requests versus 41 for <code>base</code>. On 512 requests specifying an interior excerpt’s start and length, <code>quote</code> solved 97 versus 11 for <code>base</code>. Rewording reduced those counts to 50 and zero.</p>
+<p>I trained two variants separately from <code>base</code> by rewarding their outputs. Restricted to displayed words, <code>locate</code> correctly returned three words before or after a cue on 467 of 2,048 requests versus 41 for <code>base</code>. On 512 requests specifying an interior excerpt’s start and length, <code>quote</code> solved 97 versus 11 for <code>base</code>. Rewording reduced those counts to 50 and zero.</p>
 <h3>Synthetic quotation and selection</h3>
-<p>From <code>base</code>, I trained <code>plain-control</code> and <code>tight-kl</code> on the same 288,000 fictional question pairs, varying instructions for <code>tight-kl</code>. I continued <code>tight-kl</code> training to produce <code>main</code>.</p>
+<p>Two runs from <code>base</code> used the same 288,000 fictional question pairs. I fixed instructions for <code>plain-control</code> and varied them for <code>tight-kl</code>. A new run from <code>tight-kl</code> produced <code>main</code>.</p>
 <p>Before blind testing, I selected <code>main</code> for the highest development accuracy within limits on how far language and summary predictions could shift from <code>base</code>. <code>unpinned-rep1</code> exceeded the language limit.</p>
 <p>The blind test used 192 fictional passages in four instruction formats. Both questions required their exact target sentences. Of 768 pairs, <code>base</code> solved zero, <code>plain-control</code> 37, <code>tight-kl</code> 174, <code>main</code> 162 and <code>unpinned-rep1</code> 264. On 576 reworded pairs, <code>tight-kl</code> solved 129 versus zero for <code>plain-control</code>.</p>
 <p>Word overlap solved 412/768 pairs: select the sentence sharing the most distinct lowercase ASCII words with the full request, breaking ties by sentence order.</p>
@@ -209,7 +209,7 @@
 <h3>Where extraction fails</h3>
 <p>In the blind test, I paired each fictional passage with two questions requiring different sentences. On 1,168 of 1,536 requests, <code>main</code> copied 6–18 consecutive words exactly. Of those excerpts, 347 answered the other question and 104 answered neither. All 451 errors passed the copying check.</p>
 <h3>What the memorization check covered</h3>
-<p>I sampled 762 training pairs and 762 held-out pairs for <code>base</code>, the parent model. Each question and the first 40 answer tokens (units of text) had to fit in one 256-token window. I verified that each training window contributed to 005 language training and excluded repeated 40-token openings across both groups.</p>
+<p>For the parent checkpoint <code>base</code>, I sampled 762 training and 762 held-out pairs. Each question and the first 40 answer tokens (units of text) had to fit in one 256-token window. I verified that each training window contributed to 005 language training and excluded repeated 40-token openings across both groups.</p>
 <p>I supplied the full question and first eight answer tokens. For the next 32 positions, I compared the most likely allowed token with the actual token given the correct text so far. I counted consecutive matches until the first error. Three training answers and seven held-out answers matched at least four tokens. The longest runs were six and five tokens, respectively.</p>
 <p>This check leaves <code>main</code>, earlier training data, other opening lengths and randomized generation untested. No formal privacy guarantee limits any individual’s influence on the model.</p>
 <h3>Handling sensitive material</h3>
@@ -220,10 +220,10 @@
 
 <section id="release">
 <h2><span class="chapter-number" aria-hidden="true">09 / 09</span>What I released</h2>
-<p>I released five branches of Foundation-005 on Hugging Face at <code>MercuriusDream/reasoning_extraction</code>. For the 21 original weight files selected across Foundation-001 through 005, this site provides only SHA-256 fingerprints. Each lets you verify a file you already have.</p>
+<p>I released five variants of <code>reasoning_extraction</code> from Foundation-005, one per Hugging Face branch at <code>MercuriusDream/reasoning_extraction</code>. For the 21 original weight files across checkpoints 001–005, this site lists only SHA-256 fingerprints.</p>
 <h3>Choose a branch</h3>
 <p>Start with <code>main</code> for quotation experiments. I selected it on development data before the blind test. Use <code>base</code> as the baseline after preference training and before synthetic quotation training.</p>
-<p>Compare <code>plain-control</code> with <code>tight-kl</code> to study fixed versus varied instructions. I trained <code>main</code> from <code>tight-kl</code>.</p>
+<p>Compare <code>plain-control</code> with <code>tight-kl</code> to study fixed versus varied instructions. I started the run for <code>main</code> from <code>tight-kl</code>.</p>
 <p><code>unpinned-rep1</code> solved more blind test pairs than <code>main</code> but predicted interview reply tokens less well. Its training sequence also differed, so the comparison cannot isolate the effect of letting token representations change.</p>
 <h3>Run on CPU</h3>
 <p>Each branch has about 390 MB of weights. Use <code>native_model.py</code> for standalone PyTorch. For Transformers, review the custom Python before enabling <code>trust_remote_code</code>. Pin the model and tokenizer to the same reviewed commit.</p>
@@ -248,7 +248,7 @@
           <div>mercuriusdream. (2026). <a href="/supplement.pdf"><cite>Your Thoughts in AI: Methods and Results</cite></a>. Technical supplement (PDF). <a href="/training.json">Measurements</a> · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/NOTICE.md">Attribution and modifications</a>.</div>
         </li>
         <li id="ref-4"><a class="n" href="/#cite-4" aria-label="Back to [4] in the text">[4]</a>
-          <div>mercuriusdream. (2026). <a href="/losses.json"><cite>Foundation-005: Validation and test losses</cite></a>. Aggregate data, version 1 (JSON).</div>
+          <div>mercuriusdream. (2026). <a href="/losses.json"><cite>reasoning_extraction: Validation and test losses for checkpoint Foundation-005</cite></a>. Aggregate data, version 1 (JSON).</div>
         </li>
         <li id="ref-5"><a class="n" href="/#cite-5" aria-label="Back to [5] in the text">[5]</a>
           <div>Societal Impacts, The Anthropic Institute. (2026). <a href="https://institute.anthropic.com/your-thoughts-on-ai/about/"><cite>About this study</cite></a>. Methods appendix to Handa et al. [6], pp. 22–24. <a href="https://institute.anthropic.com/your-thoughts-on-ai/analysis/what-half-a-million-people-want-from-ai.pdf#page=22">PDF</a>.</div>

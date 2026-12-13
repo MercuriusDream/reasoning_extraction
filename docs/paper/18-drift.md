@@ -2,7 +2,7 @@
 
 For `main`, I saw no changed top choices at the 1,342 target positions after FP16 or Q8_0 conversion. The two reconstructions were numerically different: their relative weight errors were 0.0174% and 0.4555%. Of the five Q8_0 files, only `main` preserved every measured choice. Across all five, eight decisions changed. None changed whether a requested sequence passed. A token can change from one wrong choice to another, or change after a prefix the model would never generate.
 
-The smaller Q6_K file changed fewer choices than FP8 on four checkpoints and tied it on the fifth. I counted 20 changed choices for Q6_K and 31 for FP8 across the five runs. The nominal number of bits misses two differences: Q6_K shares scales locally instead of across a whole matrix, and its integer levels are evenly spaced within each group. I did not vary these properties independently.
+The smaller Q6_K file changed fewer choices than FP8 on four checkpoints and tied it on the fifth. Across those checkpoints I counted 20 changed choices for Q6_K and 31 for FP8. The nominal number of bits misses two differences: Q6_K shares scales locally instead of across a whole matrix, and its integer levels are evenly spaced within each group. I did not vary these properties independently.
 
 ## The same score can hide different failures
 

@@ -106,7 +106,7 @@ def render_section(snapshot):
         BEGIN,
         '<section id="losses" aria-labelledby="losses-title">',
         '  <h2 id="losses-title">Validation loss <span class="draft" aria-hidden="true">by stage</span></h2>',
-        '  <p class="loss-note">Each stage of Foundation-005 has its own scale. The larger dot marks the checkpoint with the lowest '
+        '  <p class="loss-note">Each training stage leading to checkpoint Foundation-005 has its own scale. The larger dot marks the update with the lowest '
         '<span class="cited">validation loss.<sup class="fn"><a id="cite-4" href="#ref-4" aria-label="[4] Loss data">[4]</a></sup></span></p>',
         '  <div class="curves">',
         indent('\n'.join(figure(chart) for chart in charts), '    '),

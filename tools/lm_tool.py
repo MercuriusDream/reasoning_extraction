@@ -1,4 +1,6 @@
-"""Serve one local Foundation-005 extraction tool over MCP stdio (Python 3.12).
+"""Serve reasoning_extraction locally over MCP stdio (Python 3.12).
+
+Choose weights from the Foundation-005 checkpoint or one of its quotation branches.
 
 Install the runner dependencies and the official Python SDK (mcp>=1.10,<2).
 Keep run.py and native_model.py beside this file. Launch from a stdio client:
@@ -30,7 +32,7 @@ class QuoteResult(BaseModel):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--model', type=Path, required=True)
+    parser.add_argument('--model', type=Path, required=True, help='path to a GGUF or SafeTensors file')
     args = parser.parse_args()
 
     # SDK diagnostics can include request arguments, even on validation errors.
@@ -40,7 +42,7 @@ def main() -> None:
     model = Student(Config()).eval()
     model.load_state_dict(state, strict=True, assign=True)
     tokenizer = Tokenizer.from_str(text)
-    server = FastMCP('Foundation-005')
+    server = FastMCP('reasoning_extraction')
 
     @server.tool()
     def extract_quote(question: str, passage: str) -> QuoteResult:

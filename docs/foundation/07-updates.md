@@ -4,7 +4,7 @@ On the thirteenth preference update, a single pair of summaries had the whole ba
 
 ## What went into one step
 
-I trained the original student twice from random weights: Foundation-001 on a CPU and Foundation-002 on a GPU. I shuffled the examples before each pass. For each batch I cleared the old gradients, ran the model once and reduced its prediction errors to one number, the loss. Backpropagation calculated how sensitive that number was to each weight. The optimizer used those sensitivities, the gradients, to update the weights.
+I trained `reasoning_extraction` twice from random weights: run 001 on a CPU and run 002 on a GPU. I shuffled the examples before each pass. For each batch I cleared the old gradients, ran the model once and reduced its prediction errors to one number, the loss. Backpropagation calculated how sensitive that number was to each weight. The optimizer used those sensitivities, the gradients, to update the weights.
 
 I cut the question and answer stream into windows of 257 tokens, the pieces of text the model reads. The first 256 were inputs, the last 256 their next-token targets. I advanced the window by 256, so the last target of one window became the first input of the next.
 
@@ -38,7 +38,7 @@ An attention head compares a token’s query with keys at the current and earlie
 
 I raised the learning rate linearly to 0.0012 over 16 language updates in 001 and 64 in 002. SFT reached 0.00015 in four updates and DPO reached 0.00002 on its first. After each peak I followed a cosine curve down to one tenth of the peak by the final step.
 
-Both runs used BF16, a 16-bit floating-point format, for selected operations. I kept weights, running sums between layers, momentum and token loss calculations in 32 bits. The five matrix iterations ran in 32 bits on the CPU and BF16 on the GPU. In Foundation-003 I switched preference scoring to 32 bits.
+Both runs used BF16, a 16-bit floating-point format, for selected operations. I kept weights, running sums between layers, momentum and token loss calculations in 32 bits. The five matrix iterations ran in 32 bits on the CPU and BF16 on the GPU. In run 003 I switched preference scoring to 32 bits.
 
 By preference step 13 the learning rate was down to 18.6% of its peak. That put the predicted step length for each mixing vector at `0.0000206`. Momentum still carried information from all twelve earlier batches.
 

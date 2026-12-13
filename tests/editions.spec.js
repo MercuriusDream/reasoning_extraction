@@ -13,6 +13,9 @@ for (const [slug, title, size] of [['deep-dive', 'Deep dive', 11], ['system-card
       await expect(page.locator('.book .contents a')).toHaveCount(size + 1);
       await expect(page.locator('.book .refs li')).toHaveCount(10);
       if (slug === 'model-card') {
+        const details = page.locator('#model-details table').first();
+        await expect(details.getByRole('row', { name: 'Model reasoning_extraction', exact: true })).toHaveCount(1);
+        await expect(details.getByRole('row', { name: 'Checkpoint Foundation-005', exact: true })).toHaveCount(1);
         await expect(page.locator('pre')).toContainText('AutoModelForCausalLM');
         await expect(page.locator('.wide td:not([data-field])')).toHaveCount(0);
       } else if (slug === 'system-card') {

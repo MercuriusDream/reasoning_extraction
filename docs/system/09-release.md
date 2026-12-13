@@ -1,12 +1,12 @@
 # What I released
 
-I released five branches of Foundation-005 on Hugging Face at `MercuriusDream/reasoning_extraction`. For the 21 original weight files selected across Foundation-001 through 005, this site provides only SHA-256 fingerprints. Each lets you verify a file you already have.
+I released five variants of `reasoning_extraction` from Foundation-005, one per Hugging Face branch at `MercuriusDream/reasoning_extraction`. For the 21 original weight files across checkpoints 001–005, this site lists only SHA-256 fingerprints.
 
 ## Choose a branch
 
 Start with `main` for quotation experiments. I selected it on development data before the blind test. Use `base` as the baseline after preference training and before synthetic quotation training.
 
-Compare `plain-control` with `tight-kl` to study fixed versus varied instructions. I trained `main` from `tight-kl`.
+Compare `plain-control` with `tight-kl` to study fixed versus varied instructions. I started the run for `main` from `tight-kl`.
 
 `unpinned-rep1` solved more blind test pairs than `main` but predicted interview reply tokens less well. Its training sequence also differed, so the comparison cannot isolate the effect of letting token representations change.
 

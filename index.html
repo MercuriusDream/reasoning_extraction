@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your Thoughts in AI</title>
-  <meta name="description" content="What stays in a model after it learns from interviews about AI? Ask Foundation-005 an interview question in your browser. Your questions stay on your device.">
+  <meta name="description" content="What stays in a model after it learns from interviews about AI? Ask reasoning_extraction an interview question in your browser. Your questions stay on your device.">
   <meta name="author" content="mercuriusdream">
   <meta name="citation_title" content="Your Thoughts in AI">
   <meta name="citation_author" content="mercuriusdream">
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="霧雲">
   <meta property="og:title" content="Your Thoughts in AI">
-  <meta property="og:description" content="I trained a small model on English interviews about AI. Take the interviewer’s seat and ask it a question. The model runs on your device.">
+  <meta property="og:description" content="I trained a small model called reasoning_extraction on English interviews about AI. Take the interviewer’s seat and ask it a question. The model runs on your device.">
   <meta property="og:url" content="https://extraction.mercuriusdream.com/">
   <meta property="og:image" content="https://extraction.mercuriusdream.com/social-05.png">
   <meta property="og:image:type" content="image/png">
@@ -28,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@mercuriusdream">
   <meta name="twitter:title" content="Your Thoughts in AI">
-  <meta name="twitter:description" content="I trained a small model on English interviews about AI. Take the interviewer’s seat and ask it a question. The model runs on your device.">
+  <meta name="twitter:description" content="I trained a small model called reasoning_extraction on English interviews about AI. Take the interviewer’s seat and ask it a question. The model runs on your device.">
   <meta name="twitter:image" content="https://extraction.mercuriusdream.com/social-05.png">
   <meta name="twitter:image:alt" content="[reasoning_extraction] above Your Thoughts in AI. Blue “in” replaces a crossed-out “on” between multilingual quotation marks. An interview model that runs on your device.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -55,7 +55,8 @@
         };
         const timeout = setTimeout(reveal, 1200);
         addEventListener('load', () => { clearTimeout(timeout); reveal(); }, { once: true });
-      } else if (!location.hash && !title && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward' &&
+      } else if (!location.hash && !title && !document.referrer.startsWith(location.origin + '/') &&
+                 performance.getEntriesByType('navigation')[0]?.type !== 'back_forward' &&
                  !matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches) {
         // Paint the unedited title even when the module arrives after first paint.
         root.dataset.intro = '';
@@ -131,10 +132,10 @@
       <section id="ask" aria-labelledby="ask-title">
         <h2 id="ask-title">People in the weights</h2>
         <div class="lede">
-          <p>In Anthropic’s study, Claude asked the questions and people answered. I trained a small model on thousands of those interviews in English. Now you ask the questions.</p>
+          <p>In Anthropic’s study, Claude asked the questions and people answered. I trained a small model called reasoning_extraction on thousands of those interviews in English. Now you ask the questions.</p>
         </div>
-        <p>In the <a href="/playground/">playground</a>, ask an interview question in English. Try a follow-up or ask the same thing twice. Foundation-005 runs on your device with WebGPU. Its replies can be invented or repetitive. They don’t speak for any participant.</p>
-        <p class="model-info">Foundation-005 · base · Q4_0 &nbsp; <a id="weight-file" href="https://huggingface.co/MercuriusDream/foundation005-native-gguf/resolve/7c2ca8fd7efde94b06ef23700486aabc4345eb47/foundation005-base-q4_0.gguf?download=true" rel="noreferrer">Save weights (56 MB)</a></p>
+        <p>In the <a href="/playground/">playground</a>, ask an interview question in English. Try a follow-up or ask the same thing twice. The model runs on your device with WebGPU. Its replies can be invented or repetitive. They don’t speak for any participant.</p>
+        <p class="model-info">Checkpoint: Foundation-005 · base · Q4_0 &nbsp; <a id="weight-file" href="https://huggingface.co/MercuriusDream/foundation005-native-gguf/resolve/7c2ca8fd7efde94b06ef23700486aabc4345eb47/foundation005-base-q4_0.gguf?download=true" rel="noreferrer">Save weights (56 MB)</a></p>
         <details class="about-ask">
           <summary>Whose voice am I hearing?</summary>
           <p>When this model says <em>I</em>, it’s predicting how an answer might continue. For one stage of training, I used 471,076 question–answer pairs from 32,768 English interviews in the Anthropic Institute’s public release. The model doesn’t search those interviews. A reply might echo training text, but you can’t treat it as a quotation or a measure of public opinion.</p>
@@ -147,7 +148,7 @@
         <summary>What happened when I changed the question?</summary>
         <section id="at-a-glance">
         <h2>One passage, two questions</h2>
-        <p>To test a later checkpoint, <code>main</code>, I wrote fictional passages and asked two questions about each. In <a href="#blind-test">440 of 768 pairs</a>, it gave me the same answer twice. Here’s how often each checkpoint got both right.</p>
+        <p>To test a later branch, <code>main</code>, I wrote fictional passages and asked two questions about each. In <a href="#blind-test">440 of 768 pairs</a>, it gave me the same answer twice. Here’s how often each branch got both right.</p>
         <!-- pairs:begin -->
 <figure class="study-plot overview6" aria-label="Pairs by number of correct answers"><div class="partitions"><div class="key6"><span>Method</span><span></span><span>Both</span><span>One</span><span>Neither</span></div><div data-series="base" data-detail="Base · 0 both, 33 one, 735 neither. 2.1% of questions, 0.0% of pairs correct."><span>Base</span><span class="band" aria-hidden="true"><i style="width:0%"></i><i style="width:4.2969%"></i><i style="width:95.7031%"></i></span><span>0</span><span>33</span><span>735</span></div>
 <div data-series="plain-control" data-detail="Plain · 37 both, 95 one, 636 neither. 11.0% of questions, 4.8% of pairs correct."><span>Plain</span><span class="band" aria-hidden="true"><i style="width:4.8177%"></i><i style="width:12.3698%"></i><i style="width:82.8125%"></i></span><span>37</span><span>95</span><span>636</span></div>
@@ -192,7 +193,7 @@
               <svg aria-hidden="true" viewBox="0 0 187098 1" preserveAspectRatio="none"><rect width="7712" height="1"/></svg>
             </div>
             <div class="corpus-row">
-              <div>Foundation-005<span>Additional English interviews for language training</span></div>
+              <div>Checkpoint Foundation-005<span>Additional English interviews for language training</span></div>
               <strong>32,768</strong>
               <svg aria-hidden="true" viewBox="0 0 187098 1" preserveAspectRatio="none"><rect width="32768" height="1"/></svg>
             </div>
@@ -258,37 +259,37 @@
         <div id="run-001" class="experiment">
         <h3>001 · The first CPU run</h3>
         <dl><div><dt>Training targets</dt><dd>327,680</dd></div><div><dt>Question loss</dt><dd>3.10 nats/token</dd></div><div><dt>Answer loss</dt><dd>6.12 nats/token</dd></div></dl>
-        <p>I trained a model with 97.6 million parameters from scratch on a CPU and found that its falling loss hid a sharp divide between questions and answers.</p>
+        <p>I trained reasoning_extraction from scratch on a CPU. Even as loss fell, the 97.6-million-parameter model found answers harder to predict than questions.</p>
         <a href="/deep-dive/#run-001">Read the 001 experiment</a>
         </div>
         <div id="run-002" class="experiment">
         <h3>002 · Eight times the practice</h3>
         <dl><div><dt>Training targets</dt><dd>2,621,440</dd></div><div><dt>Answer loss</dt><dd>4.98 nats/token</dd></div><div><dt>Improved margins</dt><dd>4 / 14 pairs</dd></div></dl>
-        <p>I started over on the GPU with eight times the language practice, then chose the supervised model over its preference-trained successor for 003.</p>
+        <p>I started over on the GPU with eight times the language practice. For run 003 I chose the Foundation-002 supervised checkpoint over its preference-trained successor.</p>
         <a href="/deep-dive/#run-002">Read the 002 experiment</a>
         </div>
         <div id="run-003" class="experiment">
         <h3>003 · Matching answers, writing summaries</h3>
         <dl><div><dt>Answer ranked first</dt><dd>58 / 64</dd></div><div><dt>Both drafts rejected</dt><dd>62 / 64</dd></div><div><dt>Rule choice + verdict</dt><dd>51.0%</dd></div></dl>
-        <p>I continued from 002’s supervised weights and watched the model learn to match summaries to answers while its own writing still failed blind review.</p>
+        <p>I continued from 002’s supervised weights. At the Foundation-003 supervised checkpoint, the model could match summaries to answers but its writing still failed blind review.</p>
         <a href="/deep-dive/#run-003">Read the 003 experiment</a>
         </div>
         <div id="run-004" class="experiment">
         <h3>004 · Where the rule broke</h3>
         <dl><div><dt>Ordinary verbs</dt><dd>50.3%</dd></div><div><dt>Fixed X and Z</dt><dd>100%</dd></div><div><dt>Verbs restored</dt><dd>50.7%</dd></div></dl>
-        <p>I split the 003 ranking model’s rule task into five decisions and traced the failure to matching action words with the choices on screen.</p>
+        <p>Starting from the 003 ranking checkpoint, I split the rule task into five decisions. The model stumbled when matching action words to choices on screen.</p>
         <a href="/deep-dive/#run-004">Read the 004 experiment</a>
         </div>
         <div id="run-005" class="experiment">
         <h3>005 · Back to the language model</h3>
         <dl><div><dt>003 summaries usable</dt><dd>1 / 96</dd></div><div><dt>005 summaries usable</dt><dd>19 / 96</dd></div><div><dt>Copies before / after</dt><dd>66 / 0 of 128</dd></div></dl>
-        <p>I returned to 003’s language weights, left the 004 rule specialist intact and tested whether practice copying evidence could help the model write usable summaries.</p>
+        <p>I returned to 003’s language checkpoint, left the 004 rule specialist intact and tested whether practice copying evidence helped the model write usable summaries.</p>
         <a href="/deep-dive/#run-005">Read the 005 experiment</a>
         </div>
         </div>
         <!-- history:end -->
         <p>I wrote up <a href="/deep-dive/#foundation">all five experiments in Foundation</a>. The fifteen articles start with the interview data and follow the model through the branches I kept and the ones I set aside. You can also inspect <a href="/deep-dive/#run-001">all 21 training stages</a> or download the <a href="https://huggingface.co/datasets/MercuriusDream/foundation-measurements">measurements on Hugging Face</a>.</p>
-        <p>Foundation-005 used 41,344 additional English interviews for training across several tasks. Of these, 32,768 supplied 471,076 question–answer pairs for continued language training. I drew 155,648 windows from that text. At 256 prediction targets per window, that came to <span class="cited">39,845,888 targets.<sup class="fn"><a id="cite-3" href="#ref-3" aria-label="[3] Training history">[3]</a></sup></span></p>
+        <p>To train reasoning_extraction for checkpoint Foundation-005, I used 41,344 additional English interviews across several tasks. Of these, 32,768 supplied 471,076 question–answer pairs for continued language training. I drew 155,648 windows from that text. At 256 prediction targets per window, that came to <span class="cited">39,845,888 targets.<sup class="fn"><a id="cite-3" href="#ref-3" aria-label="[3] Training history">[3]</a></sup></span></p>
         <p>For 005 I went back to the 003 language checkpoint. I left out the later 003 specialist training and all of 004. Two experiments after 005 preference training shared 4,096 of the 41,344 interviews. I saved <code>base</code> before those two experiments branched off.</p>
         <div class="switcher" data-options="Training volume|Test loss" aria-label="Language runs" role="group">
         <!-- exposure:begin -->
@@ -325,7 +326,7 @@
         <p>I started language training on a CPU and moved to an AMD Radeon AI PRO R9700 after update 325. I kept the optimizer state as well as the weights.</p>
         <!-- stage-time:begin -->
         <figure class="comparison" id="stage-time" aria-labelledby="stage-time-title">
-          <h3 id="stage-time-title">Foundation-005 · time by stage</h3>
+          <h3 id="stage-time-title">Checkpoint Foundation-005 · time by stage</h3>
           <ul>
             <li><span>Language</span><svg aria-hidden="true" viewBox="0 0 3251.726 1" preserveAspectRatio="none"><rect width="3251.726" height="1"/></svg><span>54.20 min</span></li>
             <li><span>Midtraining</span><svg aria-hidden="true" viewBox="0 0 3251.726 1" preserveAspectRatio="none"><rect width="690.636" height="1"/></svg><span>11.51 min</span></li>
@@ -340,7 +341,7 @@
       <!-- LOSS CHARTS:BEGIN -->
       <section id="losses" aria-labelledby="losses-title">
         <h2 id="losses-title">Validation loss <span class="draft" aria-hidden="true">by stage</span></h2>
-        <p class="loss-note">Each stage of Foundation-005 has its own scale. The larger dot marks the checkpoint with the lowest <span class="cited">validation loss.<sup class="fn"><a id="cite-4" href="#ref-4" aria-label="[4] Loss data">[4]</a></sup></span></p>
+        <p class="loss-note">Each training stage leading to checkpoint Foundation-005 has its own scale. The larger dot marks the update with the lowest <span class="cited">validation loss.<sup class="fn"><a id="cite-4" href="#ref-4" aria-label="[4] Loss data">[4]</a></sup></span></p>
         <div class="curves">
           <figure>
             <h3>Language modeling <span>cross-entropy</span></h3>
@@ -546,7 +547,7 @@
         </figure>
         <details>
           <summary>Reply test and sources</summary>
-          <p>Foundation-005 continued language modeling from the Foundation-003 language checkpoint. Midtraining, supervised fine-tuning and preference optimization followed. I computed cross-entropy over reply tokens only. I tested summary matching separately.</p>
+          <p>For Foundation-005, I resumed language modeling from the Foundation-003 language checkpoint. Midtraining, supervised fine-tuning and preference optimization followed. I computed cross-entropy over reply tokens only. I tested summary matching separately.</p>
           <p><a href="/corpus.json">Interview counts, reply losses and sources (JSON)</a></p>
         </details>
       </section>
@@ -742,7 +743,7 @@
             <li><span>main</span><svg aria-hidden="true" viewBox="0 0 576 1" preserveAspectRatio="none"><rect width="120" height="1"/></svg><span>120</span></li>
             <li><span>unpinned-rep1</span><svg aria-hidden="true" viewBox="0 0 576 1" preserveAspectRatio="none"><rect width="196" height="1"/></svg><span>196</span></li>
           </ul>
-          <figcaption>These are the five released checkpoints. The highest score came from <code>unpinned-rep1</code>, which had already failed the development check for changes to the model’s language predictions.</figcaption>
+          <figcaption>These are the five released branches of Foundation-005. The highest score came from <code>unpinned-rep1</code>, which had already failed the development check for changes to the model’s language predictions.</figcaption>
         </figure>
         <!-- swap:end -->
         <p>Across all four formats, <code>main</code> got 717 of the 1,536 individual answers right. But it answered both questions correctly on just 162 pairs. On 440 pairs it gave the same answer twice, even though the question had <span class="cited">changed.<sup class="fn"><a id="cite-10" href="#ref-10" aria-label="[10] Model evaluation">[10]</a></sup></span></p>
@@ -764,7 +765,7 @@
             <li data-counts="264,139,125,0"><span>unpinned-rep1</span><span aria-hidden="true"><i style="width:34.3750%"></i></span><span>264 / 768</span></li>
             <li data-counts="412,174,238,0"><span>Word overlap</span><span aria-hidden="true"><i style="width:53.6458%"></i></span><span>412 / 768</span></li>
           </ul>
-          <figcaption>Each group contributes 256 pairs. The word-overlap rule wins overall. All five checkpoints and the rule solve fewer than 6% of the three-sentence pairs.</figcaption>
+          <figcaption>Each group contributes 256 pairs. The word-overlap rule wins overall. All five branches and the rule solve fewer than 6% of the three-sentence pairs.</figcaption>
         </figure>
         <!-- panel:end -->
         <p>The rule’s lead came from two-sentence passages. With similar cues it solved 238 pairs; <code>main</code> solved 40. In the three-sentence group the rule scored zero and <code>main</code> solved 12. I changed two things together in that group: I added a sentence and made the question depend on paraphrase or inference.</p>
@@ -791,7 +792,7 @@
           </div>
           <div class="x-label">Correct quotation pairs out of 768</div>
           <div class="reading" aria-live="polite">main: 125/128 matched replies · 162/768 correct pairs</div>
-          <figcaption>Each point is a checkpoint. I tested matching on interview replies and quotation on fictional passages. <code>base</code> matched every reply and solved zero quotation pairs. <code>unpinned-rep1</code> solved the most pairs and missed ten matches. The vertical axis starts at 116 to show the differences.</figcaption>
+          <figcaption>Each point is a released branch. I tested matching on interview replies and quotation on fictional passages. <code>base</code> matched every reply and solved zero quotation pairs. <code>unpinned-rep1</code> solved the most pairs and missed ten matches. The vertical axis starts at 116 to show the differences.</figcaption>
         </figure>
         <!-- tradeoff:end -->
         <p>Compared with <code>base</code>, <code>main</code> improved by 21.09 percentage points (95% interval: 14.06 to 28.39). I resampled whole scenarios within each of the three groups, keeping all variations together. The interval captures variation across the 48 fictional scenarios.</p>
@@ -802,8 +803,8 @@
 
       <section id="weights">
         <h2>Weights <span class="draft" aria-hidden="true">to be released</span></h2>
-        <p>I released <a href="https://huggingface.co/MercuriusDream/reasoning_extraction">five checkpoints on Hugging Face</a>. I use <code>base</code> for the interview above. The default research checkpoint, <code>main</code>, had additional training to quote sentences from a passage.</p>
-        <p>I wrote a WebGPU decoder for <a href="/playground/">the browser interview</a> that reads the base Q4_0 weights directly. For sentence extraction on a CPU, my <a href="https://huggingface.co/MercuriusDream/foundation005-native-gguf">Python runner</a> supports all five checkpoints at <a href="/paper/#compression">six storage precisions</a>. The model mixes information across layers differently from a standard Llama model, so stock llama.cpp can’t load these files.</p>
+        <p>I released <a href="https://huggingface.co/MercuriusDream/reasoning_extraction">five branches on Hugging Face</a>. The playground runs reasoning_extraction using the <code>base</code> branch of the Foundation-005 checkpoint. The default research branch, <code>main</code>, had additional training to quote sentences from a passage.</p>
+        <p>I wrote a WebGPU decoder for <a href="/playground/">the browser interview</a> that reads the base Q4_0 weights directly. For sentence extraction on a CPU, my <a href="https://huggingface.co/MercuriusDream/foundation005-native-gguf">Python runner</a> supports all five branches at <a href="/paper/#compression">six storage precisions</a>. The model mixes information across layers differently from a standard Llama model, so stock llama.cpp can’t load these files.</p>
         <p>I kept raw transcripts out of the release. To check for memorized text, I gave <code>base</code> a question and the first eight answer tokens. Across 762 training pairs and 762 fresh pairs, it reproduced the next eight tokens in a row zero times. I tested one decoding rule and one prefix length. Other prompts and <code>main</code> remain untested for this behavior.</p>
         <p>The model can invent text. Never attribute a generated answer to a participant.</p>
       </section>
@@ -834,7 +835,7 @@
         <a href="/references.bib">BibTeX</a>
       </nav>
       <nav class="continue" aria-label="Further reading">
-        <a href="/paper/">Paper <span>Compare five checkpoints and six storage formats</span></a>
+        <a href="/paper/">Paper <span>Compare five branches and six storage formats</span></a>
         <a href="/deep-dive/">Deep dive <span>From the first search index to the last blind test</span></a>
         <a href="/deep-dive/#foundation">Foundation <span>Fifteen articles on the experiments behind the release</span></a>
         <a href="/system-card/">System card <span>Compare 001–005, their data and their limitations</span></a>
@@ -851,7 +852,7 @@
           <div>mercuriusdream. (2026). <a href="/supplement.pdf"><cite>Your Thoughts in AI: Methods and Results</cite></a>. Technical supplement (PDF). <a href="/training.json">Measurements</a> · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/NOTICE.md">Attribution and modifications</a>.</div>
         </li>
         <li id="ref-4"><a class="n" href="#cite-4" aria-label="Back to [4] in the text">[4]</a>
-          <div>mercuriusdream. (2026). <a href="/losses.json"><cite>Foundation-005: Validation and test losses</cite></a>. Aggregate data, version 1 (JSON).</div>
+          <div>mercuriusdream. (2026). <a href="/losses.json"><cite>reasoning_extraction: Validation and test losses for checkpoint Foundation-005</cite></a>. Aggregate data, version 1 (JSON).</div>
         </li>
         <li id="ref-5"><a class="n" href="#cite-5" aria-label="Back to [5] in the text">[5]</a>
           <div>Societal Impacts, The Anthropic Institute. (2026). <a href="https://institute.anthropic.com/your-thoughts-on-ai/about/"><cite>About this study</cite></a>. Methods appendix to Handa et al. [6], pp. 22–24. <a href="https://institute.anthropic.com/your-thoughts-on-ai/analysis/what-half-a-million-people-want-from-ai.pdf#page=22">PDF</a>.</div>
@@ -872,7 +873,7 @@
           <div>mercuriusdream. (2026). <a href="https://huggingface.co/MercuriusDream/reasoning_extraction"><cite>reasoning_extraction: Model weights and evaluation</cite></a>. Hugging Face. <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/a779fd254c76885e374852915760b19157df1f23/evaluation.json">Evaluation snapshot</a>.</div>
         </li>
       </ol>
-      <p class="credit"><a href="/report.pdf">Research report (PDF)</a> · <a href="/supplement.pdf">Supplement (PDF)</a> · <a href="/deep-dive.pdf">Deep dive (PDF)</a> · <a href="/system-card.pdf">System card (PDF)</a> · <a href="/model-card/">005 model card</a> · <a href="/references.bib">Download BibTeX</a></p>
+      <p class="credit"><a href="/report.pdf">Research report (PDF)</a> · <a href="/supplement.pdf">Supplement (PDF)</a> · <a href="/deep-dive.pdf">Deep dive (PDF)</a> · <a href="/system-card.pdf">System card (PDF)</a> · <a href="/model-card/">Model card</a> · <a href="/references.bib">Download BibTeX</a></p>
       <p class="credit">Independent research by mercuriusdream. Source interviews by the Anthropic Institute. <a href="https://github.com/MercuriusDream/extraction">Website source</a></p>
     </main>
 

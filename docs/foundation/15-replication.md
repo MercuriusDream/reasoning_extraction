@@ -4,7 +4,7 @@ My model answered both questions correctly in 560 of 2,048 trials on the develop
 
 ## A question the model could ignore
 
-I released the preference-trained Foundation-005 model as `base`. Given a summary and four interview replies, it matched the summary to the right reply in all 128 cases. Could it pick the right sentence to quote when I changed the question?
+I released the Foundation-005 preference checkpoint of `reasoning_extraction` as `base`. Given a summary and four interview replies, it matched the summary to the right reply in all 128 cases. Could it pick the right sentence to quote when I changed the question?
 
 I asked two questions about each of 64 fictional passages. Each question called for a different detail. On the CPU, `base` returned the exact sentence 22 times in 128 attempts. All 22 hits came from the first sentence. On the GPU I got 21 hits, again all from the first sentence. Neither run answered both questions correctly on a single passage.
 
@@ -40,7 +40,7 @@ A rule that picked the sentence sharing the most distinct words with the request
 
 ## What repeated and what slipped
 
-For the fifth release, `unpinned-rep1`, I let the embeddings change. This branch took a different training route from `base`, so I can’t isolate the effect of freeing that table. Its language divergence of 0.1927 missed the cutoff. It solved 264/768 blind pairs, the best of the seven models, yet missed every three-sentence pair.
+For the fifth branch, `unpinned-rep1`, I let the embeddings change. This branch took a different training route from `base`, so I can’t isolate the effect of freeing that table. Its language divergence of 0.1927 missed the cutoff. It solved 264/768 blind pairs, the best of the seven checkpoints, yet missed every three-sentence pair.
 
 I evaluated two more candidates without releasing them. Neither qualified on development data. I repeated the pinned training on a separate set of fictional pairs. This time I started stage two from the final checkpoint of stage one and changed the learning rate and penalties. This model solved 146/768 blind pairs, including 102/576 reworded pairs. The second unpinned run solved 245/768, including 186/576 reworded.
 
