@@ -324,7 +324,7 @@ MercuriusDream flattened the public website aggregates, normalized names and uni
 separated paired metrics and added selection flags. See the
 [Foundation deep dive](https://extraction.mercuriusdream.com/deep-dive/#foundation) and
 [Foundation report](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/foundation.md).
-Website inputs: [history](https://github.com/MercuriusDream/extraction/blob/main/docs/history.json),
+Website inputs: [history](https://github.com/MercuriusDream/reasoning_extraction/blob/main/docs/history.json),
 [stages](https://extraction.mercuriusdream.com/stages.json),
 [corpus](https://extraction.mercuriusdream.com/corpus.json),
 [losses](https://extraction.mercuriusdream.com/losses.json),

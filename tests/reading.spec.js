@@ -281,7 +281,7 @@ test('wide data surfaces grow out of the prose without moving their captions', a
 test('numbered references preview on hover or focus and link back to the text', async ({ page }) => {
   await page.goto('/');
   const source = 'https://institute.anthropic.com/your-thoughts-on-ai/';
-  await expect(page.locator('.credit a[href*="github.com"]')).toHaveAttribute('href', 'https://github.com/MercuriusDream/extraction');
+  await expect(page.locator('.credit a[href*="github.com"]')).toHaveAttribute('href', 'https://github.com/MercuriusDream/reasoning_extraction');
   await expect(page.locator('footer a[href*="github.com"]')).toHaveCount(0);
   await expect(page.locator('#ref-1 div a')).toHaveAttribute('href', source);
   const mark = page.locator('#cite-1');

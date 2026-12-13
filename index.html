@@ -124,7 +124,7 @@
         </div>
         <nav class="release-actions" aria-label="Project links">
           <a class="release-button ask-link" href="/playground/">Playground</a>
-          <a class="release-button weights-link" href="https://huggingface.co/MercuriusDream/foundation005-native-gguf" target="_blank" rel="noopener noreferrer"><img src="/huggingface.svg" width="95" height="88" alt="">Weights</a>
+          <a class="release-button weights-link" href="https://huggingface.co/MercuriusDream/reasoning_extraction-native-gguf" target="_blank" rel="noopener noreferrer"><img src="/huggingface.svg" width="95" height="88" alt="">Weights</a>
         </nav>
         <p class="invitation">An interview model that runs on your device.</p>
       </div>
@@ -135,7 +135,7 @@
           <p>In Anthropic’s study, Claude asked the questions and people answered. I trained a small model called reasoning_extraction on thousands of those interviews in English. Now you ask the questions.</p>
         </div>
         <p>In the <a href="/playground/">playground</a>, ask an interview question in English. Try a follow-up or ask the same thing twice. The model runs on your device with WebGPU. Its replies can be invented or repetitive. They don’t speak for any participant.</p>
-        <p class="model-info">Checkpoint: Foundation-005 · base · Q4_0 &nbsp; <a id="weight-file" href="https://huggingface.co/MercuriusDream/foundation005-native-gguf/resolve/7c2ca8fd7efde94b06ef23700486aabc4345eb47/foundation005-base-q4_0.gguf?download=true" rel="noreferrer">Save weights (56 MB)</a></p>
+        <p class="model-info">Checkpoint: Foundation-005 · base · Q4_0 &nbsp; <a id="weight-file" href="https://huggingface.co/MercuriusDream/reasoning_extraction-native-gguf/resolve/7c2ca8fd7efde94b06ef23700486aabc4345eb47/foundation005-base-q4_0.gguf?download=true" rel="noreferrer">Save weights (56 MB)</a></p>
         <details class="about-ask">
           <summary>Whose voice am I hearing?</summary>
           <p>When this model says <em>I</em>, it’s predicting how an answer might continue. For one stage of training, I used 471,076 question–answer pairs from 32,768 English interviews in the Anthropic Institute’s public release. The model doesn’t search those interviews. A reply might echo training text, but you can’t treat it as a quotation or a measure of public opinion.</p>
@@ -804,7 +804,7 @@
       <section id="weights">
         <h2>Weights <span class="draft" aria-hidden="true">to be released</span></h2>
         <p>I released <a href="https://huggingface.co/MercuriusDream/reasoning_extraction">five branches on Hugging Face</a>. The playground runs reasoning_extraction using the <code>base</code> branch of the Foundation-005 checkpoint. The default research branch, <code>main</code>, had additional training to quote sentences from a passage.</p>
-        <p>I wrote a WebGPU decoder for <a href="/playground/">the browser interview</a> that reads the base Q4_0 weights directly. For sentence extraction on a CPU, my <a href="https://huggingface.co/MercuriusDream/foundation005-native-gguf">Python runner</a> supports all five branches at <a href="/paper/#compression">six storage precisions</a>. The model mixes information across layers differently from a standard Llama model, so stock llama.cpp can’t load these files.</p>
+        <p>I wrote a WebGPU decoder for <a href="/playground/">the browser interview</a> that reads the base Q4_0 weights directly. For sentence extraction on a CPU, my <a href="https://huggingface.co/MercuriusDream/reasoning_extraction-native-gguf">Python runner</a> supports all five branches at <a href="/paper/#compression">six storage precisions</a>. The model mixes information across layers differently from a standard Llama model, so stock llama.cpp can’t load these files.</p>
         <p>I kept raw transcripts out of the release. To check for memorized text, I gave <code>base</code> a question and the first eight answer tokens. Across 762 training pairs and 762 fresh pairs, it reproduced the next eight tokens in a row zero times. I tested one decoding rule and one prefix length. Other prompts and <code>main</code> remain untested for this behavior.</p>
         <p>The model can invent text. Never attribute a generated answer to a participant.</p>
       </section>
@@ -874,7 +874,7 @@
         </li>
       </ol>
       <p class="credit"><a href="/report.pdf">Research report (PDF)</a> · <a href="/supplement.pdf">Supplement (PDF)</a> · <a href="/deep-dive.pdf">Deep dive (PDF)</a> · <a href="/system-card.pdf">System card (PDF)</a> · <a href="/model-card/">Model card</a> · <a href="/references.bib">Download BibTeX</a></p>
-      <p class="credit">Independent research by mercuriusdream. Source interviews by the Anthropic Institute. <a href="https://github.com/MercuriusDream/extraction">Website source</a></p>
+      <p class="credit">Independent research by mercuriusdream. Source interviews by the Anthropic Institute. <a href="https://github.com/MercuriusDream/reasoning_extraction">Website source</a></p>
     </main>
 
     <footer class="site-footer">

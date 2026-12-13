@@ -21,7 +21,7 @@ async function expectHeader(page) {
   await expect(nav.locator('svg')).toHaveCount(0);
   await expect(nav.locator('a[target="_blank"]:not([rel~="noopener"])')).toHaveCount(0);
   const model = nav.getByRole('link', { name: 'Weights', exact: true });
-  await expect(model).toHaveAttribute('href', 'https://huggingface.co/MercuriusDream/foundation005-native-gguf');
+  await expect(model).toHaveAttribute('href', 'https://huggingface.co/MercuriusDream/reasoning_extraction-native-gguf');
   await expect(model.locator('img')).toHaveAttribute('alt', '');
   expect(await model.locator('img').evaluate(el => el.naturalWidth)).toBeGreaterThan(0);
   await expect(model.locator('img')).toHaveCSS('opacity', '0.85');

@@ -42,7 +42,7 @@ ${entries.map(({id, title, text}) => `## ${id} · ${title}\n\n${text}`).join('\n
 
 ## Sources and scope
 
-The records lines identify my experimental notes and measurement snapshots. The [public articles](https://github.com/MercuriusDream/extraction/tree/main/docs/foundation) and [stage histories](${origin}/stages.json) include the measured outcomes. The five downloadable branches hold the Foundation-005 preference checkpoint (\`base\`) and four checkpoints trained from it. An earlier checkpoint’s fingerprint records which weights I evaluated; it is not a download link.
+The records lines identify my experimental notes and measurement snapshots. The [public articles](https://github.com/MercuriusDream/reasoning_extraction/tree/main/docs/foundation) and [stage histories](${origin}/stages.json) include the measured outcomes. The five downloadable branches hold the Foundation-005 preference checkpoint (\`base\`) and four checkpoints trained from it. An earlier checkpoint’s fingerprint records which weights I evaluated; it is not a download link.
 
 Interview source: Anthropic Institute, [Your thoughts on AI, public release v1](https://institute.anthropic.com/your-thoughts-on-ai/download/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I counted metadata, selected English training examples, trained models and computed aggregate evaluations. I have omitted the interviews. This is independent research, separate from the [Institute’s analysis](https://institute.anthropic.com/your-thoughts-on-ai/analysis/). [References and technical papers](${origin}/deep-dive/#references).
 `;

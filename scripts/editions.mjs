@@ -125,7 +125,7 @@ function systemCard() {
     const html = Bun.markdown.html(article, { noHtml: true });
     if (/<(?!\/?(?:p|em|strong|h3|code|br)\b)/i.test(html)) throw Error('Review markup: ' + file);
     const more = id.startsWith('foundation-') ? `<a href="/deep-dive/#run-${name}">Inspect ${name} stages</a> · <a href="/stages.json">Stage data</a>`
-      : id === 'release' ? `<a href="${hub}#run-locally">Run on CPU</a><a href="https://huggingface.co/MercuriusDream/foundation005-native-gguf">Custom FP32 GGUF</a><a href="${hub}#how-to-cite-this-checkpoint">How to cite</a><a href="/system-card.md" download>Markdown</a>` : '';
+      : id === 'release' ? `<a href="${hub}#run-locally">Run on CPU</a><a href="https://huggingface.co/MercuriusDream/reasoning_extraction-native-gguf">Custom FP32 GGUF</a><a href="${hub}#how-to-cite-this-checkpoint">How to cite</a><a href="/system-card.md" download>Markdown</a>` : '';
     return {id, title: esc(title), body: html + (more ? `<div class="system-links">${more}</div>` : ''),
       text: `## ${title}\n\n${article}`};
   });

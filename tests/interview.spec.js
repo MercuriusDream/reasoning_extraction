@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const file = process.env.FOUNDATION_Q4;
-const endpoint = 'https://huggingface.co/MercuriusDream/foundation005-native-gguf/resolve/7c2ca8fd7efde94b06ef23700486aabc4345eb47/foundation005-base-q4_0.gguf?download=true';
+const endpoint = 'https://huggingface.co/MercuriusDream/reasoning_extraction-native-gguf/resolve/7c2ca8fd7efde94b06ef23700486aabc4345eb47/foundation005-base-q4_0.gguf?download=true';
 test.use({reducedMotion:'reduce'});
 
 test('the interview has a useful fallback without WebGPU', async ({page})=>{
