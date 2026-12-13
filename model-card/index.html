@@ -104,7 +104,7 @@
 <section id="model-details">
 <h2><span class="chapter-number" aria-hidden="true">01 / 09</span>Model details</h2>
 <p><code>reasoning_extraction</code> is a 97.6M-parameter English causal decoder. I built it to test <strong>whether changing only the question makes the model quote a different, relevant sentence from the same passage</strong>. It generates text directly, without intermediate reasoning traces.</p>
-<p><strong>Revision <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/main"><code>main</code></a>.</strong> I held the embeddings fixed through both stages of quotation training. I chose step 1,500 on development data before the blind test. <code>main</code> quoted the correct sentence for both questions in <strong>162/768 pairs (21.09%)</strong>, up from 0/768 for <code>base</code>. It gave the same answer to both questions in <strong>440/768 pairs (57.29%)</strong>.</p>
+<p><strong>Revision <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/main"><code>main</code></a>.</strong> Embeddings stayed fixed across both quotation stages; selected at step 1,500 on dev before opening the blind test. <code>main</code> quoted the right sentence for both questions in <strong>162/768 pairs (21.09%)</strong>, up from 0/768 for <code>base</code>, and returned identical text for both questions in <strong>440/768 pairs (57.29%)</strong>.</p>
 
 <table>
 <thead>
@@ -130,7 +130,7 @@
 <section id="intended-uses">
 <h2><span class="chapter-number" aria-hidden="true">02 / 09</span>Intended uses</h2>
 <p>The revisions here are Hub branches, one per variant of <code>reasoning_extraction</code>. For short, single-turn English inputs, vary the question, instruction or sentence order and check how the answer changes. Compare revisions to measure how quotation training affects language modeling and summarization.</p>
-<p>For any proposed quotation, check <strong>both</strong> that the words appear together in the source and that they support the claim in context. A verbatim sentence can refer to the wrong person, time or condition. Avoid automated citation, decisions about individuals and attribution of generated text to interview participants.</p>
+<p>Always verify <strong>both</strong> that a quoted span appears verbatim in the source and that it supports the claim in context; a literal sentence can still refer to the wrong person, time, or condition. Do not use this model for automated citation, decisions about individuals, or attributing generated text to real participants.</p>
 </section>
 
 <section id="how-to-use-the-model">
@@ -266,7 +266,7 @@ print(tok.decode(generated, skip_special_tokens=True).strip())
 </table>
 <p>The gain from <code>base</code> to <code>main</code> was <strong>21.09 percentage points</strong> (95% bootstrap interval: +14.06 to +28.39). I resampled whole scenarios within each difficulty group 10,000 times, keeping repeated variants together. The interval describes variation across fictional scenarios. I evaluated interview replies separately below.</p>
 <h3>Controls and failure modes</h3>
-<p><strong>Instruction wording.</strong> The matched comparison is <code>tight-kl</code> against <code>plain-control</code>: 129 versus 0 correct reworded pairs, compared with 45 versus 37 on plain prompts. This supports a benefit from varied wording. The runs shared the budget, optimizer settings and underlying examples, but used different seeds and selected steps.</p>
+<p><strong>Instruction wording.</strong> Comparing <code>tight-kl</code> against <code>plain-control</code> gives 129 vs. 0 correct reworded pairs (45 vs. 37 on plain prompts), pointing to a benefit from varied wording. Both runs shared budget, optimizer settings, and examples, though seeds and selected steps differed.</p>
 <p><strong>Simple rules.</strong> Always copying the first sentence answered 680/1,536 individual questions correctly and solved zero pairs. Always copying the last sentence gave the same counts. A word-overlap rule solved <strong>412/768 pairs (53.65%)</strong>, outperforming every checkpoint. It chose the sentence sharing the most distinct lowercase ASCII words with the full request, taking the first in a tie. I reproduced these controls from the protocol matching the published evaluation hash.</p>
 <p><strong>Copying versus answering.</strong> A literal span is a completed excerpt of 6–18 whole words with exact spelling, spacing, case and punctuation. The first two columns below score individual prompts. The last three count correct pairs on passages with distinct cues, similar cues, or a third sentence plus a paraphrase or inference. Each group contains 16 scenarios.</p>
 <table class="wide">
@@ -282,7 +282,7 @@ print(tok.decode(generated, skip_special_tokens=True).strip())
 </tbody>
 </table>
 <p>Of the 1,168 literal outputs from <code>main</code>, <strong>347 quoted the sentence answering the other question</strong> and <strong>104 quoted the distractor</strong>. Only 29 of 192 passages received both correct quotations in all four formats.</p>
-<p>For the extra group I changed both the passage length and the reasoning required. The score reflects those changes together.</p>
+<p>The <code>extra</code> group changes both passage length and reasoning, so its score reflects both together.</p>
 <p>On a separate two-line retrieval test, all seven checkpoints, including two unreleased variants, scored <strong>0/128 pairs</strong>. Each question requested one labeled eight-word line verbatim. <a href="https://extraction.mercuriusdream.com/#blind-test">Blind test and limitations</a> · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/evaluation.json">Full evaluation</a></p>
 <h3>Retention on held-out interviews</h3>
 <p>I measured reply cross-entropy on 143,773 participant tokens from 256 held-out interviews. Lower loss is better. It fell from 4.415 to 3.996 nats per token during 005 language training, then rose during task training. These reply-only measurements use a separate sample from the validation losses used for checkpoint selection.</p>
@@ -309,7 +309,7 @@ print(tok.decode(generated, skip_special_tokens=True).strip())
 
 <section id="bias-risks-and-limitations">
 <h2><span class="chapter-number" aria-hidden="true">06 / 09</span>Bias, risks and limitations</h2>
-<p>The interviews concern people’s experiences with AI. English-only sampling, screening for short replies and machine-generated supervision shape the language and viewpoints the model reproduces. These measurements offer no basis for inferring population opinion, comparing demographic groups or predicting performance in other languages. The tests cover short passages with explicit evidence; the model can invent wording or omit a crucial qualification.</p>
+<p>The interviews cover people’s experiences with AI. English-only sampling, short-reply filtering, and synthetic supervision shape what the model reproduces. These scores do not generalize to public opinion, demographic comparisons, or other languages. Even on short passages with explicit evidence, the model can fabricate wording or drop key qualifications.</p>
 <p><strong>Privacy.</strong> I kept the raw transcripts out of the release. To check for memorized passages in <code>base</code>, I supplied a question and the first eight reply tokens. Greedy decoding matched all eight subsequent tokens in 0/762 training pairs and 0/762 fresh pairs. The check covered one prefix length, one decoding rule and only the parent checkpoint. Memorization is still possible. Use fictional inputs and keep identifying information out of prompts and published examples.</p>
 </section>
 
@@ -325,7 +325,7 @@ print(tok.decode(generated, skip_special_tokens=True).strip())
 <tr><td data-field="Run"><span>Stage 2 (<code>main</code>)</span></td><td align="right" data-field="Training loop"><span>353.63 s</span></td><td align="right" data-field="Reference precompute"><span>45.54 s</span></td><td align="right" data-field="Peak PyTorch allocation"><span>15,363 MiB</span></td></tr>
 </tbody>
 </table>
-<p>Together these runs took <strong>29.4 minutes</strong> in the training loop plus <strong>1.9 minutes</strong> of precomputation. The figures exclude parent training, other experiments, setup, step-zero evaluation, export and offline testing. Estimating energy, emissions or cost from these timings would require separate power, grid and billing records. The <a href="https://extraction.mercuriusdream.com/deep-dive/#compute">language-stage FLOP estimates</a> cover earlier runs. <a href="https://extraction.mercuriusdream.com/#compute">Compute methodology</a> · <a href="https://extraction.mercuriusdream.com/compute.json">Compute record</a></p>
+<p>Combined, these runs took <strong>29.4 minutes</strong> in the training loop plus <strong>1.9 minutes</strong> of precomputation. This excludes parent training, other runs, setup, step-zero eval, export, and offline testing; energy or cost estimates require separate power and billing records. The <a href="https://extraction.mercuriusdream.com/deep-dive/#compute">language-stage FLOP estimates</a> cover earlier runs. <a href="https://extraction.mercuriusdream.com/#compute">Compute methodology</a> · <a href="https://extraction.mercuriusdream.com/compute.json">Compute record</a></p>
 </section>
 
 <section id="files-and-reproducibility">

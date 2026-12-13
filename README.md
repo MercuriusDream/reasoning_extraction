@@ -1,6 +1,6 @@
 # Your Thoughts in AI
 
-[Ask `reasoning_extraction` a question in the playground](https://extraction.mercuriusdream.com/playground/). I trained this small model on English interviews about AI. Take the interviewer’s seat, try a follow-up or ask the same question twice. Its first-person replies are generated, sometimes invented or repetitive. They don’t represent participants or public opinion. This is a specialized interview model, not a general assistant.
+[Ask `reasoning_extraction` a question in the playground](https://extraction.mercuriusdream.com/playground/). Trained on English interviews about AI, this small model lets you take the interviewer’s seat, ask follow-ups, or ask the same question twice. Its first-person replies are generated (sometimes invented or repetitive) and do not represent participants or public opinion. It is a specialized interview model, not a general assistant.
 
 ## People in the weights
 
@@ -15,8 +15,7 @@ The playground uses `base`, the Foundation-005 checkpoint of `reasoning_extracti
 ## Research
 
 - [Residual routing and optimizer design](docs/mechanisms/README.md) · Block AttnRes, additive initialization, vector Muon updates and per-head QK correction.
-
-- [When copying is not answering](https://extraction.mercuriusdream.com/paper/) · [22-page working paper](paper.pdf) · [Markdown](paper.md). Twelve figures compare five checkpoints and three rules. The separate precision study measures all 30 variants using 24 open fictional passages.
+- [When copying is not answering](https://extraction.mercuriusdream.com/paper/) · [22-page working paper](paper.pdf) · [Markdown](paper.md). Twelve figures compare five checkpoints and three rules; the precision study measures all 30 variants on 24 open fictional passages.
 - [Deep dive](https://extraction.mercuriusdream.com/deep-dive/) · [16-page PDF](deep-dive.pdf). Eleven chapters trace the search index, allocations, training decisions, controls, statistical uncertainty, compute and copying checks.
 - [Foundation](https://extraction.mercuriusdream.com/deep-dive/#foundation) · [47-page book](foundation.pdf) · [Markdown](foundation.md). Fifteen articles on the corpus, extraction, search, training and replication.
 - [System card](https://extraction.mercuriusdream.com/system-card/) · [11-page PDF](system-card.pdf) · [Markdown](system-card.md). The five historical experiments, the data behind them, capabilities, risks and release boundaries.

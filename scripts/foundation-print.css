@@ -37,7 +37,6 @@ body { width: 168mm; font-synthesis: style; widows: 3; orphans: 3; }
 #contents .book-title { margin: 0; }
 h1 { font-size: 49pt; letter-spacing: -.05em; color: var(--accent); }
 h1 span { display: block; margin-bottom: 2mm; font-size: 16pt; letter-spacing: -.01em; color: var(--ink); }
-#contents .emblem { width: 35mm; }
 #contents .byline { font-size: 10.5pt; margin: 3mm 0 9mm; }
 .index-label, .chapter-label { display: flex; justify-content: space-between; align-items: baseline; color: var(--accent); font-size: 10.5pt; }
 .index-label { border-bottom: 1pt solid; padding-bottom: 2mm; }

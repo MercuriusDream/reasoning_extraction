@@ -513,16 +513,13 @@ html:has(.zoom[open]) { overflow: hidden; }
 .book .cover > a:first-child { font-size: 1rem; font-weight: 500; text-decoration: none; }
 .book-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
 .emblem { width: 18%; flex: none; color: var(--accent); }
-.emblem.trace { width: 22%; }
 @keyframes stack-layers { from { translate: 0 var(--offset); } }
-@keyframes draw-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @media screen and (prefers-reduced-motion: no-preference) {
   .stack > use { animation: stack-layers .85s var(--ease-morph) both; }
   .stack > use:nth-of-type(1) { --offset: -141px; }
   .stack > use:nth-of-type(2) { --offset: -47px; }
   .stack > use:nth-of-type(3) { --offset: 47px; }
   .stack > use:nth-of-type(4) { --offset: 141px; }
-  .trace :is(polyline,path) { stroke-dasharray: 1; animation: draw-trace .9s var(--ease-morph) both; }
 }
 .book h1 { margin-block: .15em .3em; font-size: clamp(2rem, 13cqi, 6rem); font-weight: 500; line-height: 1.03; letter-spacing: -.05em; text-align: left; }
 .book .deck { font-size: clamp(1.15rem, 3.1cqi, 1.5rem); line-height: 1.45; letter-spacing: -.01em; }

@@ -70,7 +70,7 @@ test('moving between editions preserves native navigation and history', async ({
     await page.locator(`.editions a[href="/${slug}/"]`).click();
     await expect(page.locator('.editions [aria-current]')).toHaveAttribute('href', `/${slug}/`);
     await expect(page.locator('.book h1')).toBeVisible();
-    await expect(page.locator('.emblem')).toBeVisible();
+    await expect(page.locator('.emblem.trace')).toHaveCount(0);
     // Wait for the actual visual handoff, not just the destination DOM.
     await page.evaluate(async () => {
       await new Promise(resolve => requestAnimationFrame(resolve));

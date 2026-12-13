@@ -11,9 +11,9 @@ tags: [custom_code, block-attnres, muonclip]
 
 `reasoning_extraction` is a 97.6M-parameter English causal decoder. I built it to test **whether changing only the question makes the model quote a different, relevant sentence from the same passage**. It generates text directly, without intermediate reasoning traces.
 
-**Revision [`main`](https://huggingface.co/MercuriusDream/reasoning_extraction/tree/main).** I held the embeddings fixed through both stages of quotation training. I chose step 1,500 on development data before the blind test. `main` quoted the correct sentence for both questions in **162/768 pairs (21.09%)**, up from 0/768 for `base`. It gave the same answer to both questions in **440/768 pairs (57.29%)**.
+**Revision [`main`](https://huggingface.co/MercuriusDream/reasoning_extraction/tree/main).** Embeddings stayed fixed across both quotation stages; selected at step 1,500 on dev before opening the blind test. `main` quoted the right sentence for both questions in **162/768 pairs (21.09%)**, up from 0/768 for `base`, and returned identical text for both questions in **440/768 pairs (57.29%)**.
 
-[Your Thoughts in AI](https://extraction.mercuriusdream.com/) · [Deep dive](https://extraction.mercuriusdream.com/deep-dive/) ([PDF](https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/deep-dive.pdf)) · [Main model card](https://extraction.mercuriusdream.com/model-card/) ([PDF](https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/model-card.pdf))
+[Your Thoughts in AI](https://extraction.mercuriusdream.com/) · [Paper](https://extraction.mercuriusdream.com/paper/) ([PDF](https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/paper.pdf)) · [Deep dive](https://extraction.mercuriusdream.com/deep-dive/) ([PDF](https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/deep-dive.pdf)) · [Foundation](https://extraction.mercuriusdream.com/deep-dive/#foundation) ([PDF](https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/foundation.pdf)) · [System card](https://extraction.mercuriusdream.com/system-card/) ([PDF](https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/system-card.pdf)) · [Model card](https://extraction.mercuriusdream.com/model-card/) ([PDF](https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/model-card.pdf))
 
 [Research report (PDF)](https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/report.pdf) · [Methods and results (PDF)](https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/supplement.pdf) · [BibTeX](https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/references.bib)
 
@@ -40,7 +40,7 @@ My notes on [technical mechanisms](https://github.com/MercuriusDream/reasoning_e
 
 The revisions here are Hub branches, one per variant of `reasoning_extraction`. For short, single-turn English inputs, vary the question, instruction or sentence order and check how the answer changes. Compare revisions to measure how quotation training affects language modeling and summarization.
 
-For any proposed quotation, check **both** that the words appear together in the source and that they support the claim in context. A verbatim sentence can refer to the wrong person, time or condition. Avoid automated citation, decisions about individuals and attribution of generated text to interview participants.
+Always verify **both** that a quoted span appears verbatim in the source and that it supports the claim in context; a literal sentence can still refer to the wrong person, time, or condition. Do not use this model for automated citation, decisions about individuals, or attributing generated text to real participants.
 
 ## How to use the model
 
@@ -179,7 +179,7 @@ The gain from `base` to `main` was **21.09 percentage points** (95% bootstrap in
 
 ### Controls and failure modes
 
-**Instruction wording.** The matched comparison is `tight-kl` against `plain-control`: 129 versus 0 correct reworded pairs, compared with 45 versus 37 on plain prompts. This supports a benefit from varied wording. The runs shared the budget, optimizer settings and underlying examples, but used different seeds and selected steps.
+**Instruction wording.** Comparing `tight-kl` against `plain-control` gives 129 vs. 0 correct reworded pairs (45 vs. 37 on plain prompts), pointing to a benefit from varied wording. Both runs shared budget, optimizer settings, and examples, though seeds and selected steps differed.
 
 **Simple rules.** Always copying the first sentence answered 680/1,536 individual questions correctly and solved zero pairs. Always copying the last sentence gave the same counts. A word-overlap rule solved **412/768 pairs (53.65%)**, outperforming every checkpoint. It chose the sentence sharing the most distinct lowercase ASCII words with the full request, taking the first in a tie. I reproduced these controls from the protocol matching the published evaluation hash.
 
@@ -195,7 +195,7 @@ The gain from `base` to `main` was **21.09 percentage points** (95% bootstrap in
 
 Of the 1,168 literal outputs from `main`, **347 quoted the sentence answering the other question** and **104 quoted the distractor**. Only 29 of 192 passages received both correct quotations in all four formats.
 
-For the extra group I changed both the passage length and the reasoning required. The score reflects those changes together.
+The `extra` group changes both passage length and reasoning, so its score reflects both together.
 
 On a separate two-line retrieval test, all seven checkpoints, including two unreleased variants, scored **0/128 pairs**. Each question requested one labeled eight-word line verbatim. [Blind test and limitations](https://extraction.mercuriusdream.com/#blind-test) · [Full evaluation](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/evaluation.json)
 
@@ -221,7 +221,7 @@ From `base` to `main`, the mean length of plain evidence outputs rose from 12.2 
 
 ## Bias, risks and limitations
 
-The interviews concern people’s experiences with AI. English-only sampling, screening for short replies and machine-generated supervision shape the language and viewpoints the model reproduces. These measurements offer no basis for inferring population opinion, comparing demographic groups or predicting performance in other languages. The tests cover short passages with explicit evidence; the model can invent wording or omit a crucial qualification.
+The interviews cover people’s experiences with AI. English-only sampling, short-reply filtering, and synthetic supervision shape what the model reproduces. These scores do not generalize to public opinion, demographic comparisons, or other languages. Even on short passages with explicit evidence, the model can fabricate wording or drop key qualifications.
 
 **Privacy.** I kept the raw transcripts out of the release. To check for memorized passages in `base`, I supplied a question and the first eight reply tokens. Greedy decoding matched all eight subsequent tokens in 0/762 training pairs and 0/762 fresh pairs. The check covered one prefix length, one decoding rule and only the parent checkpoint. Memorization is still possible. Use fictional inputs and keep identifying information out of prompts and published examples.
 
@@ -234,7 +234,7 @@ The following timings cover the **two complete synthetic runs leading to `main`*
 | Stage 1 (`tight-kl`) | 1,411.46 s | 68.55 s | 15,728 MiB |
 | Stage 2 (`main`) | 353.63 s | 45.54 s | 15,363 MiB |
 
-Together these runs took **29.4 minutes** in the training loop plus **1.9 minutes** of precomputation. The figures exclude parent training, other experiments, setup, step-zero evaluation, export and offline testing. Estimating energy, emissions or cost from these timings would require separate power, grid and billing records. The [language-stage FLOP estimates](https://extraction.mercuriusdream.com/deep-dive/#compute) cover earlier runs. [Compute methodology](https://extraction.mercuriusdream.com/#compute) · [Compute record](https://extraction.mercuriusdream.com/compute.json)
+Combined, these runs took **29.4 minutes** in the training loop plus **1.9 minutes** of precomputation. This excludes parent training, other runs, setup, step-zero eval, export, and offline testing; energy or cost estimates require separate power and billing records. The [language-stage FLOP estimates](https://extraction.mercuriusdream.com/deep-dive/#compute) cover earlier runs. [Compute methodology](https://extraction.mercuriusdream.com/#compute) · [Compute record](https://extraction.mercuriusdream.com/compute.json)
 
 ## Files and reproducibility
 

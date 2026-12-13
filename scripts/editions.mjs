@@ -51,22 +51,11 @@ const chapterSources = [
   ['Prefix counts|/training.json', `Data attribution|${hub}/blob/main/NOTICE.md`, 2],
 ];
 const label = i => String(i + 1).padStart(2, '0');
-// Use the same four decoder blocks and language trace as the social covers.
+// Use the same four decoder blocks as the social cover on the model card.
 function emblem(slug) {
-  if (slug === 'system-card') return `<svg class="emblem trace" viewBox="0 0 140 70" fill="currentColor" aria-hidden="true">
-    <path d="M36 48H132M68 48C86 48 87 15 110 15" fill="none" stroke="currentColor" stroke-width="3" pathLength="1"/>
-    <circle cx="7" cy="48" r="6"/><circle cx="36" cy="48" r="6"/><circle cx="68" cy="48" r="6"/>
-    <circle cx="110" cy="15" r="6"/><circle cx="132" cy="48" r="6"/></svg>`;
-  if (slug === 'model-card') {
-    return read('og.html').match(/<svg class="stack"[\s\S]*?<\/svg>/)[0]
-      .replace('class="stack"', 'class="emblem stack" aria-hidden="true"');
-  }
-  const {points} = JSON.parse(read('losses.json')).charts.find(c => c.id === 'pretrain');
-  const line = points.map(([x,y]) => `${(x/points.at(-1)[0]*120).toFixed(2)},${((2.71-y)*270).toFixed(2)}`);
-  return `<svg class="emblem trace" viewBox="-5 -5 130 100" aria-hidden="true">
-    <polyline points="${line.join(' ')}" pathLength="1" stroke="currentColor" stroke-width="1.8" fill="none"/>
-    ${line.map(xy => `<circle cx="${xy.split(',')[0]}" cy="${xy.split(',')[1]}" r="1.7" fill="currentColor"/>`).join('')}
-  </svg>`;
+  if (slug !== 'model-card') return '';
+  return read('og.html').match(/<svg class="stack"[\s\S]*?<\/svg>/)[0]
+    .replace('class="stack"', 'class="emblem stack" aria-hidden="true"');
 }
 function dive() {
   const files = readdirSync(new URL('docs/chapters/', root)).filter(name => name.endsWith('.html')).sort();
