@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const file = process.env.FOUNDATION_Q4;
-const endpoint = 'https://huggingface.co/MercuriusDream/reasoning-extraction-gguf/resolve/7c2ca8fd7efde94b06ef23700486aabc4345eb47/foundation005-base-q4_0.gguf?download=true';
+const endpoint = 'https://huggingface.co/MercuriusDream/reasoning-extraction-gguf/resolve/6cf33488f2f4b93e2909f7c9fa016c9b679e0d16/foundation005-base-q4_0.gguf?download=true';
 test.use({reducedMotion:'reduce'});
 
 test('the interview has a useful fallback without WebGPU', async ({page})=>{
@@ -28,11 +28,13 @@ test('the interview is private by default and accepts only verified weights', as
   await expect(page.locator('.ask-status')).toContainText('reserved');
   await page.locator('input[type=file]').setInputFiles({name:'other.gguf',mimeType:'application/octet-stream',buffer:Buffer.alloc(128)});
   await expect(page.locator('.ask-status')).toContainText('foundation005-base-q4_0.gguf');
-  const failure=await page.evaluate(async()=>{
-    const {verify}=await import('/interview-model.js');
-    try {await verify(new ArrayBuffer(56238400));} catch(e){return e.message;}
-  });
-  expect(failure).toContain('verification failed');
+  for (const size of [56238432, 56238400]) {
+    const failure=await page.evaluate(async bytes=>{
+      const {verify}=await import('/interview-model.js');
+      try {await verify(new ArrayBuffer(bytes));} catch(e){return e.message;}
+    },size);
+    expect(failure).toContain('verification failed');
+  }
   expect(outside).toEqual([]);
   await q.fill('Example interview question?');
   await page.route(endpoint,route=>route.fulfill({body:'incomplete',headers:{'access-control-allow-origin':'*'}}));

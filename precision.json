@@ -10,8 +10,8 @@
       "source_sha256": "f849535a2d3828a81b649a2e554ab939f13dcd2d2b57acc3a700c27703cc7333",
       "format": "f32",
       "file": "foundation005-base-f32.gguf",
-      "sha256": "c9332f089856650549c2f456a7e0e3e56791e6a8434750c22d4e45f65a83106e",
-      "bytes": 391455040,
+      "sha256": "c380bd85f9f908c0b6812609ded79c06f11b7cd809d768ec8e74691a5c3d2436",
+      "bytes": 391455072,
       "restore_ms": 72.0,
       "relative_l2": 0.0,
       "nats": 1.5960783956528426,
@@ -37,7 +37,9 @@
         20.165,
         20.092,
         19.964
-      ]
+      ],
+      "measured_sha256": "c9332f089856650549c2f456a7e0e3e56791e6a8434750c22d4e45f65a83106e",
+      "measured_bytes": 391455040
     },
     {
       "branch": "base",
@@ -45,8 +47,8 @@
       "source_sha256": "f849535a2d3828a81b649a2e554ab939f13dcd2d2b57acc3a700c27703cc7333",
       "format": "f16",
       "file": "foundation005-base-f16.gguf",
-      "sha256": "95e6d45a74e478c6ef934556de9e0200c257f28122283bd1486be28c618ad9a6",
-      "bytes": 196419904,
+      "sha256": "3cf2c80a899a163ca2ce0fb831267758ed4e4866171c7e7b55a4921e93b9af2f",
+      "bytes": 196419936,
       "restore_ms": 60.17,
       "relative_l2": 0.00017378999724428955,
       "nats": 1.596125541545702,
@@ -72,7 +74,9 @@
         20.713,
         20.511,
         20.178
-      ]
+      ],
+      "measured_sha256": "95e6d45a74e478c6ef934556de9e0200c257f28122283bd1486be28c618ad9a6",
+      "measured_bytes": 196419904
     },
     {
       "branch": "base",
@@ -80,8 +84,8 @@
       "source_sha256": "f849535a2d3828a81b649a2e554ab939f13dcd2d2b57acc3a700c27703cc7333",
       "format": "q8_0",
       "file": "foundation005-base-q8_0.gguf",
-      "sha256": "ba037dbdf37b7117a4c9f54af33f492508e5a612c68e149f999d0c8a3bd9d90a",
-      "bytes": 104997184,
+      "sha256": "cb200d36ee985e6f6558d35acffb73b1c8f2392ee1b0ead539e62d0ba3d5a170",
+      "bytes": 104997216,
       "restore_ms": 146.09,
       "relative_l2": 0.004537835989990185,
       "nats": 1.5958747711261723,
@@ -107,7 +111,9 @@
         20.303,
         20.355,
         20.032
-      ]
+      ],
+      "measured_sha256": "ba037dbdf37b7117a4c9f54af33f492508e5a612c68e149f999d0c8a3bd9d90a",
+      "measured_bytes": 104997184
     },
     {
       "branch": "base",
@@ -150,8 +156,8 @@
       "source_sha256": "f849535a2d3828a81b649a2e554ab939f13dcd2d2b57acc3a700c27703cc7333",
       "format": "q6_k",
       "file": "foundation005-base-q6_k.gguf",
-      "sha256": "a8aa5b6fd65c09be32a9950b99a81a891c8886f3fcf36194314f0f55b8768b94",
-      "bytes": 81379648,
+      "sha256": "f0abe4fb2dd95ae439ec09d6b16661cdcf0d4a649e7258d73e4ab8c2650bdc63",
+      "bytes": 81379680,
       "restore_ms": 281.13,
       "relative_l2": 0.015024737659278014,
       "nats": 1.590655716387377,
@@ -177,7 +183,9 @@
         19.938,
         19.532,
         19.565
-      ]
+      ],
+      "measured_sha256": "a8aa5b6fd65c09be32a9950b99a81a891c8886f3fcf36194314f0f55b8768b94",
+      "measured_bytes": 81379648
     },
     {
       "branch": "base",
@@ -185,8 +193,8 @@
       "source_sha256": "f849535a2d3828a81b649a2e554ab939f13dcd2d2b57acc3a700c27703cc7333",
       "format": "q4_0",
       "file": "foundation005-base-q4_0.gguf",
-      "sha256": "11bb3021fb730a2474d358922c18de8ee6c2031b55e6250e1c37575a40a7cddc",
-      "bytes": 56238400,
+      "sha256": "cf34700c63121beeaa400919c0ed86ab0146a6851b15b47aab1b4b648f15b6dc",
+      "bytes": 56238432,
       "restore_ms": 166.7,
       "relative_l2": 0.07281633598572466,
       "nats": 1.6632941667084904,
@@ -212,7 +220,9 @@
         25.612,
         25.448,
         25.484
-      ]
+      ],
+      "measured_sha256": "11bb3021fb730a2474d358922c18de8ee6c2031b55e6250e1c37575a40a7cddc",
+      "measured_bytes": 56238400
     },
     {
       "branch": "plain-control",
@@ -220,8 +230,8 @@
       "source_sha256": "8685f4a90b1c1ae6b446d0e319c37f2c7dbc69b0a44929d6198a8e5600bf78e8",
       "format": "f32",
       "file": "foundation005-plain-control-f32.gguf",
-      "sha256": "787b14c31000181066c1d6b69ce36cea17c6708e9c7e9cf795d5957c9d9a249d",
-      "bytes": 391455040,
+      "sha256": "dde5b4859fb571ed824d606abc8374ed56407250530996524cec3c5b91500f96",
+      "bytes": 391455072,
       "restore_ms": 38.96,
       "relative_l2": 0.0,
       "nats": 0.8631549986016858,
@@ -247,7 +257,9 @@
         19.573,
         19.558,
         19.528
-      ]
+      ],
+      "measured_sha256": "787b14c31000181066c1d6b69ce36cea17c6708e9c7e9cf795d5957c9d9a249d",
+      "measured_bytes": 391455040
     },
     {
       "branch": "plain-control",
@@ -255,8 +267,8 @@
       "source_sha256": "8685f4a90b1c1ae6b446d0e319c37f2c7dbc69b0a44929d6198a8e5600bf78e8",
       "format": "f16",
       "file": "foundation005-plain-control-f16.gguf",
-      "sha256": "a547b8d19f3447dc8843822068154c621e05f37d1a1f587e823d3c88592bf085",
-      "bytes": 196419904,
+      "sha256": "24897334165534b0b408d4cd08287237be98fdb77c1330a2afc4ca9195a7351c",
+      "bytes": 196419936,
       "restore_ms": 39.08,
       "relative_l2": 0.00017451583542475707,
       "nats": 0.8632404869402449,
@@ -282,7 +294,9 @@
         19.74,
         19.804,
         19.806
-      ]
+      ],
+      "measured_sha256": "a547b8d19f3447dc8843822068154c621e05f37d1a1f587e823d3c88592bf085",
+      "measured_bytes": 196419904
     },
     {
       "branch": "plain-control",
@@ -290,8 +304,8 @@
       "source_sha256": "8685f4a90b1c1ae6b446d0e319c37f2c7dbc69b0a44929d6198a8e5600bf78e8",
       "format": "q8_0",
       "file": "foundation005-plain-control-q8_0.gguf",
-      "sha256": "cfcf189590ed5614708372b9a1be394ea42c157fef5c6f748d97d6bffd47872b",
-      "bytes": 104997184,
+      "sha256": "88d449e1f364806a7e1e9449944e437760fe7863d0e23bb3bec86f447bde7ae1",
+      "bytes": 104997216,
       "restore_ms": 130.04,
       "relative_l2": 0.004555691761215544,
       "nats": 0.8598609207505054,
@@ -317,7 +331,9 @@
         19.838,
         19.766,
         19.933
-      ]
+      ],
+      "measured_sha256": "cfcf189590ed5614708372b9a1be394ea42c157fef5c6f748d97d6bffd47872b",
+      "measured_bytes": 104997184
     },
     {
       "branch": "plain-control",
@@ -360,8 +376,8 @@
       "source_sha256": "8685f4a90b1c1ae6b446d0e319c37f2c7dbc69b0a44929d6198a8e5600bf78e8",
       "format": "q6_k",
       "file": "foundation005-plain-control-q6_k.gguf",
-      "sha256": "35cf1828d9d9c4e46b1012b5bca9c3ce8506e640ec9cd6d38dabc5f7ad1ea645",
-      "bytes": 81379648,
+      "sha256": "03757b9d79c5fae0e072b6a5499add40324563561dfe33c3472a0fc49af5e920",
+      "bytes": 81379680,
       "restore_ms": 294.54,
       "relative_l2": 0.015085403503449162,
       "nats": 0.8628962885545605,
@@ -387,7 +403,9 @@
         24.939,
         25.056,
         24.146
-      ]
+      ],
+      "measured_sha256": "35cf1828d9d9c4e46b1012b5bca9c3ce8506e640ec9cd6d38dabc5f7ad1ea645",
+      "measured_bytes": 81379648
     },
     {
       "branch": "plain-control",
@@ -395,8 +413,8 @@
       "source_sha256": "8685f4a90b1c1ae6b446d0e319c37f2c7dbc69b0a44929d6198a8e5600bf78e8",
       "format": "q4_0",
       "file": "foundation005-plain-control-q4_0.gguf",
-      "sha256": "8ecfbb23486d1cc7801564b000e70cf2dd7749ef41d49d39a6990ebb717a7b31",
-      "bytes": 56238400,
+      "sha256": "bda362f96df0b6a36d33f4d21c5ebc3992aa8a6aa8ecd26e9a8b23654b628d33",
+      "bytes": 56238432,
       "restore_ms": 218.9,
       "relative_l2": 0.07310456074597826,
       "nats": 0.8605068032411912,
@@ -422,7 +440,9 @@
         25.05,
         25.182,
         24.986
-      ]
+      ],
+      "measured_sha256": "8ecfbb23486d1cc7801564b000e70cf2dd7749ef41d49d39a6990ebb717a7b31",
+      "measured_bytes": 56238400
     },
     {
       "branch": "tight-kl",
@@ -430,8 +450,8 @@
       "source_sha256": "700a580afebe7b4e316f5c8bd0f08c481674444fb73665240c7ed4bd489b0bc5",
       "format": "f32",
       "file": "foundation005-tight-kl-f32.gguf",
-      "sha256": "89ab86c14df8d747289f28fca16720869dfa72f3136b4b8ff168f35bafcfa1e1",
-      "bytes": 391455040,
+      "sha256": "72d1d6e61fea8521e7ea94b6bda625321bf52fb6b156d70983b6dc60de009fce",
+      "bytes": 391455072,
       "restore_ms": 108.19,
       "relative_l2": 0.0,
       "nats": 0.2671776979451961,
@@ -457,7 +477,9 @@
         22.986,
         23.055,
         23.454
-      ]
+      ],
+      "measured_sha256": "89ab86c14df8d747289f28fca16720869dfa72f3136b4b8ff168f35bafcfa1e1",
+      "measured_bytes": 391455040
     },
     {
       "branch": "tight-kl",
@@ -465,8 +487,8 @@
       "source_sha256": "700a580afebe7b4e316f5c8bd0f08c481674444fb73665240c7ed4bd489b0bc5",
       "format": "f16",
       "file": "foundation005-tight-kl-f16.gguf",
-      "sha256": "69a2ffece14f5f08e503c98a20cd219ae0cc78f463728984b1bab0d667c03d11",
-      "bytes": 196419904,
+      "sha256": "1ea1ef5abda59ef329b7f3e3d81fc2a6b8d24bba8e094496aa86e3dcd6eb8b9b",
+      "bytes": 196419936,
       "restore_ms": 42.68,
       "relative_l2": 0.00017454868488501907,
       "nats": 0.26720964643839323,
@@ -492,7 +514,9 @@
         23.288,
         22.425,
         22.591
-      ]
+      ],
+      "measured_sha256": "69a2ffece14f5f08e503c98a20cd219ae0cc78f463728984b1bab0d667c03d11",
+      "measured_bytes": 196419904
     },
     {
       "branch": "tight-kl",
@@ -500,8 +524,8 @@
       "source_sha256": "700a580afebe7b4e316f5c8bd0f08c481674444fb73665240c7ed4bd489b0bc5",
       "format": "q8_0",
       "file": "foundation005-tight-kl-q8_0.gguf",
-      "sha256": "4c99b4634c8982151bafc392884749ae72d6dbbcb0992df5d3cbe0be382e1685",
-      "bytes": 104997184,
+      "sha256": "842f857789ee0925717e52a7a04987a5b2401859cee2d3f9304d890d5ecbc662",
+      "bytes": 104997216,
       "restore_ms": 139.64,
       "relative_l2": 0.004556429553519013,
       "nats": 0.2681680929739657,
@@ -527,7 +551,9 @@
         22.98,
         22.992,
         22.667
-      ]
+      ],
+      "measured_sha256": "4c99b4634c8982151bafc392884749ae72d6dbbcb0992df5d3cbe0be382e1685",
+      "measured_bytes": 104997184
     },
     {
       "branch": "tight-kl",
@@ -570,8 +596,8 @@
       "source_sha256": "700a580afebe7b4e316f5c8bd0f08c481674444fb73665240c7ed4bd489b0bc5",
       "format": "q6_k",
       "file": "foundation005-tight-kl-q6_k.gguf",
-      "sha256": "7e21b6223fa55eb9c5cbfc1fa0296f76e35453178fbdca4921be160f4975289d",
-      "bytes": 81379648,
+      "sha256": "f86273a902ad78939602408a78e7ec806b3ca8c092aa187fe9436285e9e94b46",
+      "bytes": 81379680,
       "restore_ms": 277.55,
       "relative_l2": 0.01508772929786967,
       "nats": 0.2670964304539505,
@@ -597,7 +623,9 @@
         23.166,
         23.081,
         22.75
-      ]
+      ],
+      "measured_sha256": "7e21b6223fa55eb9c5cbfc1fa0296f76e35453178fbdca4921be160f4975289d",
+      "measured_bytes": 81379648
     },
     {
       "branch": "tight-kl",
@@ -605,8 +633,8 @@
       "source_sha256": "700a580afebe7b4e316f5c8bd0f08c481674444fb73665240c7ed4bd489b0bc5",
       "format": "q4_0",
       "file": "foundation005-tight-kl-q4_0.gguf",
-      "sha256": "f6b6ba21116348ea8a026539b889143ed6fe5f713c3491fea1a73356995a1999",
-      "bytes": 56238400,
+      "sha256": "77850d790598d14e182e6194493ee33ece117ca59051d5ddf94e048bbfd49086",
+      "bytes": 56238432,
       "restore_ms": 178.41,
       "relative_l2": 0.07312001577550577,
       "nats": 0.2769318151393343,
@@ -632,7 +660,9 @@
         23.037,
         22.838,
         23.3
-      ]
+      ],
+      "measured_sha256": "f6b6ba21116348ea8a026539b889143ed6fe5f713c3491fea1a73356995a1999",
+      "measured_bytes": 56238400
     },
     {
       "branch": "main",
@@ -640,8 +670,8 @@
       "source_sha256": "60ee746396572ef9f962ef571546e677c6473a6ebf060f1f038efb28b66d0a6c",
       "format": "f32",
       "file": "foundation005-main-f32.gguf",
-      "sha256": "d8989a8fad4f268fd9dbd445b30cf319e6c32b038494fc51056acccd48adace6",
-      "bytes": 391455040,
+      "sha256": "b04625fed861d61ce43d8ed244822a240b9de871b6ee5c73b49050e451e679a2",
+      "bytes": 391455072,
       "restore_ms": 950.29,
       "relative_l2": 0.0,
       "nats": 0.24497900951031373,
@@ -667,7 +697,9 @@
         23.437,
         23.441,
         24.48
-      ]
+      ],
+      "measured_sha256": "d8989a8fad4f268fd9dbd445b30cf319e6c32b038494fc51056acccd48adace6",
+      "measured_bytes": 391455040
     },
     {
       "branch": "main",
@@ -675,8 +707,8 @@
       "source_sha256": "60ee746396572ef9f962ef571546e677c6473a6ebf060f1f038efb28b66d0a6c",
       "format": "f16",
       "file": "foundation005-main-f16.gguf",
-      "sha256": "7278377abc3e9c66d4263879ec4865fcec79b7d9760b186b61193fda0af54698",
-      "bytes": 196419904,
+      "sha256": "e23ba7b45db972ffd853d0f96917e337600c844688fd9232d2bfcf1f04c99d52",
+      "bytes": 196419936,
       "restore_ms": 480.75,
       "relative_l2": 0.0001744811605120828,
       "nats": 0.24501552266101884,
@@ -702,7 +734,9 @@
         23.451,
         23.493,
         23.377
-      ]
+      ],
+      "measured_sha256": "7278377abc3e9c66d4263879ec4865fcec79b7d9760b186b61193fda0af54698",
+      "measured_bytes": 196419904
     },
     {
       "branch": "main",
@@ -710,8 +744,8 @@
       "source_sha256": "60ee746396572ef9f962ef571546e677c6473a6ebf060f1f038efb28b66d0a6c",
       "format": "q8_0",
       "file": "foundation005-main-q8_0.gguf",
-      "sha256": "447fe0610a2ae0197775f13e579e5e985f1f1ef88483f1aca2846795d074adef",
-      "bytes": 104997184,
+      "sha256": "d3d0d5cd21b9135be1b4ad4ae1952cc8dcdbc536863abd1e5f324c59c5572cd3",
+      "bytes": 104997216,
       "restore_ms": 356.19,
       "relative_l2": 0.00455535393876751,
       "nats": 0.24479568692168016,
@@ -737,7 +771,9 @@
         25.217,
         24.976,
         25.086
-      ]
+      ],
+      "measured_sha256": "447fe0610a2ae0197775f13e579e5e985f1f1ef88483f1aca2846795d074adef",
+      "measured_bytes": 104997184
     },
     {
       "branch": "main",
@@ -780,8 +816,8 @@
       "source_sha256": "60ee746396572ef9f962ef571546e677c6473a6ebf060f1f038efb28b66d0a6c",
       "format": "q6_k",
       "file": "foundation005-main-q6_k.gguf",
-      "sha256": "326ed479f8a189638fff4182491301658ddd84327601e139afaec623c35faaf6",
-      "bytes": 81379648,
+      "sha256": "2fcf7ed65841fcae3e81469fd940fc4b1bf4e8febc7349b19c75dadfb536bdfd",
+      "bytes": 81379680,
       "restore_ms": 485.92,
       "relative_l2": 0.015085594252448126,
       "nats": 0.24713921913501505,
@@ -807,7 +843,9 @@
         24.764,
         24.711,
         24.757
-      ]
+      ],
+      "measured_sha256": "326ed479f8a189638fff4182491301658ddd84327601e139afaec623c35faaf6",
+      "measured_bytes": 81379648
     },
     {
       "branch": "main",
@@ -815,8 +853,8 @@
       "source_sha256": "60ee746396572ef9f962ef571546e677c6473a6ebf060f1f038efb28b66d0a6c",
       "format": "q4_0",
       "file": "foundation005-main-q4_0.gguf",
-      "sha256": "eaa58cc9b348ed3216b04ed83a733ef2a78935ad4939b1d3a2e76a5618e6f0be",
-      "bytes": 56238400,
+      "sha256": "6313177a138ae237d14d76ecac4b023793e5d538eadd645646064d99c2b335dc",
+      "bytes": 56238432,
       "restore_ms": 315.18,
       "relative_l2": 0.07309974781948538,
       "nats": 0.25680407837009295,
@@ -842,7 +880,9 @@
         25.17,
         24.922,
         24.567
-      ]
+      ],
+      "measured_sha256": "eaa58cc9b348ed3216b04ed83a733ef2a78935ad4939b1d3a2e76a5618e6f0be",
+      "measured_bytes": 56238400
     },
     {
       "branch": "unpinned-rep1",
@@ -850,8 +890,8 @@
       "source_sha256": "2ed1fb053b2b463fff25fc919c02e8ff76562e7dae044691dfc5abe41b41a14c",
       "format": "f32",
       "file": "foundation005-unpinned-rep1-f32.gguf",
-      "sha256": "3daa5febd7528b2e388eee2f4cada52743073a8c3fbd34c455d79cd6bdb88707",
-      "bytes": 391455040,
+      "sha256": "f983194ac79885346b36673d4db737640784e473a0f8bf2a1d1beb451ab28ce4",
+      "bytes": 391455072,
       "restore_ms": 81.72,
       "relative_l2": 0.0,
       "nats": 0.16283509784347408,
@@ -877,7 +917,9 @@
         24.023,
         23.428,
         22.793
-      ]
+      ],
+      "measured_sha256": "3daa5febd7528b2e388eee2f4cada52743073a8c3fbd34c455d79cd6bdb88707",
+      "measured_bytes": 391455040
     },
     {
       "branch": "unpinned-rep1",
@@ -885,8 +927,8 @@
       "source_sha256": "2ed1fb053b2b463fff25fc919c02e8ff76562e7dae044691dfc5abe41b41a14c",
       "format": "f16",
       "file": "foundation005-unpinned-rep1-f16.gguf",
-      "sha256": "bb1e0c3feac33bad591e9bed5a582a0dacf2a9a102bc2de9cff3261ca5e424ad",
-      "bytes": 196419904,
+      "sha256": "7d6fb1b21210d2cb15bb94eb2bba046a274c4fd267b7d91f6b76f43fcc90672e",
+      "bytes": 196419936,
       "restore_ms": 79.31,
       "relative_l2": 0.00017143715326176583,
       "nats": 0.1628559114029542,
@@ -912,7 +954,9 @@
         24.555,
         23.964,
         24.251
-      ]
+      ],
+      "measured_sha256": "bb1e0c3feac33bad591e9bed5a582a0dacf2a9a102bc2de9cff3261ca5e424ad",
+      "measured_bytes": 196419904
     },
     {
       "branch": "unpinned-rep1",
@@ -920,8 +964,8 @@
       "source_sha256": "2ed1fb053b2b463fff25fc919c02e8ff76562e7dae044691dfc5abe41b41a14c",
       "format": "q8_0",
       "file": "foundation005-unpinned-rep1-q8_0.gguf",
-      "sha256": "4c56eee3662105eb159a2768fa64ed19759c8ca0705d715e172f4c62e5951c56",
-      "bytes": 104997184,
+      "sha256": "5febf952f071a8232a45a4909d62630b2fcd84a7059c14a32216ec68b1562bc8",
+      "bytes": 104997216,
       "restore_ms": 148.44,
       "relative_l2": 0.004477400365010227,
       "nats": 0.16284464465540055,
@@ -947,7 +991,9 @@
         22.526,
         23.046,
         22.729
-      ]
+      ],
+      "measured_sha256": "4c56eee3662105eb159a2768fa64ed19759c8ca0705d715e172f4c62e5951c56",
+      "measured_bytes": 104997184
     },
     {
       "branch": "unpinned-rep1",
@@ -990,8 +1036,8 @@
       "source_sha256": "2ed1fb053b2b463fff25fc919c02e8ff76562e7dae044691dfc5abe41b41a14c",
       "format": "q6_k",
       "file": "foundation005-unpinned-rep1-q6_k.gguf",
-      "sha256": "c04929aad3f9de055e77063e0e4b2f8bf5cfde01607719eeb523df55489612ed",
-      "bytes": 81379648,
+      "sha256": "08f1958ed154e827edd7b1b630b5ad73aedd8e80f6c33f5ec00cda1e1e7ad2ce",
+      "bytes": 81379680,
       "restore_ms": 274.05,
       "relative_l2": 0.014828312351488338,
       "nats": 0.16238750112061848,
@@ -1017,7 +1063,9 @@
         23.549,
         23.533,
         23.127
-      ]
+      ],
+      "measured_sha256": "c04929aad3f9de055e77063e0e4b2f8bf5cfde01607719eeb523df55489612ed",
+      "measured_bytes": 81379648
     },
     {
       "branch": "unpinned-rep1",
@@ -1025,8 +1073,8 @@
       "source_sha256": "2ed1fb053b2b463fff25fc919c02e8ff76562e7dae044691dfc5abe41b41a14c",
       "format": "q4_0",
       "file": "foundation005-unpinned-rep1-q4_0.gguf",
-      "sha256": "69ec6a8962a14ede7d1356d2a3099094749c91cc2c57832942c1027fc1a91a06",
-      "bytes": 56238400,
+      "sha256": "60efb98a56b1e4dfcbb3c238d6d7868ab849aad40d528fc18f4ec9665a4a7b6c",
+      "bytes": 56238432,
       "restore_ms": 182.83,
       "relative_l2": 0.07184502008571886,
       "nats": 0.17016927950854932,
@@ -1052,7 +1100,9 @@
         24.592,
         24.992,
         24.96
-      ]
+      ],
+      "measured_sha256": "69ec6a8962a14ede7d1356d2a3099094749c91cc2c57832942c1027fc1a91a06",
+      "measured_bytes": 56238400
     }
   ]
 }

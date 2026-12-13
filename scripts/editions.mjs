@@ -40,7 +40,7 @@ const tradeoff = between('<figure id="tradeoff"', '<!-- tradeoff:end -->').trim(
 const chapterSources = [
   ['Interview inventory|/corpus.json', 2, 5, 6],
   ['Allocation table|/supplement.pdf#page=1', 2, 3],
-  [`Configuration|${hub}/blob/main/config.json`, `Decoder|${hub}/blob/main/modeling_foundation005.py`, 7],
+  [`Configuration|${hub}/blob/main/config.json`, `Decoder|${hub}/blob/main/modeling_reasoning_extraction.py`, 7],
   ['Language runs|/training.json', 'Reply losses|/corpus.json', 3],
   ['Validation records|/losses.json', 8, 9],
   ['Recognition and copying|/training.json', 3, 4],

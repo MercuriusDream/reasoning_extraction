@@ -3,14 +3,14 @@ license: cc-by-4.0
 language: [en]
 inference: false
 base_model: MercuriusDream/reasoning_extraction
-tags: [foundation005, custom_code, pytorch, quantized]
+tags: [reasoning-extraction, custom_code, pytorch, quantized]
 ---
 
 # reasoning_extraction · five branches, six storage formats
 
 **These weights need the native Python decoder. They do not load as ordinary Llama models in llama.cpp, Ollama or LM Studio.** The optional [LM Studio tool](#lm-studio) runs Python separately. I restored each variant to FP32 on CPU before evaluation. Smaller downloads do not reduce the size of the restored tensors.
 
-[Working paper](./paper.pdf) · [Interactive figures](https://extraction.mercuriusdream.com/paper/) · [Measurements](./precision.json) · [Probes](./probes.json) · [Source model](https://huggingface.co/MercuriusDream/reasoning_extraction) · [System card](https://extraction.mercuriusdream.com/system-card/)
+[Apple Silicon MLX weights](https://huggingface.co/MercuriusDream/reasoning-extraction-mlx) · [Architecture diagrams](https://github.com/MercuriusDream/reasoning_extraction/tree/main/docs/mechanisms) · [Working paper](./paper.pdf) · [Interactive figures](https://extraction.mercuriusdream.com/paper/) · [Measurements](./precision.json) · [Probes](./probes.json) · [Source model](https://huggingface.co/MercuriusDream/reasoning_extraction) · [System card](https://extraction.mercuriusdream.com/system-card/)
 
 I trained `reasoning_extraction`, a 97,573,632-parameter decoder, to select evidence from short English passages. The five release branches share the Foundation-005 checkpoint from training run 005. The `base` branch holds that checkpoint before quotation training. The other four branches continue from it on synthetic examples. All five use the same tokenizer and computation graph. On the original evaluation, `main` answered both questions correctly on 162 of 768 fictional pairs, compared with 412 for a word-overlap rule. None of the compressed copies has a new score on that sealed test.
 
@@ -46,7 +46,7 @@ Names are `foundation005-<branch>-<format>.gguf` except for FP8. Replace `main` 
 | [Q6_K](./foundation005-main-q6_k.gguf) | 81.38 | 2 | 11 |
 | [Q4_0](./foundation005-main-q4_0.gguf) | 56.24 | 16 | 13 |
 
-I verified every FP32 GGUF value and the tokenizer against the corresponding public SafeTensors release. The other variants change only the 49 matrices. All 73 vectors remain FP32, including parameters of the 24 learned depth mixers. Each GGUF includes the tokenizer under `foundation005.tokenizer_json`. **FP8 is E4M3FN SafeTensors with one FP32 scale per matrix.** It needs the separate 1.15 MB `tokenizer.json` beside the file. This is not a standard Transformers checkpoint. For FP8, download these files instead:
+I verified every FP32 GGUF value and the tokenizer against the corresponding public SafeTensors release. The other variants change only the 49 matrices. All 73 vectors remain FP32, including parameters of the 24 learned depth mixers. The architecture ID is `reasoning-extraction`; its tokenizer is stored under `reasoning-extraction.tokenizer_json`. The runner also accepts the original `foundation005` headers. **FP8 is E4M3FN SafeTensors with one FP32 scale per matrix.** It needs the separate 1.15 MB `tokenizer.json` beside the file. This is not a standard Transformers checkpoint. For FP8, download these files instead:
 
 ```sh
 hf download MercuriusDream/reasoning-extraction-gguf --local-dir foundation-fp8 run.py native_model.py requirements.txt tokenizer.json foundation005-main-fp8.safetensors
@@ -59,7 +59,7 @@ python run.py --model foundation005-main-fp8.safetensors
 
 I used 24 new two-sentence fictional passages, two orders and two questions. I compared the highest-scoring allowed token with the FP32 prediction at each requested-answer prefix. Exact pairs require the target token sequence including stop for both questions. The 48 pairs reuse the same 24 passages. Small differences can go in either direction and do not establish a preferred precision. FP32 is the reference. See [the full methods](https://extraction.mercuriusdream.com/paper/#compression) for denominators, timing and limitations.
 
-To remeasure all variants, download the complete repository (about 4.65 GB), install the requirements and run `python measure.py . --out replication.json`. This checks the variants against the FP32 files, without downloading anything else. The `source_sha256` field is null in this mode. For conversion from the original releases, supply `--build-from sources` with one pinned source directory per branch containing `model.safetensors`, `tokenizer.json` and `SHA256SUMS`. Use an empty output directory with a copy of `tokenizer.json`. `precision.json` lists the exact revisions and source and output hashes. `SHA256SUMS` covers the distributed artifacts.
+To remeasure all variants, download the complete repository (about 4.65 GB), install the requirements and run `python measure.py . --out replication.json`. This checks the variants against the FP32 files, without downloading anything else. The `source_sha256` field is null in this mode. For conversion from the original releases, supply `--build-from sources` with one pinned source directory per branch containing `model.safetensors`, `tokenizer.json` and `SHA256SUMS`. Use an empty output directory with a copy of `tokenizer.json`. `precision.json` lists the source revisions, current sizes and hashes. For GGUF, `measured_bytes` and `measured_sha256` identify the files used for the original measurements. Only the architecture metadata and padding have changed; the tensor data and tokenizer are identical. `SHA256SUMS` covers the distributed artifacts.
 
 To convert just one file, run the following in the directory containing the **original** `model.safetensors` and tokenizer using this release’s `run.py` and `native_model.py`:
 
@@ -72,7 +72,7 @@ GGUF choices: `f32`, `f16`, `q8_0`, `q6_k`, `q4_0`. Q6_K **export only** needs a
 
 ## LM Studio
 
-I tested the FP32 and Q4_0 files with the LM Studio 0.4.26+4 CLI and its llama.cpp 2.86.1 runtime. Neither appeared as a loadable model. Standalone llama.cpp build 11669 rejected the `foundation005` architecture. The files retain `foundation005` as the architecture identifier and `Foundation-005` in the GGUF name for reproducibility. Relabeling the graph as Llama would silently change the residual computation.
+I tested the FP32 and Q4_0 files with the LM Studio 0.4.26+4 CLI and its llama.cpp 2.86.1 runtime. Neither appeared as a loadable model. Standalone llama.cpp build 11669 rejected the `foundation005` architecture. The new `reasoning-extraction` ID does not add runtime support. `Foundation-005` identifies the checkpoint, not the architecture. Relabeling the graph as Llama would silently change the residual computation.
 
 For tool-capable chats, download [lm_tool.py](./lm_tool.py) next to the runner and install `mcp==1.30.0` into the same Python environment. In [LM Studio’s MCP configuration](https://lmstudio.ai/docs/app/mcp), merge this server entry with existing entries, substituting absolute paths. The Python process loads one fixed file and exposes `extract_quote(question, passage)` over stdio. The MCP server still identifies itself as `Foundation-005` for compatibility.
 

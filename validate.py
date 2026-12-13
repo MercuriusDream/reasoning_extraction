@@ -269,7 +269,7 @@ def validate(root):
     require(f"const digest = '{interview['sha256']}'" in loader and
             f"const bytes = {interview['bytes']};" in loader, 'browser weights disagree with precision study')
     weight_url = ('https://huggingface.co/MercuriusDream/reasoning-extraction-gguf/resolve/'
-                  '7c2ca8fd7efde94b06ef23700486aabc4345eb47/' + interview['file'] + '?download=true')
+                  '6cf33488f2f4b93e2909f7c9fa016c9b679e0d16/' + interview['file'] + '?download=true')
     require(all(f'id="weight-file" href="{weight_url}"' in (root / path).read_text(encoding='utf-8')
                 for path in ('index.html', 'playground/index.html')),
             'browser interview needs the pinned base Q4_0 download')

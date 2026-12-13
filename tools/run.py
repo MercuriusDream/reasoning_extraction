@@ -15,7 +15,8 @@ from tokenizers import Tokenizer
 from native_model import Config, Student
 
 ROOT = Path(__file__).resolve().parent
-ARCH = 'foundation005'
+ARCH = 'reasoning-extraction'
+LEGACY_ARCH = 'foundation005'
 
 
 def export_gguf(path, state, tokenizer, precision='f32'):
@@ -99,12 +100,13 @@ def load(path):
         return state, path.with_name('tokenizer.json').read_text(encoding='utf-8')
     from gguf import GGUFReader, GGMLQuantizationType as Type, dequantize
     reader = GGUFReader(path)
-    if reader.get_field('general.architecture').contents() != ARCH or len(reader.tensors) != 122:
-        raise ValueError('Expected a reasoning_extraction GGUF with the foundation005 architecture produced by this runner')
+    architecture = reader.get_field('general.architecture').contents()
+    if architecture not in (ARCH, LEGACY_ARCH) or len(reader.tensors) != 122:
+        raise ValueError('Expected a reasoning-extraction GGUF produced by this runner')
     if any(t.tensor_type not in (Type.F32, Type.F16, Type.Q8_0, Type.Q6_K, Type.Q4_0) for t in reader.tensors):
         raise ValueError('Unsupported tensor encoding')
     state = {t.name: torch.from_numpy(dequantize(t.data, t.tensor_type).copy()) for t in reader.tensors}
-    return state, reader.get_field(ARCH + '.tokenizer_json').contents()
+    return state, reader.get_field(architecture + '.tokenizer_json').contents()
 
 
 @torch.inference_mode()

@@ -312,7 +312,7 @@ At the 002 language checkpoint I zeroed only the depth queries: `24 × 768 = 18,
 
 That experiment tells me how much this checkpoint relied on its learned mixtures. To find out how well a decoder with ordinary residual sums could do, I’d have to train one that way.
 
-*Records: architecture.md · Trainable parameters, Scoring sources; data.md · Packing and holdouts; tokens.py · encode_base; model.py · Student; config.json · max_position_embeddings; modeling_foundation005.py · Foundation005ForCausalLM; verify.py · verify; STUDENT.md · Foundation-002 · R9700.*
+*Records: architecture.md · Trainable parameters, Scoring sources; data.md · Packing and holdouts; tokens.py · encode_base; model.py · Student; config.json · max_position_embeddings; modeling_reasoning_extraction.py · ReasoningExtractionForCausalLM; verify.py · verify; STUDENT.md · Foundation-002 · R9700.*
 
 ## 07 · What changed on each update
 

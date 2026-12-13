@@ -148,7 +148,7 @@
 <tr><th scope="row">Other RMSNorm gains</th><td>19,200</td></tr>
 </tbody>
 </table>
-<p class="sources">Sources · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/config.json">Configuration</a> · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/modeling_foundation005.py">Decoder</a> · <a href="#ref-7">[7]</a></p>
+<p class="sources">Sources · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/config.json">Configuration</a> · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/modeling_reasoning_extraction.py">Decoder</a> · <a href="#ref-7">[7]</a></p>
 </section>
 
 <section id="path">
@@ -723,7 +723,7 @@
 <h3>What broke when I equalized the weights</h3>
 <p>At the 002 language checkpoint I zeroed only the depth queries: <code>24 × 768 = 18,432</code> parameters. Every source now scored zero, forcing each mixer to average its sources equally. On the same 4,096 validation targets, next-token loss rose from 3.0374 to 7.2822. Loss here is the negative natural logarithm of the probability assigned to the actual next token, averaged over targets. The less likely the right token, the steeper the penalty.</p>
 <p>That experiment tells me how much this checkpoint relied on its learned mixtures. To find out how well a decoder with ordinary residual sums could do, I’d have to train one that way.</p>
-<p><em>Records: architecture.md · Trainable parameters, Scoring sources; data.md · Packing and holdouts; tokens.py · encode_base; model.py · Student; config.json · max_position_embeddings; modeling_foundation005.py · Foundation005ForCausalLM; verify.py · verify; STUDENT.md · Foundation-002 · R9700.</em></p>
+<p><em>Records: architecture.md · Trainable parameters, Scoring sources; data.md · Packing and holdouts; tokens.py · encode_base; model.py · Student; config.json · max_position_embeddings; modeling_reasoning_extraction.py · ReasoningExtractionForCausalLM; verify.py · verify; STUDENT.md · Foundation-002 · R9700.</em></p>
 </article>
 <nav aria-label="After article 06"><a href="#foundation">All articles</a><a href="#foundation-07">Next: What changed on each update</a></nav>
 </details>

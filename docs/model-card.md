@@ -25,7 +25,7 @@ tags: [custom_code, block-attnres, muonclip]
 | Model | [reasoning_extraction](https://huggingface.co/MercuriusDream/reasoning_extraction) |
 | Checkpoint | Foundation-005 |
 | Run for `main` | `v7-varied-rep1-cool-tight` |
-| Architecture | `Foundation005ForCausalLM`, 12 layers, width 768, 12 attention heads |
+| Architecture | `ReasoningExtractionForCausalLM`, 12 layers, width 768, 12 attention heads |
 | Feed-forward and positions | SwiGLU width 2,048, RMSNorm (epsilon 1e-6), RoPE (theta 10,000) |
 | Vocabulary | 16,384 byte-level BPE tokens, tied input and output embeddings |
 | Context | 256 tokens including generation; `use_cache=False` |
@@ -46,7 +46,7 @@ For any proposed quotation, check **both** that the words appear together in the
 
 On Apple Silicon, download [BF16 and 3/4/6/8-bit MLX weights](https://huggingface.co/MercuriusDream/reasoning-extraction-mlx) for any of the five branches. Use the custom decoder directly or through its `mlx-lm` adapter.
 
-Download [requirements-hf.txt](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/requirements-hf.txt) and [requirements.txt](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/requirements.txt) together. Run `python -m pip install -r requirements-hf.txt` to install the pinned dependencies. The Transformers interface runs [custom Python code](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/modeling_foundation005.py). Review it before enabling `trust_remote_code`, then replace `rev` with the reviewed commit SHA to pin both the model and tokenizer.
+Download [requirements-hf.txt](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/requirements-hf.txt) and [requirements.txt](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/requirements.txt) together. Run `python -m pip install -r requirements-hf.txt` to install the pinned dependencies. The Transformers interface runs [custom Python code](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/modeling_reasoning_extraction.py). Review it before enabling `trust_remote_code`, then replace `rev` with the reviewed commit SHA to pin both the model and tokenizer.
 
 This CPU example uses a fictional passage. The greedy decoder recomputes the prefix at each step. Reserving 64 tokens for generation leaves **192 tokens for the entire prompt**, including role markers.
 

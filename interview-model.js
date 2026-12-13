@@ -1,17 +1,20 @@
 // reasoning_extraction, checkpoint Foundation-005, base Q4_0. Not a general GGUF loader.
-const bytes = 56238400;
-const digest = '11bb3021fb730a2474d358922c18de8ee6c2031b55e6250e1c37575a40a7cddc';
+const bytes = 56238432;
+const digest = 'cf34700c63121beeaa400919c0ed86ab0146a6851b15b47aab1b4b648f15b6dc';
+// Saved files from before the architecture rename have a shorter GGUF header.
+const accepted = new Map([[bytes, digest],
+  [56238400, '11bb3021fb730a2474d358922c18de8ee6c2031b55e6250e1c37575a40a7cddc']]);
 export async function verify(buffer) {
-  if (buffer.byteLength !== bytes) throw Error('Expected the 56.24 MB base Q4_0 file for checkpoint Foundation-005.');
+  if (!accepted.has(buffer.byteLength)) throw Error('Expected the 56.24 MB base Q4_0 file for checkpoint Foundation-005.');
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256',buffer));
-  if (Array.from(hash,v=>v.toString(16).padStart(2,'0')).join('') !== digest) {
+  if (Array.from(hash,v=>v.toString(16).padStart(2,'0')).join('') !== accepted.get(buffer.byteLength)) {
     throw Error('Weight verification failed. Choose the original base Q4_0 file.');
   }
 }
 
 export async function weights(url, file, signal, progress) {
   if (file) {
-    if (file.size !== bytes) throw Error('Choose foundation005-base-q4_0.gguf (56.24 MB).');
+    if (!accepted.has(file.size)) throw Error('Choose foundation005-base-q4_0.gguf (56.24 MB).');
     const buffer = await file.arrayBuffer();
     await verify(buffer);
     return buffer;
@@ -93,7 +96,9 @@ export function unpack(buffer) {
     if(type!==(dims===1?0:2)) throw Error('Unexpected weight encoding');
     offsets[name]=u64()/(type===0 ? 4 : 2);
   }
-  return {codec:tokenizer(JSON.parse(meta['foundation005.tokenizer_json'])), offsets,
+  const arch = meta['general.architecture'];
+  if (!['reasoning-extraction', 'foundation005'].includes(arch)) throw Error('Unexpected GGUF architecture');
+  return {codec:tokenizer(JSON.parse(meta[arch + '.tokenizer_json'])), offsets,
     data:new Uint32Array(buffer,Math.ceil(cursor/32)*32)};
 }
 

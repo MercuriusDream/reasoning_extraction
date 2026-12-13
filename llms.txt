@@ -4,7 +4,7 @@
 
 ## People in the weights
 
-- [`reasoning_extraction` playground](https://extraction.mercuriusdream.com/playground/): A specialized interview model, not a general assistant. The page runs the Foundation-005 checkpoint (`base`, Q4_0) locally with WebGPU. On request it downloads 56,238,400 bytes from Hugging Face or opens a saved file and verifies its SHA-256. Questions and replies stay in the tab. Generated first-person replies may be invented, repetitive or memorized. Never attribute them to participants or treat them as survey results. The quotation experiments below test a different task.
+- [`reasoning_extraction` playground](https://extraction.mercuriusdream.com/playground/): A specialized interview model, not a general assistant. The page runs the Foundation-005 checkpoint (`base`, Q4_0) locally with WebGPU. On request it downloads 56,238,432 bytes from Hugging Face or opens a saved file and verifies its SHA-256. Questions and replies stay in the tab. Generated first-person replies may be invented, repetitive or memorized. Never attribute them to participants or treat them as survey results. The quotation experiments below test a different task.
 
 ## Publications
 
