@@ -14,6 +14,11 @@ try {
     const book=document.querySelector('.book');
     book.querySelectorAll('.contents,.resources,.download6,.adjust6,.credit,.cover > a').forEach(n=>n.remove());
     document.body.replaceChildren(book);
+    // The print edition sets the abstract as one continuous paragraph.
+    const abstract=book.querySelector('.abstract');
+    const paragraphs=[...abstract.querySelectorAll('p')];
+    paragraphs[0].textContent=paragraphs.map(p=>p.textContent).join(' ');
+    paragraphs.slice(1).forEach(p=>p.remove());
     const byline=book.querySelector('.byline');
     byline.textContent='mercuriusdream   ·   Independent research   ·   13 December 2026';
     byline.insertAdjacentHTML('afterend','<div class="links"><a href="/paper/">Interactive edition</a>  ·  <a href="/comparisons.json">Panel data</a>  ·  <a href="/precision.json">Precision data</a>  ·  <a href="/references.bib">BibTeX</a></div>');

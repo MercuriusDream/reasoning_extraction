@@ -16,7 +16,10 @@ const mark = (n,d) => Number((100*n/d).toFixed(4));
 const label = (i) => String(i).padStart(2,'0');
 export const title = 'When copying is not answering';
 export const subtitle = 'Paired tests of evidence selection in a 97.6-million-parameter language model';
-export const abstract = 'For each fictional passage, I asked reasoning_extraction two questions that called for different sentences. My development-selected checkpoint (main) copied valid spans for both questions on 524 of 768 pairs, but returned both requested sentences on only 162 (21.09%). Its gain over the baseline (base) was 21.09 percentage points (95% scenario-bootstrap interval 14.06–28.39). A word-overlap rule solved 412 pairs. The highest-scoring checkpoint (unpinned-rep1) solved 264, yet failed on every three-sentence pair and exceeded a development limit on language drift. I separate copying from assignment, measure how rankings change with the test mix and compare six storage formats on a second, public set of 24 passages.';
+export const abstract = [
+  'For each fictional passage, I asked reasoning_extraction two questions that called for different sentences. My development-selected checkpoint (main) copied valid spans for both questions on 524 of 768 pairs, but returned both requested sentences on only 162 (21.09%). Its gain over the baseline (base) was 21.09 percentage points (95% scenario-bootstrap interval 14.06–28.39).',
+  'A word-overlap rule solved 412 pairs. The highest-scoring checkpoint (unpinned-rep1) solved 264, yet failed on every three-sentence pair and exceeded a development limit on language drift. I separate copying from assignment, measure how rankings change with the test mix and compare six storage formats on a second, public set of 24 passages.'
+];
 export const paperRefs = () => {
   const authors = ['Rajpurkar, P., et al.', 'Jia, R., & Liang, P.', 'Gardner, M., et al.', 'Ribeiro, M. T., et al.', 'Gao, T., et al.', 'DeYoung, J., et al.'];
   return read('docs/paper/literature.bib').split('@inproceedings{').slice(1).map((entry,i)=>{
@@ -51,8 +54,8 @@ function mix(){
   const y = v => 172 - v*1.12;
   const lines = values.map(([id,a,b],i)=>`<path d="M36 ${y(a)}L386 ${y(b)}" class="curve-${i}" fill="none" stroke-width="2.6"><title>${rowName(id)}: ${pct(a,256)} to ${pct(b,256)}</title></path>`).join('');
   return `<div class="mix6"><svg viewBox="0 0 405 206" role="img" aria-label="As the share of three-sentence pairs rises, Tight KL overtakes Unpinned at 79.84 percent."><g fill="currentColor" font-size="13"><text x="1" y="33">50%</text><text x="10" y="175">0%</text><text x="36" y="196">0%</text><text x="211" y="196" text-anchor="middle">Extra share</text><text x="386" y="196" text-anchor="end">100%</text></g>${lines}<path class="marker6" d="M0 12V175" stroke="currentColor" opacity=".55" transform="translate(152.667,0)"/></svg>
-  <div class="mix-list">${values.map(([id,a,b],i)=>`<div data-ends="${a},${b}" class="curve-${i}"><span>${rowName(id)}</span><b>${((2*a+b)/768*100).toFixed(2)}%</b></div>`).join('')}</div></div>
-  <label class="adjust6" hidden>Extra share <input type="range" min="0" max="3000" value="1000" aria-label="Share of three-sentence pairs"><output>33.33%</output></label>`;
+  <label class="adjust6" hidden><input type="range" min="0" max="3000" value="1000" aria-label="Share of three-sentence pairs"><span>Three-sentence pairs</span><output>33.33%</output></label>
+  <div class="mix-list">${values.map(([id,a,b],i)=>`<div data-ends="${a},${b}" class="curve-${i}"><span>${rowName(id)}</span><b>${((2*a+b)/768*100).toFixed(2)}%</b></div>`).join('')}</div></div>`;
 }
 const score = (branch,fmt) => variants.find(row=>row.branch===branch && row.format===fmt);
 const median = values => values.toSorted((a,b)=>a-b)[Math.floor(values.length/2)];
@@ -113,7 +116,7 @@ export function manuscript(){
   });
   const data = `I used AI assistance to draft and check the analysis, code and public probes. This is an independent working paper, not an Anthropic publication. The [evaluation record](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/evaluation.json) and [protocol](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/protocol.json) support the comparisons. I publish [aggregate counts](${domain}comparisons.json), [precision measurements](${domain}precision.json), [code and open probes](${native}) and the [bibliography](${domain}references.bib). The sealed prompts and individual responses are withheld. The open probes and measurements support a separate, reproducible precision check.`;
   sections.push({id:'availability',title:'Data and code availability',body:Bun.markdown.html(data),md:'## Data and code availability\n\n'+data});
-  const md=`# ${title}\n\n${subtitle}\n\nmercuriusdream · 13 December 2026 · Independent working paper\n\n[Illustrated paper](${domain}paper/) · [PDF](${domain}paper.pdf)\n\n## Abstract\n\n${abstract}\n\n${sections.map(s=>s.md).join('\n\n')}\n`;
+  const md=`# ${title}\n\n${subtitle}\n\nmercuriusdream · 13 December 2026 · Independent working paper\n\n[Illustrated paper](${domain}paper/) · [PDF](${domain}paper.pdf)\n\n## Abstract\n\n${abstract.join(' ')}\n\n${sections.map(s=>s.md).join('\n\n')}\n`;
   if(process.argv.includes('--check')){if(read('paper.md')!==md)throw Error('Stale paper.md');}
   else writeFileSync(new URL('paper.md',root),md);
   return sections;

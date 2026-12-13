@@ -87,11 +87,37 @@ main:focus { outline: none; }
 @media(max-width: 35rem) { .continue a { grid-template-columns: 1fr; } }
 
 /* Paired-answer comparisons. Every mark also has a visible numerical value. */
-[data-edition='paper'] .book h1 { font-size: clamp(2.35rem,8.5cqi,4.35rem); text-wrap: balance; }
-[data-edition='paper'] .book .cover { padding-block: clamp(2.5rem,7vw,5rem) 1.5rem; }
-.abstract { padding: clamp(1rem,4cqi,1.6rem); background: var(--raised); }
-.abstract h2 { font-size: 1.25rem; font-weight: 500; }
-.abstract p:last-child { margin-bottom: 0; }
+@media screen {
+  :root[data-edition='paper'] { scrollbar-color: color-mix(in srgb, var(--muted) 65%, var(--paper)) var(--paper); }
+  [data-edition='paper'] .book .cover { text-align: center; padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(2.25rem, 5vw, 4rem); }
+  [data-edition='paper'] .book .cover > a { color: var(--muted); font-weight: 400; }
+  [data-edition='paper'] .book-title { justify-content: center; margin: 1rem 0 1.35rem; }
+  [data-edition='paper'] .book h1 {
+    margin: 0; font-size: clamp(2.25rem, 11.8cqi, 4.9rem); line-height: 1.01;
+    letter-spacing: -.057em; text-align: center; text-wrap: balance;
+  }
+  [data-edition='paper'] h1 span { color: var(--blue); }
+  [data-edition='paper'] .book .deck { margin: auto; max-width: 24em; text-wrap: balance; line-height: 1.35; }
+  [data-edition='paper'] .book .byline { margin-top: .85rem; }
+  [data-edition='paper'] .book .resources { justify-content: center; gap: .25rem; margin-top: 1.6rem; }
+  [data-edition='paper'] .resources a {
+    justify-content: center; color: var(--ink); padding-inline: .75rem; border-radius: .25rem; font-size: 1rem;
+  }
+  [data-edition='paper'] .resources a:first-child { background: var(--ink); color: var(--paper); padding-inline: 1rem; }
+  [data-edition='paper'] .resources a:first-child:hover { background: var(--muted); }
+  @container (max-width: 40rem) {
+    [data-edition='paper'] .book .resources { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 24rem; margin-inline: auto; }
+    [data-edition='paper'] .resources a:nth-child(n) { padding-inline: .1rem; font-size: clamp(.875rem, 4.6cqi, 1rem); }
+  }
+  .book .abstract h2 { font-size: 1.45rem; font-weight: 500; margin-bottom: .85rem; }
+  .abstract + .contents { margin-top: 2rem; }
+  [data-edition='paper'] .book :is(section, figure) { scroll-margin-top: 1rem; }
+  [data-edition='paper'] .book section > h2 { margin-bottom: .7em; font-weight: 500; }
+  [data-edition='paper'] .chapter-number { letter-spacing: normal; font-size: .9rem; font-weight: 400; }
+  [data-edition='paper'] .plot-heading span { display: block; font-size: .9rem; margin-bottom: .25rem; }
+  [data-edition='paper'] .study-plot { margin-block: clamp(2.5rem, 5cqi, 3.5rem); }
+  [data-edition='paper'] .study-plot .inspection { display: grid; align-items: center; border-radius: .2rem; }
+}
 .study-plot { width: 100%; max-width: var(--measure); margin: 2rem auto; color: var(--ink); font-size: .96rem; line-height: 1.4; }
 .study-plot :is(td,.intervals,.mix-list b,.partitions) { font-variant-numeric: tabular-nums; }
 .study-plot :is(.key6, button, th) { font-variant-numeric: normal; }
@@ -132,9 +158,31 @@ main:focus { outline: none; }
 .curve-2 { color: var(--teal); } .curve-3 { color: var(--rust); stroke-dasharray: 6 3; } .curve-4 { color: var(--blue); }
 .mix-list > div { display: flex; align-items: baseline; justify-content: space-between; padding-block: .28em; }
 .mix-list b { font-weight: 500; }
-.adjust6:not([hidden]) { display: flex; align-items: center; gap: .75em; margin-top: 1em; }
-.adjust6 input { flex: 1; min-width: 0; height: 44px; accent-color: var(--blue); cursor: ew-resize; }
-.adjust6 output { min-width: 4.6em; text-align: right; }
+@media screen {
+  /* Match the travel of the thumb to x=36…386 in the 405-unit viewBox. */
+  .mix6 { grid-template-columns: minmax(0, 1fr) 10.5em; row-gap: 0; }
+  .mix6 svg { display: block; height: auto; }
+  .mix-list { grid-area: 1 / 2; }
+  .adjust6:not([hidden]) {
+    --radius: .625rem; grid-area: 2 / 1; display: grid; grid-template-columns: 1fr auto;
+    margin-inline: calc(100% * 36 / 405 - var(--radius)) calc(100% * 19 / 405 - var(--radius));
+    line-height: 1.3; align-items: baseline;
+  }
+  .adjust6 input { grid-column: 1 / -1; width: 100%; min-width: 0; height: 44px; cursor: ew-resize; accent-color: var(--blue); }
+  .adjust6 span { padding-left: var(--radius); }
+  .adjust6 output { padding-right: var(--radius); color: var(--blue); font-weight: 500; font-variant-numeric: tabular-nums; }
+  @media (forced-colors: none) {
+    .adjust6 input { --track: color-mix(in srgb, var(--muted) 70%, var(--paper)); appearance: none; background: transparent; }
+    .adjust6 input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--track); }
+    .adjust6 input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--track); }
+    .adjust6 input::-webkit-slider-thumb {
+      appearance: none; width: calc(2 * var(--radius)); height: calc(2 * var(--radius)); margin-top: calc(2px - var(--radius));
+      border-radius: 50%; background: var(--blue);
+    }
+    .adjust6 input::-moz-range-thumb { width: calc(2 * var(--radius)); height: calc(2 * var(--radius)); border: 0; border-radius: 50%; background: var(--blue); }
+    .adjust6 input:is(:hover, :active) { --blue: var(--ink); }
+  }
+}
 .download6 > div { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1em; }
 .download6 strong { flex: 1; min-width: 8em; }
 .download6 > div a { display: grid; align-items: center; min-height: 44px; }
@@ -142,7 +190,8 @@ main:focus { outline: none; }
   .study-plot { font-size: .89rem; }
   .partitions > div, .partitions .key6 { grid-template-columns: 4.9em 1fr 2.45em 2.1em 3.75em; padding: 0; gap: .18em; font-size: inherit; }
   .intervals > div { grid-template-columns: 5em 1fr 9.8em; gap: .15em; padding: 0; }
-  .mix6 { grid-template-columns: auto; gap: .3em; }
+  .mix6 { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .mix-list { grid-area: auto; margin-top: 1.25em; }
   .mix-list > div { padding-block: .12em; }
   .download6 strong { flex: 1 0 100%; }
   .book .score6 :is(th,td):nth-child(n) { padding-inline: .15em; }
@@ -488,7 +537,7 @@ html:has(.zoom[open]) { overflow: hidden; }
 .contents li a:hover { color: var(--link); }
 .book h2 { font-size: clamp(1.7rem, 5cqi, 2.4rem); letter-spacing: -.03em; text-wrap: balance; }
 .chapter-number { display: block; color: var(--accent); font-size: .975rem; margin-bottom: .75rem; font-variant-numeric: tabular-nums; }
-.book h3:not(.panel h3) { font-size: 1.25rem; line-height: 1.3; margin: 2rem 0 .75rem; font-weight: 500; }
+.book h3:not(.panel h3) { font-size: 1.25rem; line-height: 1.3; margin-block: 2rem .75rem; font-weight: 500; }
 .profiles { margin-block: 4rem; }
 .profiles section { margin-top: 1.75rem; scroll-margin-top: 6rem; }
 .system-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-block: 1.5rem; font-size: .95rem; }
@@ -631,11 +680,10 @@ html:has(.zoom[open]) { overflow: hidden; }
       width: var(--extent); max-width: none; margin-inline: auto;
     }
     #main .inventory > .corpus-scale, #main #reply-test > figure { --extent: 100cqi; }
-    main :is(section, .switcher) > figure > :is(.plot-heading, h3, figcaption, .inspection, .reading, .adjust6) {
+    main :is(section, .switcher) > figure > :is(.plot-heading, h3, figcaption, .inspection, .reading) {
       max-width: var(--measure); margin-inline: auto;
     }
     #reply-test .corpus-stages { min-height: 4.2em; }
-    .mix6 svg { height: 17rem; }
   }
 }
 @keyframes open-measure { from { width: var(--measure); } to { width: var(--extent); } }
@@ -648,8 +696,8 @@ html:has(.zoom[open]) { overflow: hidden; }
 }
 @supports (animation-timeline: view()) {
   @media screen and (prefers-reduced-motion: no-preference) {
-    .book .chapter-number { animation: unfold linear both; animation-timeline: view(); animation-range: cover 0% cover 23%; }
-    h2 {
+    :where(:root:not([data-edition='paper'])) .book .chapter-number { animation: unfold linear both; animation-timeline: view(); animation-range: cover 0% cover 23%; }
+    :where(:root:not([data-edition='paper'])) h2 {
       --from: .88;
       transform-origin: left center;
       animation: grow linear both;
@@ -672,6 +720,9 @@ html:has(.zoom[open]) { overflow: hidden; }
       animation: grow linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 75%;
+    }
+    @container (max-width: 42rem) {
+      [data-edition='paper'] main section > figure { animation: none; }
     }
     @container (min-width: 42.01rem) {
       main :is(section, .switcher) > figure {

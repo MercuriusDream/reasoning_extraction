@@ -178,7 +178,7 @@ ${header}<main id="main" tabindex="-1">
 <div class="book">
   <div class="cover">
     <a href="/">Your Thoughts in AI</a>
-    <div class="book-title"><h1>${paper ? paperTitle : title}</h1>${paper ? '' : emblem(slug)}</div>
+    <div class="book-title"><h1>${paper ? paperTitle.replace(' not ', ' <span>not</span> ') : title}</h1>${paper ? '' : emblem(slug)}</div>
     <p class="deck">${paper ? subtitle : description}</p>
     <p class="byline">mercuriusdream · 13 December 2026</p>
     <div class="resources">
@@ -189,7 +189,7 @@ ${system ? '      <a href="/model-card/">Model card</a><a href="https://huggingf
       <a href="${hub}"><img src="/huggingface.svg" alt="" width="95" height="88">Weights</a>
     </div>
   </div>
-${paper ? `<div class="abstract"><h2>Abstract</h2><p>${abstract}</p></div>` : ''}
+${paper ? `<div class="abstract"><h2>Abstract</h2><p>${abstract.map(esc).join('</p><p>')}</p></div>` : ''}
   <details class="contents"${paper ? '' : ' open'}>
     <summary>Contents</summary>
     <nav aria-label="Contents"><ol>

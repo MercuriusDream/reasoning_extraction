@@ -25,6 +25,36 @@ for (const width of [320,390,768,1440]) {
   });
 }
 
+test('the paper keeps headings, captions and the slider aligned as charts widen', async ({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/paper/');
+  await page.evaluate(()=>document.fonts.ready);
+  for(const width of [320,390,768,1024,1536]) {
+    await page.setViewportSize({width,height:800});
+    const layout=await page.evaluate(()=>{
+      const prose=document.querySelector('#problem p').getBoundingClientRect();
+      const headings=[...document.querySelectorAll('.book section > :is(h2,h3), .plot-heading, .study-plot figcaption')];
+      return {
+        offset: headings.filter(n=>Math.abs(n.getBoundingClientRect().left-prose.left)>1).map(n=>n.textContent),
+        title:getComputedStyle(document.querySelector('h1')).textAlign,
+        overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth
+      };
+    });
+    expect(layout).toEqual({offset:[],title:'center',overflow:0});
+    const slider=page.getByRole('slider');
+    for(const value of ['0','1000','2400','3000']) {
+      await slider.fill(value);
+      const distance=await slider.evaluate(input=>{
+        const box=input.getBoundingClientRect();
+        const radius=parseFloat(getComputedStyle(document.documentElement).fontSize)*.625;
+        const x=box.left+radius+(box.width-2*radius)*input.valueAsNumber/Number(input.max);
+        return Math.abs(document.querySelector('.marker6').getBoundingClientRect().x-x);
+      });
+      expect(distance).toBeLessThan(1);
+    }
+  }
+});
+
 test('the overview and paper partition the same pairs and expose keyboard inspection', async ({page,request})=>{
   const {models,controls}=await (await request.get('/comparisons.json')).json();
   for (const [path,plot] of [['/','#at-a-glance'],['/paper/','#glance']]) {

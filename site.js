@@ -128,7 +128,7 @@ for (const plot of document.querySelectorAll('.study-plot')) {
 }
 for (const label of document.querySelectorAll('.adjust6')) {
   const slider = label.querySelector('input');
-  const plot = label.previousElementSibling;
+  const plot = label.closest('.mix6');
   const scores = [...plot.querySelectorAll('[data-ends]')];
   label.hidden = false;
   slider.addEventListener('input', () => {
