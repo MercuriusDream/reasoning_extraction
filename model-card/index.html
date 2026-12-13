@@ -124,6 +124,7 @@
 </tbody>
 </table>
 <p>The decoder uses <a href="https://arxiv.org/abs/2603.15031">Block Attention Residuals</a> (Block AttnRes) in four blocks of three layers. At each token, 24 learned queries across the network mix information from the embeddings, completed blocks and the current partial block. All five Hub branches share the <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/config.json">configuration</a>, <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/tokenizer.json">tokenizer</a> and <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/native_model.py">standalone PyTorch implementation</a>.</p>
+<p>My notes on <a href="https://github.com/MercuriusDream/reasoning_extraction/tree/main/docs/mechanisms">technical mechanisms</a> explain how the decoder routes information between layers and how I initialized and trained it.</p>
 </section>
 
 <section id="intended-uses">
@@ -134,6 +135,7 @@
 
 <section id="how-to-use-the-model">
 <h2><span class="chapter-number" aria-hidden="true">03 / 09</span>How to use the model</h2>
+<p>On Apple Silicon, download <a href="https://huggingface.co/MercuriusDream/reasoning-extraction-mlx">BF16 and 3/4/6/8-bit MLX weights</a> for any of the five branches. Use the custom decoder directly or through its <code>mlx-lm</code> adapter.</p>
 <p>Download <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/requirements-hf.txt">requirements-hf.txt</a> and <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/requirements.txt">requirements.txt</a> together. Run <code>python -m pip install -r requirements-hf.txt</code> to install the pinned dependencies. The Transformers interface runs <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/modeling_foundation005.py">custom Python code</a>. Review it before enabling <code>trust_remote_code</code>, then replace <code>rev</code> with the reviewed commit SHA to pin both the model and tokenizer.</p>
 <p>This CPU example uses a fictional passage. The greedy decoder recomputes the prefix at each step. Reserving 64 tokens for generation leaves <strong>192 tokens for the entire prompt</strong>, including role markers.</p>
 <pre><code class="language-python">from pathlib import Path

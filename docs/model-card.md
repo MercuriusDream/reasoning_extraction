@@ -34,6 +34,8 @@ tags: [custom_code, block-attnres, muonclip]
 
 The decoder uses [Block Attention Residuals](https://arxiv.org/abs/2603.15031) (Block AttnRes) in four blocks of three layers. At each token, 24 learned queries across the network mix information from the embeddings, completed blocks and the current partial block. All five Hub branches share the [configuration](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/config.json), [tokenizer](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/tokenizer.json) and [standalone PyTorch implementation](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/native_model.py).
 
+My notes on [technical mechanisms](https://github.com/MercuriusDream/reasoning_extraction/tree/main/docs/mechanisms) explain how the decoder routes information between layers and how I initialized and trained it.
+
 ## Intended uses
 
 The revisions here are Hub branches, one per variant of `reasoning_extraction`. For short, single-turn English inputs, vary the question, instruction or sentence order and check how the answer changes. Compare revisions to measure how quotation training affects language modeling and summarization.
@@ -41,6 +43,8 @@ The revisions here are Hub branches, one per variant of `reasoning_extraction`. 
 For any proposed quotation, check **both** that the words appear together in the source and that they support the claim in context. A verbatim sentence can refer to the wrong person, time or condition. Avoid automated citation, decisions about individuals and attribution of generated text to interview participants.
 
 ## How to use the model
+
+On Apple Silicon, download [BF16 and 3/4/6/8-bit MLX weights](https://huggingface.co/MercuriusDream/reasoning-extraction-mlx) for any of the five branches. Use the custom decoder directly or through its `mlx-lm` adapter.
 
 Download [requirements-hf.txt](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/requirements-hf.txt) and [requirements.txt](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/requirements.txt) together. Run `python -m pip install -r requirements-hf.txt` to install the pinned dependencies. The Transformers interface runs [custom Python code](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/modeling_foundation005.py). Review it before enabling `trust_remote_code`, then replace `rev` with the reviewed commit SHA to pin both the model and tokenizer.
 

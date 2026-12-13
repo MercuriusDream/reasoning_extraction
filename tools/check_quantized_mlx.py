@@ -9,7 +9,7 @@ from run_mlx import logits
 def check(path):
     packed, metadata = mx.load(str(path), return_metadata=True)
     bits = int(metadata['bits'])
-    if bits not in (4, 8) or metadata['group_size'] != '64' or metadata['mode'] != 'affine':
+    if bits not in (3, 4, 6, 8) or metadata['group_size'] != '64' or metadata['mode'] != 'affine':
         raise ValueError('Unsupported quantization')
     with mx.stream(mx.cpu):
         dense = {}

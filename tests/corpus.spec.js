@@ -21,7 +21,7 @@ async function expectHeader(page) {
   await expect(nav.locator('svg')).toHaveCount(0);
   await expect(nav.locator('a[target="_blank"]:not([rel~="noopener"])')).toHaveCount(0);
   const model = nav.getByRole('link', { name: 'Weights', exact: true });
-  await expect(model).toHaveAttribute('href', 'https://huggingface.co/MercuriusDream/reasoning_extraction-native-gguf');
+  await expect(model).toHaveAttribute('href', 'https://huggingface.co/MercuriusDream/reasoning-extraction-gguf');
   await expect(model.locator('img')).toHaveAttribute('alt', '');
   expect(await model.locator('img').evaluate(el => el.naturalWidth)).toBeGreaterThan(0);
   await expect(model.locator('img')).toHaveCSS('opacity', '0.85');
@@ -37,6 +37,15 @@ test('accessible heading, metadata and project links describe the corpus project
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /Your Thoughts in AI/);
   await expect(page.locator('link[rel="alternate"][type="text/plain"]')).toHaveAttribute('href', '/llms.txt');
   const summary = await (await page.request.get('/llms.txt')).text();
+  for (const [name, url] of [
+    ['technical mechanisms', 'https://github.com/MercuriusDream/reasoning_extraction/tree/main/docs/mechanisms'],
+    ['BF16 and 3/4/6/8-bit MLX weights', 'https://huggingface.co/MercuriusDream/reasoning-extraction-mlx'],
+  ]) {
+    const link = page.locator('#weights').getByRole('link', { name, exact: true });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', url);
+    expect(summary).toContain(`](${url})`);
+  }
   for (const fact of [title, '187,098', '82 languages', '32,768', '471,076', '39,845,888', source, weights]) {
     expect(summary).toContain(fact);
   }

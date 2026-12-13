@@ -19,7 +19,7 @@ I trained `reasoning_extraction`, a 97,573,632-parameter decoder, to select evid
 Use Python 3.12 in a new environment and install the Hugging Face CLI. Pick **one** weights file. This example downloads the 56 MB Q4_0 version of `main`. Review the Python files and requirements before running them.
 
 ```sh
-hf download MercuriusDream/reasoning_extraction-native-gguf --local-dir foundation run.py native_model.py requirements.txt foundation005-main-q4_0.gguf
+hf download MercuriusDream/reasoning-extraction-gguf --local-dir foundation run.py native_model.py requirements.txt foundation005-main-q4_0.gguf
 cd foundation
 python -m pip install -r requirements.txt
 python run.py --model foundation005-main-q4_0.gguf
@@ -49,7 +49,7 @@ Names are `foundation005-<branch>-<format>.gguf` except for FP8. Replace `main` 
 I verified every FP32 GGUF value and the tokenizer against the corresponding public SafeTensors release. The other variants change only the 49 matrices. All 73 vectors remain FP32, including parameters of the 24 learned depth mixers. Each GGUF includes the tokenizer under `foundation005.tokenizer_json`. **FP8 is E4M3FN SafeTensors with one FP32 scale per matrix.** It needs the separate 1.15 MB `tokenizer.json` beside the file. This is not a standard Transformers checkpoint. For FP8, download these files instead:
 
 ```sh
-hf download MercuriusDream/reasoning_extraction-native-gguf --local-dir foundation-fp8 run.py native_model.py requirements.txt tokenizer.json foundation005-main-fp8.safetensors
+hf download MercuriusDream/reasoning-extraction-gguf --local-dir foundation-fp8 run.py native_model.py requirements.txt tokenizer.json foundation005-main-fp8.safetensors
 cd foundation-fp8
 python -m pip install -r requirements.txt
 python run.py --model foundation005-main-fp8.safetensors

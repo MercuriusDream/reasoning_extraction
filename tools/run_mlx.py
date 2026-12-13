@@ -1,4 +1,4 @@
-"""Apple Silicon inference for reasoning_extraction FP32 or MLX affine SafeTensors."""
+"""Apple Silicon inference for reasoning_extraction FP32, BF16 or MLX affine SafeTensors."""
 import argparse
 from pathlib import Path
 
@@ -14,26 +14,27 @@ def logits(weights, ids):
     table = weights['embed.weight']
     packed = table.dtype == mx.uint32
     if packed:
-        bits = {96: 4, 192: 8}.get(table.shape[-1])
-        if not bits or weights['embed.scales'].shape != (16384, 12):
-            raise ValueError('Expected 4-bit or 8-bit affine MLX weights, group size 64')
-    elif table.shape != (16384, 768) or table.dtype != mx.float32:
-        raise ValueError('Expected FP32 or packed MLX weights')
+        bits = {72: 3, 96: 4, 144: 6, 192: 8}.get(table.shape[-1])
+        if not bits or table.shape[0] != 16384 or weights['embed.scales'].shape != (16384, 12):
+            raise ValueError('Expected 3/4/6/8-bit affine MLX weights, group size 64')
+    elif table.shape != (16384, 768) or table.dtype not in (mx.float32, mx.bfloat16):
+        raise ValueError('Expected FP32, BF16 or packed MLX weights')
 
     def linear(x, name):
         w = weights[name + '.weight']
         if not packed:
-            return x @ w.T
+            # BF16 projections with an FP32 residual stream and attention scores.
+            return (x.astype(w.dtype) @ w.T).astype(mx.float32)
         return mx.quantized_matmul(x, w, weights[name + '.scales'], weights[name + '.biases'],
                                    transpose=True, group_size=64, bits=bits)
 
     def norm(x, name):
-        return mx.fast.rms_norm(x, weights[name + '.weight'], 1e-6)
+        return mx.fast.rms_norm(x, weights[name + '.weight'].astype(mx.float32), 1e-6)
 
     def mix(sources, name):
         values = mx.stack(sources)
         keys = norm(values, name + '.keys')
-        scores = keys @ weights[name + '.query']
+        scores = keys @ weights[name + '.query'].astype(mx.float32)
         return (values * mx.softmax(scores, axis=0)[..., None]).sum(axis=0)
 
     def rotate(x):
@@ -46,7 +47,7 @@ def logits(weights, ids):
     if packed:
         embedding = mx.dequantize(embedding, weights['embed.scales'][indices],
                                   weights['embed.biases'][indices], group_size=64, bits=bits)
-    blocks = [embedding]
+    blocks = [embedding.astype(mx.float32)]
     partial = None
     for i in range(12):
         p = f'layers.{i}.'

@@ -5,7 +5,7 @@ const read = path => readFileSync(new URL(path,root),'utf8');
 const {models,controls} = JSON.parse(read('comparisons.json'));
 const {variants} = JSON.parse(read('precision.json'));
 const esc = Bun.escapeHTML;
-const native = 'https://huggingface.co/MercuriusDream/reasoning_extraction-native-gguf';
+const native = 'https://huggingface.co/MercuriusDream/reasoning-extraction-gguf';
 const domain = 'https://extraction.mercuriusdream.com/';
 const names = {base:'Base','plain-control':'Plain','tight-kl':'Tight KL',main:'Main','unpinned-rep1':'Unpinned',word_overlap:'Overlap', first:'First', last:'Last'};
 const formats = {f32:'FP32', f16:'FP16', q8_0:'Q8_0', fp8:'FP8', q6_k:'Q6_K', q4_0:'Q4_0'};

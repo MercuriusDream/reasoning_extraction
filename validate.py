@@ -268,7 +268,7 @@ def validate(root):
     loader = (root / 'interview-model.js').read_text(encoding='utf-8')
     require(f"const digest = '{interview['sha256']}'" in loader and
             f"const bytes = {interview['bytes']};" in loader, 'browser weights disagree with precision study')
-    weight_url = ('https://huggingface.co/MercuriusDream/reasoning_extraction-native-gguf/resolve/'
+    weight_url = ('https://huggingface.co/MercuriusDream/reasoning-extraction-gguf/resolve/'
                   '7c2ca8fd7efde94b06ef23700486aabc4345eb47/' + interview['file'] + '?download=true')
     require(all(f'id="weight-file" href="{weight_url}"' in (root / path).read_text(encoding='utf-8')
                 for path in ('index.html', 'playground/index.html')),
@@ -326,6 +326,11 @@ def validate(root):
     check_aggregate_text(summary, 'llms.txt')
     pages = {directory + 'index.html': validate_page(root, directory) for directory in ROUTES}
     validate_links(pages)
+    for url in ('https://github.com/MercuriusDream/reasoning_extraction/tree/main/docs/mechanisms',
+                'https://huggingface.co/MercuriusDream/reasoning-extraction-mlx'):
+        require(f']({url})' in summary, f'missing link in llms.txt: {url}')
+        for name in ('index.html', 'model-card/index.html'):
+            require(('a', 'href', url) in pages[name].references, f'missing link in {name}: {url}')
     validate_assets(root)
     training = read_aggregate(root, 'training.json')
     require(training['source_sha256']['docs/model/measurements005.json'] ==
