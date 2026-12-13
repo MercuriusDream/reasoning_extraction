@@ -1,4 +1,4 @@
-"""Apple Silicon inference for original reasoning_extraction FP32 SafeTensors."""
+"""Apple Silicon inference for reasoning_extraction FP32 or MLX affine SafeTensors."""
 import argparse
 from pathlib import Path
 
@@ -12,8 +12,20 @@ def logits(weights, ids):
     if not 1 <= t <= 256:
         raise ValueError('Expected 1–256 tokens')
     table = weights['embed.weight']
-    if table.shape != (16384, 768) or table.dtype != mx.float32:
-        raise ValueError('Use the original FP32 model.safetensors')
+    packed = table.dtype == mx.uint32
+    if packed:
+        bits = {96: 4, 192: 8}.get(table.shape[-1])
+        if not bits or weights['embed.scales'].shape != (16384, 12):
+            raise ValueError('Expected 4-bit or 8-bit affine MLX weights, group size 64')
+    elif table.shape != (16384, 768) or table.dtype != mx.float32:
+        raise ValueError('Expected FP32 or packed MLX weights')
+
+    def linear(x, name):
+        w = weights[name + '.weight']
+        if not packed:
+            return x @ w.T
+        return mx.quantized_matmul(x, w, weights[name + '.scales'], weights[name + '.biases'],
+                                   transpose=True, group_size=64, bits=bits)
 
     def norm(x, name):
         return mx.fast.rms_norm(x, weights[name + '.weight'], 1e-6)
@@ -29,27 +41,32 @@ def logits(weights, ids):
 
     positions = mx.arange(t)
     causal = positions[:, None] >= positions[None, :]
-    blocks = [table[mx.array(ids)]]
+    indices = mx.array(ids)
+    embedding = table[indices]
+    if packed:
+        embedding = mx.dequantize(embedding, weights['embed.scales'][indices],
+                                  weights['embed.biases'][indices], group_size=64, bits=bits)
+    blocks = [embedding]
     partial = None
     for i in range(12):
         p = f'layers.{i}.'
         sources = blocks if partial is None else blocks + [partial]
         x = mix(sources, p + 'before_attention') if i else blocks[0]
-        qkv = norm(x, p + 'pre') @ weights[p + 'attn.qkv.weight'].T
+        qkv = linear(norm(x, p + 'pre'), p + 'attn.qkv')
         q, k, v = qkv.reshape(1, t, 3, 12, 64).transpose(2, 0, 3, 1, 4)
         # Keep scores and probabilities in FP32 for parity with the CPU runner.
         scores = (rotate(q) @ rotate(k).swapaxes(-1, -2)) / 8
         value = mx.softmax(mx.where(causal, scores, -mx.inf), axis=-1) @ v
-        out = value.transpose(0, 2, 1, 3).reshape(t, 768) @ weights[p + 'attn.out.weight'].T
+        out = linear(value.transpose(0, 2, 1, 3).reshape(t, 768), p + 'attn.out')
         partial = out if partial is None else partial + out
         x = mix(blocks + [partial], p + 'before_ff')
-        gate, up = mx.split(norm(x, p + 'post') @ weights[p + 'gate_up.weight'].T, 2, axis=-1)
-        partial = partial + (gate * mx.sigmoid(gate) * up) @ weights[p + 'down.weight'].T
+        gate, up = mx.split(linear(norm(x, p + 'post'), p + 'gate_up'), 2, axis=-1)
+        partial = partial + linear(gate * mx.sigmoid(gate) * up, p + 'down')
         if (i + 1) % 3 == 0:
             blocks.append(partial)
             partial = None
     last = mix([block[-1:] for block in blocks], 'readout')
-    return norm(last, 'norm')[0] @ table.T
+    return linear(norm(last, 'norm'), 'embed')[0]
 
 
 def generate(weights, tokenizer, question, passage):
@@ -68,7 +85,9 @@ def generate(weights, tokenizer, question, passage):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('directory', type=Path)
+    parser.add_argument('directory', type=Path, help='Folder with tokenizer.json and weights')
+    parser.add_argument('--weights', type=Path, default=Path('model.safetensors'),
+                        help='SafeTensors filename relative to the directory')
     parser.add_argument('--question', default='When does the library close?')
     parser.add_argument('--passage', default='The library opens at noon. It closes at six.')
     parser.add_argument('--raw', action='store_true', help='Use the question as written, without the quotation instruction')
@@ -77,7 +96,7 @@ if __name__ == '__main__':
     if args.cpu:
         mx.set_default_device(mx.cpu)
     question = args.question if args.raw else 'Quote the exact sentence that answers this: ' + args.question
-    result, stopped = generate(mx.load(str(args.directory / 'model.safetensors')),
+    result, stopped = generate(mx.load(str(args.directory / args.weights)),
                                Tokenizer.from_file(str(args.directory / 'tokenizer.json')),
                                question, args.passage)
     print(result)

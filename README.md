@@ -10,7 +10,7 @@ Use a WebGPU browser on HTTPS or localhost. The first submission requests [base 
 
 The playground uses `base`, the Foundation-005 checkpoint of `reasoning_extraction` before quotation training. The papers below test separate tasks, including the selection of `main`. Sentence-copying scores do not evaluate free-form interview replies.
 
-[Run locally on Apple Silicon with MLX](tools/mlx.md) · Uses the original FP32 weights, without conversion.
+[Run locally on Apple Silicon with MLX](tools/mlx.md) · [4-bit and 8-bit downloads](https://huggingface.co/MercuriusDream/reasoning-extraction-mlx) · Original FP32 also supported.
 
 ## Research
 

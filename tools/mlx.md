@@ -2,6 +2,20 @@
 
 [Run this model on Hugging Face](https://huggingface.co/MercuriusDream/reasoning_extraction#apple-silicon-mlx) or use the files here. The [MLX decoder](run_mlx.py) implements [Block AttnRes](../docs/mechanisms/README.md) directly. It reads the original FP32 `model.safetensors` and tokenizer without conversion, PyTorch or remote model code. This is a custom runner, not an `mlx-lm` architecture or a GGUF loader.
 
+## Packed MLX weights
+
+[Download 4-bit or 8-bit weights](https://huggingface.co/MercuriusDream/reasoning-extraction-mlx) for any of the five checkpoints. With the dependencies below and the Hugging Face CLI:
+
+```sh
+hf download MercuriusDream/reasoning-extraction-mlx --local-dir weights-mlx main-4bit.safetensors tokenizer.json
+python tools/run_mlx.py weights-mlx --weights main-4bit.safetensors
+python tools/check_quantized_mlx.py weights-mlx/main-4bit.safetensors
+```
+
+The [converter](quantize_mlx.py) packs all 49 matrices using MLX affine groups of 64, keeping scales, biases, gains and queries in FP32. File sizes are 61.2 MB (4-bit) and 110.0 MB (8-bit). The check compares packed execution to explicit dequantization, not to the original FP32 model. Quantization can change the generated text.
+
+## Original FP32 weights
+
 From the repository root on an Apple Silicon Mac with Python 3.12:
 
 ```sh
