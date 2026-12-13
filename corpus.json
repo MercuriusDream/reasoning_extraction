@@ -26,6 +26,25 @@
     },
     "source": "FOUNDATION-005.md — Sampling and separation, Fresh language test column; Language modeling and answer matching, Reply column. Cross-entropy on the same held-out English replies, not validation loss. Values as reported to three decimal places."
   },
+  "countries": {
+    "distinct_codes": 154,
+    "method": "Count the country field once per public interview. Keep blank values separate. No language or location inference.",
+    "top": {
+      "US": 32003,
+      "JP": 12883,
+      "BR": 12411,
+      "IN": 11992,
+      "DE": 8948,
+      "FR": 7739,
+      "KR": 6248,
+      "IT": 5837,
+      "MX": 5590,
+      "GB": 4987
+    },
+    "other_codes_total": 78453,
+    "missing": 7,
+    "source": "https://institute.anthropic.com/your-thoughts-on-ai/download/"
+  },
   "languages": {
     "distinct_codes": 82,
     "method": "Counted the language and country fields of every record in Anthropic Institute, Your thoughts on AI, public release v1, without reading interview text. Seven records have no country.",

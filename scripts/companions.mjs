@@ -8,7 +8,8 @@ try {
   const overview = await browser.newPage({reducedMotion: 'reduce'});
   await overview.goto(origin);
   const figures = await overview.evaluate(() => [...document.querySelectorAll('#losses figure')].map(f => f.outerHTML));
-  for (const kind of ['deep-dive', 'model-card']) {
+  for (const kind of ['deep-dive', 'system-card', 'model-card']) {
+    if (process.argv.includes('--system-only') && kind !== 'system-card') continue;
     const page = await browser.newPage({reducedMotion: 'reduce', colorScheme: 'light'});
     await page.goto(`${origin}/${kind}/`);
     await page.emulateMedia({media: 'print'});
@@ -23,12 +24,15 @@ try {
 async function compose({kind, figures}) {
   const site = 'https://extraction.mercuriusdream.com/';
   const deep = kind === 'deep-dive';
-  const title = deep ? 'Deep Dive' : 'Model Card';
+  const system = kind === 'system-card';
+  const title = deep ? 'Deep Dive' : system ? 'System Card' : 'Model Card';
   document.title = 'Your Thoughts in AI: ' + title;
   const cover = document.querySelector('.cover');
   const contents = document.querySelector('.contents ol');
   const references = document.querySelector('.refs');
   const chapters = [...document.querySelectorAll('.book section')];
+  // Interactive supplements accompany the fixed print edition online.
+  document.querySelectorAll('.history, #tradeoff').forEach(node => node.remove());
   const comparison = document.querySelector('.panel');
   comparison?.remove();
   comparison?.querySelector('[role=group]').remove();
@@ -60,8 +64,9 @@ async function compose({kind, figures}) {
     const label = n.textContent;
     n.remove();
     heading.id = node.id;
-    if (deep) {
+    if (deep || system) {
       sheet(`${title} &nbsp; / &nbsp; ${label}`);
+      if (system) node.querySelector('.system-links')?.remove();
       content.append(...node.children);
     } else {
       // Keep the prompt specification with setup and give the Python example a full page.

@@ -16,9 +16,8 @@
       src: url('fonts/zen-kaku-gothic-new-kirigumo.woff2') format('woff2');
     }
     :root {
-      --paper: #f7f7f5;
-      --ink: #191b1e;
-      --secondary: #45484d;
+      --paper: #f2f4f5;
+      --ink: #181b1e;
       --accent: #294cc0;
       background: var(--paper);
       color: var(--ink);
@@ -27,58 +26,94 @@
     }
     * { margin: 0; }
     body { width: 1200px; height: 630px; position: relative; }
-    body.deep-dive { --accent: #006b62; }
-    body.model-card { --accent: #a63e1e; }
+    .deep-dive { --accent: #006b62; text-align: right; }
+    .model-card, .system-card { --accent: #a63e1e; }
+    header, h1, .caption { position: absolute; inset-inline: 80px; }
     header {
-      position: absolute; top: 58px; left: 72px;
-      display: flex; align-items: center; gap: 26px;
-      font-size: 29px; font-weight: 500; letter-spacing: -.03em;
+      top: 66px; display: flex; align-items: center; gap: 26px;
+      font-size: 38px; font-weight: 500; letter-spacing: -.035em; color: var(--accent);
     }
-    .name { font: 400 34px/1 'Zen Kaku Gothic New', sans-serif; }
-    .home header p { display: none; }
-    em { font-style: normal; color: var(--accent); }
-    h1 {
-      position: absolute; top: 215px; left: 66px;
-      font-size: 116px; font-weight: 500; line-height: 1.02; letter-spacing: -.045em;
-    }
-    .home h1 { top: 155px; left: 72px; font-size: 100px; line-height: 1.05; }
-    s { color: #72757a; text-decoration-thickness: .06em; }
-    .deck {
-      position: absolute; left: 73px; top: 378px;
-      font-size: 36px; line-height: 1.23; letter-spacing: -.02em; color: var(--secondary);
-    }
-    .home .deck { top: 414px; }
+    .deep-dive header { justify-content: end; }
+    .name { font: 400 36px/1 'Zen Kaku Gothic New', sans-serif; color: var(--ink); }
+    h1 { top: 118px; font-size: 135px; font-weight: 550; letter-spacing: -.055em; }
+    .model-card h1 { left: 72px; }
+    .caption { bottom: 65px; font-size: 39px; letter-spacing: -.03em; }
+    .deep-dive .caption { text-align: left; }
+    .model-card .caption { text-align: right; }
     svg { position: absolute; overflow: visible; color: var(--accent); }
-    .voices { width: 318px; fill: currentColor; text-anchor: middle; font-size: 12px; word-spacing: 1.5px; font-weight: 500; }
-    .singular { left: 760px; top: 65px; }
-    .plural { right: 74px; bottom: 65px; }
-    .plot { top: 99px; right: 66px; width: 474px; fill: var(--secondary); font-size: 22px; }
-    .metric { font-size: 26px; font-weight: 500; fill: var(--ink); letter-spacing: -.02em; }
-    .stack { top: 70px; right: 66px; width: 456px; }
+    .diagram { inset: 0; width: 100%; fill: currentColor; }
+    .diagram text { font-size: 43px; font-weight: 500; letter-spacing: -.035em; }
+
+    .home header { top: auto; bottom: 65px; }
+    .home header p { display: none; }
+    .home h1 {
+      inset: 0; display: grid; place-items: center; white-space: nowrap;
+      font-size: 106px; letter-spacing: -.04em;
+    }
+    em { font-style: normal; color: var(--accent); }
+    s { color: #62676e; position: relative; text-decoration: none; }
+    s::after {
+      content: ''; position: absolute; inset-inline: -.04em; top: 55%;
+      height: .065em; background: var(--accent); rotate: -8deg;
+    }
+    /* Keep the title clear as the essay’s quotation marks change shape. */
+    .home .voices {
+      height: 184px; width: auto; fill: currentColor; text-anchor: middle;
+      font-size: 12px; word-spacing: 1.5px; font-weight: 575;
+    }
+    .singular { top: 56px; left: 80px; }
+    .plural { bottom: 56px; right: 80px; }
   </style>
 </head>
 <body>
-  <header><span class="name" lang="ja">霧雲</span><p>Your Thoughts <em>in</em> AI</p></header>
+  <header><span class="name" lang="ja">霧雲</span><p>Your Thoughts in AI</p></header>
 
   <template id="home">
-    <h1 aria-label="Your Thoughts in AI">Your Thoughts<br><s aria-hidden="true">on</s> <em>in</em> AI</h1>
-    <p class="deck">Training a small language model<br>on interviews about AI</p>
+    <h1 aria-label="Your Thoughts in AI"><span>Your Thoughts <s aria-hidden="true">on</s> <em>in</em> AI</span></h1>
   </template>
 
   <template id="deep-dive">
     <h1>Deep dive</h1>
-    <p class="deck">Training curves and tests<br>on held-out replies</p>
-    <svg class="plot" viewBox="0 0 474 432" aria-label="Language modeling validation loss by update">
-      <text x="0" y="24" class="metric">Validation loss</text>
-      <g class="observations"></g>
-      <text x="50" y="419" text-anchor="middle">0</text>
-      <text x="462" y="419" text-anchor="end" class="updates"></text>
+    <svg class="diagram" viewBox="0 0 1200 630" aria-label="Language modeling validation loss by update"></svg>
+    <p class="caption">Validation loss over <span class="updates"></span> updates</p>
+  </template>
+
+  <template id="system-card">
+    <h1>System card</h1>
+    <svg class="diagram" viewBox="0 0 1200 630" aria-label="001 alone. 002 leads to 003, with branches to 004 and 005.">
+      <path d="M340 407H1080 M622 407C765 407 757 288 900 288" fill="none" stroke="currentColor" stroke-width="9"/>
+      <circle cx="116" cy="407" r="26"/><circle cx="340" cy="407" r="26"/>
+      <circle cx="622" cy="407" r="26"/><circle cx="900" cy="288" r="26"/>
+      <circle cx="1080" cy="407" r="26"/>
+      <g text-anchor="middle"><text x="116" y="505">001</text><text x="340" y="505">002</text>
+      <text x="622" y="505">003</text><text x="900" y="242">004</text><text x="1080" y="505">005</text></g>
     </svg>
   </template>
 
   <template id="model-card">
     <h1>Model card</h1>
-    <p class="deck">A 12-layer decoder with<br>97,573,632 parameters</p>
+    <svg class="diagram" viewBox="0 0 1200 630" aria-label="Four blocks of three decoder layers, each with twelve attention heads">
+      <defs>
+        <g id="sheet" transform="skewY(18.435)">
+          <rect width="144" height="126" stroke="var(--paper)" stroke-width="8" paint-order="stroke"/>
+          <g class="heads" fill="var(--paper)"></g>
+        </g>
+        <g id="triplet">
+          <use href="#sheet" x="84" y="-12"/>
+          <use href="#sheet" x="42" y="-6"/>
+          <use href="#sheet"/>
+        </g>
+      </defs>
+      <use href="#triplet" x="80" y="385"/>
+      <use href="#triplet" x="350" y="334"/>
+      <use href="#triplet" x="620" y="283"/>
+      <use href="#triplet" x="890" y="232"/>
+    </svg>
+    <p class="caption">12 layers · 97,573,632 parameters</p>
+  </template>
+
+  <!-- The model-card edition embeds this compact emblem directly. -->
+  <template id="emblem">
     <svg class="stack" viewBox="0 0 456 490" aria-label="Four blocks of three decoder layers">
       <defs>
         <g id="layer" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
@@ -114,15 +149,19 @@
       const { charts } = await (await fetch('losses.json')).json();
       const { points } = charts.find(chart => chart.id === 'pretrain');
       const updates = points.at(-1)[0];
-      const y = loss => 80 + (2.7 - loss) * 900;
-      const coords = points.map(([step, loss]) => [50 + 412 * step / updates, y(loss)]);
-      document.querySelector('.observations').innerHTML = `
-        ${[2.7, 2.6, 2.5, 2.4].map(tick => `
-          <path stroke="#c4c9c8" stroke-width="1.5" d="M50 ${y(tick)}H462"/>
-          <text x="34" y="${y(tick)}" dy=".35em" text-anchor="end">${tick}</text>`).join('')}
-        <polyline fill="none" stroke="currentColor" stroke-width="4.5" points="${coords.join(' ')}"/>
-        ${coords.map(([x, y], i) => `<circle fill="currentColor" cx="${x}" cy="${y}" r="${i === coords.length - 1 ? 9 : 6}"/>`).join('')}`;
-      document.querySelector('.updates').textContent = `${updates.toLocaleString('en-US')} updates`;
+      const coords = points.map(([step, loss]) => [92 + 1016 * step / updates, 145 + (2.71 - loss) * 1000]);
+      document.querySelector('.diagram').innerHTML = `
+        <g stroke="currentColor" stroke-width="2" opacity=".35">
+          ${coords.map(([x, y]) => `<path d="M${x} ${y}V485"/>`).join('')}
+        </g>
+        <polyline fill="none" stroke="currentColor" stroke-width="7" points="${coords.join(' ')}"/>
+        ${coords.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i === 0 || i === coords.length - 1 ? 15 : 10}"/>`).join('')}
+        <text x="79" y="119">${points[0][1].toFixed(3)}</text>
+        <text x="1121" y="410" text-anchor="end">${points.at(-1)[1].toFixed(3)}</text>`;
+      document.querySelector('.updates').textContent = updates.toLocaleString('en-US');
+    } else if (card === 'model-card') {
+      document.querySelector('.heads').innerHTML = Array.from({ length: 12 }, (_, i) =>
+        `<circle cx="${21 + 34 * (i % 4)}" cy="${29 + 34 * Math.floor(i / 4)}" r="10"/>`).join('');
     }
     await document.fonts.ready;
     document.body.dataset.ready = '';

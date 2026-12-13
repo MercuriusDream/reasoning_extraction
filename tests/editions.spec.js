@@ -1,13 +1,13 @@
 import { test, expect } from '@playwright/test';
 
-for (const [slug, title, size] of [['deep-dive', 'Deep dive', 11], ['model-card', 'Model card', 9]]) {
+for (const [slug, title, size] of [['deep-dive', 'Deep dive', 11], ['system-card', 'System card', 9], ['model-card', 'Model card', 9]]) {
   for (const width of [320, 390, 768, 1440]) {
     test(`${title} keeps tables and links readable at ${width}px`, async ({ browser, baseURL }) => {
       const page = await browser.newPage({ baseURL, javaScriptEnabled: false, colorScheme: width === 320 ? 'dark' : 'light',
         reducedMotion: 'reduce', viewport: { width, height: 860 } });
       await page.goto(`/${slug}/`);
       await expect(page.locator('h1')).toHaveText(title);
-      await expect(page.locator('.editions [aria-current]')).toHaveText(title);
+      await expect(page.locator('.editions [aria-current]')).toHaveText(slug === 'model-card' ? 'System card' : title);
       await expect(page.locator('.cover a[href$=".pdf"]')).toHaveAttribute('href', `/${slug}.pdf`);
       await expect(page.locator('.book section')).toHaveCount(size);
       await expect(page.locator('.book .contents a')).toHaveCount(size + 1);
@@ -15,6 +15,8 @@ for (const [slug, title, size] of [['deep-dive', 'Deep dive', 11], ['model-card'
       if (slug === 'model-card') {
         await expect(page.locator('pre')).toContainText('AutoModelForCausalLM');
         await expect(page.locator('.wide td:not([data-field])')).toHaveCount(0);
+      } else if (slug === 'system-card') {
+        await expect(page.locator('.profiles section:visible')).toHaveCount(5);
       } else {
         await expect(page.locator('.book table caption')).toHaveCount(size);
         await expect(page.locator('.panel button').first()).toBeHidden();
@@ -60,7 +62,7 @@ test('moving between editions preserves native navigation and history', async ({
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto('/');
-  for (const slug of ['deep-dive', 'model-card']) {
+  for (const slug of ['deep-dive', 'system-card']) {
     await page.locator(`.editions a[href="/${slug}/"]`).click();
     await expect(page.locator('.editions [aria-current]')).toHaveAttribute('href', `/${slug}/`);
     await expect(page.locator('.book h1')).toBeVisible();

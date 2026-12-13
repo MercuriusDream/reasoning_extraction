@@ -1,0 +1,74 @@
+/* Unlike the web edition's optional face, wait for the local font before printing. */
+@font-face {
+  font-family: 'Zalando Sans';
+  font-weight: 400 600;
+  src: url('/fonts/zalando-sans-latin.woff2') format('woff2');
+}
+
+/* Keep the publication type and rules, but let the text flow between running heads. */
+@page {
+  size: A4;
+  margin: 23mm 21mm 22mm;
+  font: 400 10.5pt 'Zalando Sans', sans-serif;
+  @top-left {
+    content: 'Your Thoughts in AI'; width: 50%; margin-bottom: 6mm;
+    border-bottom: 1pt solid var(--accent); color: var(--ink); font-weight: 500;
+  }
+  @top-right {
+    content: 'Foundation'; width: 50%; margin-bottom: 6mm;
+    border-bottom: 1pt solid var(--accent); color: var(--accent);
+  }
+  @bottom-left {
+    content: 'extraction.mercuriusdream.com'; width: 50%; margin-top: 6mm;
+    border-top: .7pt solid var(--hover); color: var(--muted);
+  }
+  @bottom-right {
+    content: counter(page) ' / ' counter(pages); width: 50%; margin-top: 6mm;
+    border-top: .7pt solid var(--hover); color: var(--accent);
+  }
+}
+@page :first {
+  @top-left { content: ''; border-width: 2pt; }
+  @top-right { content: ''; border-width: 2pt; }
+}
+
+body { width: 168mm; font-synthesis: style; widows: 3; orphans: 3; }
+#contents { height: 250mm; display: flex; flex-direction: column; }
+#contents .book-title { margin: 0; }
+h1 { font-size: 49pt; letter-spacing: -.05em; color: var(--accent); }
+h1 span { display: block; margin-bottom: 2mm; font-size: 16pt; letter-spacing: -.01em; color: var(--ink); }
+#contents .emblem { width: 35mm; }
+#contents .byline { font-size: 10.5pt; margin: 3mm 0 9mm; }
+.index-label, .chapter-label { display: flex; justify-content: space-between; align-items: baseline; color: var(--accent); font-size: 10.5pt; }
+.index-label { border-bottom: 1pt solid; padding-bottom: 2mm; }
+.index-label span:first-child { font-weight: 500; font-size: 14pt; }
+#contents ol { list-style: none; display: flex; flex-direction: column; flex: auto; }
+#contents li {
+  flex: 1 0 auto; display: grid; grid-template-columns: 11mm 1fr 22mm; align-items: center;
+  padding-block: 1mm; border-bottom: .6pt solid var(--hover); line-height: 1.25;
+}
+#contents li span { font-size: 10.5pt; font-variant-numeric: tabular-nums; color: var(--accent); }
+#contents li span:last-child { text-align: right; color: var(--muted); }
+#contents li a { color: var(--ink); font-size: 11.5pt; }
+#contents.compact li { padding-block: .5mm; }
+#contents.compact li a, .editions-online { font-size: 10.5pt; }
+.editions-online { color: var(--muted); margin-top: 6mm; }
+
+article, #references { break-before: page; }
+article.long { font-size: 11.75pt; line-height: 1.52; }
+.chapter-label { margin-bottom: 3mm; font-variant-numeric: tabular-nums; }
+.chapter-label a { color: var(--muted); }
+/* Preserve spaces at line breaks in Chrome's PDF bookmarks. */
+h1, h2, h3 { white-space: break-spaces; text-wrap: balance; break-after: avoid; break-inside: avoid; }
+h3 { color: var(--accent); }
+article :is(ul, ol) { margin: .72em 0; padding-left: 1.5em; }
+article li + li { margin-top: .3em; }
+article li::marker { color: var(--accent); }
+code { font-size: 10.5pt; }
+article > p:last-child {
+  break-inside: avoid; break-before: avoid; margin-top: 5mm; padding-top: 3mm;
+  border-top: .7pt solid var(--hover); color: var(--muted); font-size: 10.5pt;
+}
+#references { margin: 0 0 5mm; }
+.refs { max-width: none; font-size: 11pt; line-height: 1.45; }
+.refs > li { break-inside: avoid; padding-block: 3mm; border-bottom: .6pt solid var(--hover); }

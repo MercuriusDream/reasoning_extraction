@@ -20,7 +20,7 @@
   <meta property="og:title" content="Your Thoughts in AI: Model card">
   <meta property="og:description" content="Five checkpoints of an English decoder with 97,573,632 parameters. I use these weights to study how a change in the question affects which sentence the model quotes.">
   <meta property="og:url" content="https://extraction.mercuriusdream.com/model-card/">
-  <meta property="og:image" content="https://extraction.mercuriusdream.com/model-card/og.png?v=3">
+  <meta property="og:image" content="https://extraction.mercuriusdream.com/model-card/social-04.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="2400">
   <meta property="og:image:height" content="1260">
@@ -29,7 +29,7 @@
   <meta name="twitter:creator" content="@mercuriusdream">
   <meta name="twitter:title" content="Your Thoughts in AI: Model card">
   <meta name="twitter:description" content="Five checkpoints of an English decoder with 97,573,632 parameters. I use these weights to study how a change in the question affects which sentence the model quotes.">
-  <meta name="twitter:image" content="https://extraction.mercuriusdream.com/model-card/og.png?v=3">
+  <meta name="twitter:image" content="https://extraction.mercuriusdream.com/model-card/social-04.png">
   <meta name="twitter:image:alt" content="Your Thoughts in AI — Model card. Four burnt-orange stacks of three layers depict the 97,573,632-parameter decoder.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preload" href="/fonts/zalando-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -44,7 +44,7 @@
       <nav class="editions" aria-label="Research pages">
         <a href="/">Overview</a>
         <a href="/deep-dive/">Deep dive</a>
-        <a href="/model-card/" aria-current="page">Model card</a>
+        <a href="/system-card/" aria-current="location">System card</a>
       </nav>
     </header>
 
@@ -74,6 +74,8 @@
     <p class="byline">mercuriusdream · 13 December 2026</p>
     <div class="resources">
       <a href="/model-card.pdf">Model card (PDF)</a>
+      <a href="/deep-dive/#foundation">Foundation</a>
+      <a href="https://huggingface.co/MercuriusDream/reasoning_extraction#run-locally">Run on CPU</a>
       <a href="/references.bib">BibTeX</a>
       <a href="https://huggingface.co/MercuriusDream/reasoning_extraction"><img src="/huggingface.svg" alt="" width="95" height="88">Weights</a>
     </div>
@@ -236,7 +238,7 @@ print(tok.decode(generated, skip_special_tokens=True).strip())
 <tr><td data-field="Revision"><span><code>unpinned-rep1</code></span></td><td align="right" data-field="Correct pairs / 2,048"><span>645</span></td><td align="right" data-field="Language KL"><span>0.1927</span></td><td align="right" data-field="Summary KL"><span>0.2436</span></td><td align="right" data-field="Eligible"><span>No</span></td></tr>
 </tbody>
 </table>
-<p>I selected <code>main</code> at step 1,500. Step 2,000 solved 565 pairs, but its language KL reached 0.1596. I fixed the choice before running the sealed test once. This explains why <code>main</code> remains the primary revision even though two other checkpoints scored higher on that test. <a href="https://extraction.mercuriusdream.com/#quotation">Selection curves</a> · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/selection.json">Selection record</a></p>
+<p>I selected <code>main</code> at step 1,500. Step 2,000 solved 565 pairs, but its language KL reached 0.1596. I fixed the choice before running the sealed test once. This explains why <code>main</code> remains the primary revision even though two other released checkpoints scored higher on that test. <a href="https://extraction.mercuriusdream.com/#quotation">Selection curves</a> · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/selection.json">Selection record</a></p>
 <h3>Blind quotation test</h3>
 <p>I wrote 48 fictional scenarios. Swapping the two facts and reversing sentence order produced 192 passages. Each passage appeared with four instruction formats: the plain <code>Evidence:</code> prefix, an instruction before the question, one after it and a structured request. The latter three make up the <strong>reworded</strong> subset.</p>
 <p><strong>Paired exact</strong> requires both questions about a passage to yield their respective complete sentences, including punctuation. I decoded each question independently and greedily, allowed 64 decisions including the stop token and trimmed only outer whitespace. A shorter quotation can contain the fact and still fail. The last column counts pairs where the model returned identical text for both questions.</p>
@@ -336,6 +338,7 @@ print(tok.decode(generated, skip_special_tokens=True).strip())
 <li>mercuriusdream. (2026). <a href="https://extraction.mercuriusdream.com/report.pdf">Your Thoughts in AI</a>. Independent technical report, 13 December. <a href="https://extraction.mercuriusdream.com/supplement.pdf">Methods and results</a> · <a href="https://extraction.mercuriusdream.com/references.bib">References and citation metadata</a>.</li>
 </ul>
 </section>
+
 <h2 id="references">References</h2>
       <ol class="refs" aria-labelledby="references">
         <li id="ref-1"><a class="n" href="/#cite-1" aria-label="Back to [1] in the text">[1]</a>

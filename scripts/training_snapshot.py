@@ -61,12 +61,16 @@ def snapshot(archive, evaluation, protocol):
     panels = {}
     groups = {}
     for branch, name in BRANCHES.items():
-        blind = (release['candidates'][name] if name else release['reference'])['blind']
+        checkpoint = release['candidates'][name] if name else release['reference']
+        blind = checkpoint['blind']
+        recognition = checkpoint['retention']['comparison']['grounding']
+        if recognition['top1_examples'] != 128:
+            raise ValueError('Unexpected retention panel')
         plain, varied = blind['by_format']['plain'], blind['reworded']
         if (plain['pairs'], varied['pairs'], blind['overall']['pairs']) != (192, 576, 768):
             raise ValueError('Unexpected quotation panel')
         panels[branch] = dict(plain=plain['paired'], reworded=varied['paired'], both_correct=blind['overall']['paired'],
-                              identical=blind['overall']['identical'])
+                              identical=blind['overall']['identical'], matches=round(128 * recognition['top1']))
         groups[branch] = {key: row['paired'] for key, row in blind['by_group'].items()}
         assert all(row['pairs'] == 256 for row in blind['by_group'].values())
         assert sum(groups[branch].values()) == panels[branch]['both_correct']

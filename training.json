@@ -432,31 +432,36 @@
         "plain": 0,
         "reworded": 0,
         "both_correct": 0,
-        "identical": 332
+        "identical": 332,
+        "matches": 128
       },
       "plain-control": {
         "plain": 37,
         "reworded": 0,
         "both_correct": 37,
-        "identical": 346
+        "identical": 346,
+        "matches": 128
       },
       "tight-kl": {
         "plain": 45,
         "reworded": 129,
         "both_correct": 174,
-        "identical": 419
+        "identical": 419,
+        "matches": 126
       },
       "main": {
         "plain": 42,
         "reworded": 120,
         "both_correct": 162,
-        "identical": 440
+        "identical": 440,
+        "matches": 125
       },
       "unpinned-rep1": {
         "plain": 68,
         "reworded": 196,
         "both_correct": 264,
-        "identical": 294
+        "identical": 294,
+        "matches": 118
       }
     },
     "pairs_per_group": 256,

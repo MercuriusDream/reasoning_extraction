@@ -1,14 +1,40 @@
 // Run with Bun. Both long reads are static, including all tables, charts and references.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { archive, notebook } from './foundation.mjs';
 const root = new URL('../', import.meta.url);
 const read = name => readFileSync(new URL(name, root), 'utf8');
-const home = read('index.html');
+const runs = JSON.parse(read('docs/history.json'));
+const esc = Bun.escapeHTML;
+function history(full) {
+  const labels = runs.map(row => row.id).join('|');
+  if (labels !== '001|002|003|004|005') throw Error('Expected all five Foundation runs');
+  const views = runs.map(({id, title, summary, paragraphs, stats}) => {
+    const scores = stats.map(([name, value]) => `<div><dt>${esc(name)}</dt><dd>${esc(value)}</dd></div>`).join('');
+    const detail = full ? paragraphs.map(text => `<p>${esc(text)}</p>`).join('\n') + notebook(id)
+      : `<p>${esc(summary)}</p>\n<a href="/deep-dive/#run-${id}">Read the ${id} experiment</a>`;
+    return `<div id="run-${id}" class="experiment">
+<h3>${id} · ${esc(title)}</h3>
+<dl>${scores}</dl>
+${detail}
+</div>`;
+  });
+  return `<div class="switcher history" data-options="${labels}" role="group" aria-label="Foundation experiments">\n${views.join('\n')}\n</div>`;
+}
+const original = read('index.html');
+const home = original.replace(/<!-- history:begin -->[\s\S]*?<!-- history:end -->/, () =>
+  `<!-- history:begin -->\n${history(false).replace(/^/gm, '        ')}\n        <!-- history:end -->`);
+if (!home.includes('id="run-005"')) throw Error('Missing history');
+if (home !== original) {
+  if (process.argv.includes('--check')) throw Error('Stale history on overview');
+  writeFileSync(new URL('index.html', root), home);
+}
 const site = 'https://extraction.mercuriusdream.com/';
 const hub = 'https://huggingface.co/MercuriusDream/reasoning_extraction';
 const between = (a, b) => home.slice(home.indexOf(a), home.indexOf(b, home.indexOf(a)));
 const refs = between('<h2 id="references"', '<p class="credit">').trimEnd().replaceAll('href="#cite-', 'href="/#cite-');
 const footer = home.slice(home.indexOf('<footer'));
 const panel = between('<figure class="panel"', '<!-- panel:end -->').trim();
+const tradeoff = between('<figure id="tradeoff"', '<!-- tradeoff:end -->').trim();
 const chapterSources = [
   ['Interview inventory|/corpus.json', 2, 5, 6],
   ['Allocation table|/supplement.pdf#page=1', 2, 3],
@@ -25,6 +51,10 @@ const chapterSources = [
 const label = i => String(i + 1).padStart(2, '0');
 // Use the same four decoder blocks and language trace as the social covers.
 function emblem(slug) {
+  if (slug === 'system-card') return `<svg class="emblem trace" viewBox="0 0 140 70" fill="currentColor" aria-hidden="true">
+    <path d="M36 48H132M68 48C86 48 87 15 110 15" fill="none" stroke="currentColor" stroke-width="3" pathLength="1"/>
+    <circle cx="7" cy="48" r="6"/><circle cx="36" cy="48" r="6"/><circle cx="68" cy="48" r="6"/>
+    <circle cx="110" cy="15" r="6"/><circle cx="132" cy="48" r="6"/></svg>`;
   if (slug === 'model-card') {
     return read('og.html').match(/<svg class="stack"[\s\S]*?<\/svg>/)[0]
       .replace('class="stack"', 'class="emblem stack" aria-hidden="true"');
@@ -39,6 +69,7 @@ function emblem(slug) {
 function dive() {
   const files = readdirSync(new URL('docs/chapters/', root)).filter(name => name.endsWith('.html')).sort();
   if (files.length !== chapterSources.length) throw Error('Check the chapter sources');
+  const extras = { path: history(true), fidelity: tradeoff, controls: panel };
   return files.map((file, i) => {
     const [, title, content] = read('docs/chapters/' + file).trim().match(/^<h2>(.*?)<\/h2>([\s\S]*)$/);
     const sources = chapterSources[i].map(source => {
@@ -46,7 +77,9 @@ function dive() {
       const [text, href] = source.split('|');
       return `<a href="${href}">${text}</a>`;
     });
-    return { id: file.slice(3, -5), title, body: content + `\n<p class="sources">Sources · ${sources.join(' · ')}</p>` + (i === 7 ? '\n' + panel : '') };
+    const id = file.slice(3, -5);
+    const body = [content, extras[id], `<p class="sources">Sources · ${sources.join(' · ')}</p>`].filter(Boolean).join('\n');
+    return { id, title, body };
   });
 }
 
@@ -76,6 +109,31 @@ function card() {
   });
 }
 
+function systemCard() {
+  const dir = 'docs/system/';
+  const files = readdirSync(new URL(dir, root)).filter(file => file.endsWith('.md')).sort();
+  if (files.length !== 9) throw Error('Expected nine system card sections');
+  const sections = files.map((file, i) => {
+    const source = read(dir + file).trim();
+    const [, title, md] = source.match(/^# ([^\n]+)\n\n([\s\S]+)/) || [];
+    if (!md || !file.startsWith(label(i) + '-') || !md.includes('*Records:')) throw Error(file);
+    const name = file.slice(3, -3);
+    const id = name.startsWith('00') ? 'foundation-' + name : name;
+    const article = md.replace(/^## /gm, '### ');
+    const html = Bun.markdown.html(article, { noHtml: true });
+    if (/<(?!\/?(?:p|em|strong|h3|code|br)\b)/i.test(html)) throw Error('Review markup: ' + file);
+    const more = id.startsWith('foundation-') ? `<a href="/deep-dive/#run-${name}">Inspect ${name} stages</a> · <a href="/stages.json">Stage data</a>`
+      : id === 'release' ? `<a href="${hub}#run-locally">Run on CPU</a><a href="https://huggingface.co/MercuriusDream/foundation005-native-gguf">Custom FP32 GGUF</a><a href="${hub}#how-to-cite-this-checkpoint">How to cite</a><a href="/system-card.md" download>Markdown</a>` : '';
+    return {id, title: esc(title), body: html + (more ? `<div class="system-links">${more}</div>` : ''),
+      text: `## ${title}\n\n${article}`};
+  });
+  const text = `# Your Thoughts in AI: System card\n\nmercuriusdream · 13 December 2026\n\n[Online](${site}system-card/) · [PDF](${site}system-card.pdf) · [Foundation](${site}deep-dive/#foundation) · [Stage data](${site}stages.json) · [005 model card](${site}model-card/) · [Weights](${hub})\n\n${sections.map(s => s.text).join('\n\n')}\n\n[References and sources](${site}system-card/#references) · [Original public interview release](https://institute.anthropic.com/your-thoughts-on-ai/download/)\n`;
+  if (process.argv.includes('--check')) {
+    if (read('system-card.md') !== text) throw Error('Stale system card');
+  } else writeFileSync(new URL('system-card.md', root), text);
+  return sections;
+}
+
 function build(slug, title, description, alt, sections) {
   const canonical = site + slug + '/';
   const name = 'Your Thoughts in AI: ' + title;
@@ -84,16 +142,18 @@ function build(slug, title, description, alt, sections) {
     .replaceAll('Your Thoughts in AI', name)
     .replace(/((?:name="description|property="og:description|name="twitter:description)" content=")[^"]+/g, `$1${description}`)
     .replace(/(image:alt" content=")[^"]+/g, `$1${alt}`)
-    .replaceAll(site + 'og.png', canonical + 'og.png').replaceAll(site + '"', canonical + '"')
+    .replaceAll(site + 'social-04.png', canonical + 'social-04.png').replaceAll(site + '"', canonical + '"')
     .replace('report.pdf', slug + '.pdf');
   const header = between('<body>', '    <main').replace('home-link', 'family-link')
-    .replace(' aria-current="page"', '').replace(`href="/${slug}/"`, `href="/${slug}/" aria-current="page"`);
+    .replace(' aria-current="page"', '').replace(`href="/${slug}/"`, `href="/${slug}/" aria-current="page"`)
+    .replace('href="/system-card/"', slug === 'model-card' ? 'href="/system-card/" aria-current="location"' : 'href="/system-card/"');
+  const system = slug === 'system-card';
   const index = sections.map(s => `<li><a href="#${s.id}">${s.title}</a></li>`).join('\n');
-  const content = sections.map(({id, title, body}, i) => `<section id="${id}">
+  const content = sections.map(({id, title, body}, i) => `${system && i === 2 ? '<div class="switcher profiles" role="group" aria-label="Foundation profiles" data-options="001|002|003|004|005">' : ''}<section id="${id}">
 <h2><span class="chapter-number" aria-hidden="true">${label(i)} / ${label(sections.length-1)}</span>${title}</h2>
 ${body.trim()}
-</section>`).join('\n\n');
-  const other = slug === 'deep-dive' ? '<a href="/model-card/">Model card</a>' : '<a href="/deep-dive/">Deep dive</a>';
+</section>${system && i === 6 ? '</div>' : ''}`).join('\n\n');
+  const other = slug === 'deep-dive' ? '<a href="/system-card/">System card</a>' : '<a href="/deep-dive/">Deep dive</a>';
   const html = `${head}</head>
 ${header}<main id="main" tabindex="-1">
 <div class="book">
@@ -104,6 +164,8 @@ ${header}<main id="main" tabindex="-1">
     <p class="byline">mercuriusdream · 13 December 2026</p>
     <div class="resources">
       <a href="/${slug}.pdf">${title} (PDF)</a>
+      ${slug === 'deep-dive' ? '<a href="#foundation">Foundation · 15 articles</a>' : '<a href="/deep-dive/#foundation">Foundation</a>'}
+${system ? '      <a href="/model-card/">005 model card</a><a href="https://huggingface.co/datasets/MercuriusDream/foundation-measurements">Dataset</a>' : slug === 'model-card' ? `      <a href="${hub}#run-locally">Run on CPU</a>` : ''}
       <a href="/references.bib">BibTeX</a>
       <a href="${hub}"><img src="/huggingface.svg" alt="" width="95" height="88">Weights</a>
     </div>
@@ -116,6 +178,7 @@ ${index}
     </ol></nav>
   </details>
 ${content}
+${slug === 'deep-dive' ? archive() : ''}
 ${refs}
   <p class="credit"><a href="/">Overview</a> · ${other} · <a href="/report.pdf">Report</a> · <a href="/supplement.pdf">Supplement</a> · <a href="/references.bib">BibTeX</a></p>
 </div>
@@ -130,6 +193,9 @@ ${footer}`;
 build('deep-dive', 'Deep dive',
   'My model matched 128 summaries to the right replies. When I asked it to copy a few words, it succeeded 66 times. I rephrased the request. It missed all 128.',
   'Your Thoughts in AI — Deep dive. A teal curve shows validation loss falling from 2.676 to 2.384 over 9,728 updates.', dive());
+build('system-card', 'System card',
+  'I trained five generations of a small language model. Here’s what each one saw, what I tested, where it failed and which weights you can use.',
+  'Your Thoughts in AI — System card. The 001 pilot stands alone. Training continued from 002 to 003, then branched to 004 and 005.', systemCard());
 build('model-card', 'Model card',
   'Five checkpoints of an English decoder with 97,573,632 parameters. I use these weights to study how a change in the question affects which sentence the model quotes.',
   'Your Thoughts in AI — Model card. Four burnt-orange stacks of three layers depict the 97,573,632-parameter decoder.', card());

@@ -153,7 +153,7 @@ On a separate development set, I tested the same 1,024 question pairs with plain
 | `main` | 560 | 0.1465 | 0.2253 | Yes |
 | `unpinned-rep1` | 645 | 0.1927 | 0.2436 | No |
 
-I selected `main` at step 1,500. Step 2,000 solved 565 pairs, but its language KL reached 0.1596. I fixed the choice before running the sealed test once. This explains why `main` remains the primary revision even though two other checkpoints scored higher on that test. [Selection curves](https://extraction.mercuriusdream.com/#quotation) · [Selection record](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/selection.json)
+I selected `main` at step 1,500. Step 2,000 solved 565 pairs, but its language KL reached 0.1596. I fixed the choice before running the sealed test once. This explains why `main` remains the primary revision even though two other released checkpoints scored higher on that test. [Selection curves](https://extraction.mercuriusdream.com/#quotation) · [Selection record](https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/selection.json)
 
 ### Blind quotation test
 

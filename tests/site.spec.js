@@ -46,7 +46,7 @@ test('forced colors retain readable heading and visible link focus', async ({ pa
   await page.keyboard.press('Tab');
   await expect(page.locator('.home-link')).toBeFocused();
   await expect(page.locator('.home-link')).not.toHaveCSS('outline-style', 'none');
-  for (const name of ['Overview', 'Deep dive', 'Model card', 'Weights', 'Source data', 'Research report (PDF)', 'Methods and results (PDF)', 'BibTeX', '[1] Study overview', '[2] Interview corpus']) {
+  for (const name of ['Overview', 'Deep dive', 'System card', 'Weights', 'Source data', '440 of 768 pairs', 'Research report (PDF)', 'Methods and results (PDF)', 'BibTeX', '[1] Study overview', '[2] Interview corpus']) {
     await page.keyboard.press('Tab');
     const link = page.getByRole('link', { name, exact: true }).first();
     await expect(link).toBeFocused();

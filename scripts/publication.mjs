@@ -30,6 +30,8 @@ async function compose({ kind, data, losses }) {
   const title = 'Your Thoughts in AI';
   const report = kind === 'report';
   document.title = report ? title : `${title}: Methods and Results`;
+  // Print every view, even when the web reader has selected a single panel.
+  document.querySelectorAll('.switcher > [hidden]').forEach(view => { view.hidden = false; });
   const html = selector => document.querySelector(selector).outerHTML;
   const table = (headers, rows) => `<table><thead><tr>${headers.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const number = n => n.toLocaleString('en-US');

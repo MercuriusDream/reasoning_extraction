@@ -46,6 +46,8 @@ test('filled buttons keep their size and the Hugging Face mark is visible before
   const model = page.locator('.weights-link');
   const data = page.getByRole('link', { name: 'Source data', exact: true });
   const before = await data.boundingBox();
+  const weightBox = await model.boundingBox();
+  expect([before.width, before.height]).toEqual([weightBox.width, weightBox.height]);
   for (const link of [model, data]) {
     await expect(link).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);

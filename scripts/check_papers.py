@@ -11,6 +11,8 @@ import pymupdf
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPERS = {
+    'foundation.pdf': (47, 'Your Thoughts in AI: Foundation', ['187,098', '71,985', '97,573,632', '50.7%', '412']),
+    'system-card.pdf': (11, 'Your Thoughts in AI: System Card', ['187,098', '50.7%', '21 original weight files', 'SHA256SUMS']),
     'report.pdf': (7, 'Your Thoughts in AI', ['143,773', '50,855,936', '412 of 768', '21.09%']),
     'supplement.pdf': (6, 'Your Thoughts in AI: Methods and Results', ['97,573,632', '14,869', '0.1465', '762', '1,879.18']),
     'deep-dive.pdf': (16, 'Your Thoughts in AI: Deep Dive', ['3,023,595', '72,384', '14.06', '28.39', '31.20']),
@@ -42,10 +44,10 @@ def check(name, metadata):
                     assert url.scheme == 'https' and url.hostname not in {'localhost', '127.0.0.1'}, link
                 else:
                     assert 0 <= link.get('page', -1) < count, link
-        if name in ('deep-dive.pdf', 'model-card.pdf'):
+        if name in ('deep-dive.pdf', 'model-card.pdf', 'system-card.pdf', 'foundation.pdf'):
             destinations = [link['page'] for link in doc[0].get_links() if 'page' in link]
             assert destinations == sorted(destinations) and destinations[-1] == count - 1
-            assert len(destinations) == (12 if name == 'deep-dive.pdf' else 10)
+            assert len(destinations) == {'deep-dive.pdf': 12, 'foundation.pdf': 16}.get(name, 10)
         print(f'{name}: {count} tagged pages, metadata, references, links and key results verified')
 
 
@@ -54,4 +56,6 @@ if __name__ == '__main__':
     parser.add_argument('--metadata', action='store_true')
     args = parser.parse_args()
     for filename in PAPERS:
-        check(filename, args.metadata)
+        with pymupdf.open(ROOT / filename) as source:
+            needs_author = source.metadata['author'] != 'mercuriusdream'
+        check(filename, args.metadata and needs_author)

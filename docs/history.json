@@ -1,0 +1,96 @@
+[
+  {
+    "id": "001",
+    "title": "The first CPU run",
+    "summary": "I trained a model with 97.6 million parameters from scratch on a CPU and found that its falling loss hid a sharp divide between questions and answers.",
+    "paragraphs": [
+      "The GPU was busy serving a chat, so I left it running and started the first experiment on an EPYC CPU. I ran 160 training steps, each with eight sequences of interview text. Its job was to predict the next token, often a word or a piece of one. The less likely it thought the actual token was, the higher the penalty. In just under nine minutes, that penalty on a fixed sample of 4,096 validation targets fell from 9.85 to 3.98 nats per token.",
+      "I wanted to know what the model had learned to predict. Across 154,880 tokens in complete test windows, the markers separating turns were easy, at 0.93 nats per token. Questions cost 3.10. Answers cost 6.12. I also tried teaching the model to write summaries, first with examples and then with pairs ranked by AI judges. When I tried a prompt about consent and confidentiality, the model repeated the same unsupported answer before and after preference training."
+    ],
+    "stats": [
+      ["Training targets", "327,680"],
+      ["Question loss", "3.10 nats/token"],
+      ["Answer loss", "6.12 nats/token"]
+    ],
+    "source": [
+      "STUDENT.md · Foundation-001 · EPYC and Did it work?",
+      "docs/model/architecture.md · Parameter count",
+      "docs/model/measurements.json · 001.pretrain"
+    ]
+  },
+  {
+    "id": "002",
+    "title": "Eight times the practice",
+    "summary": "I started over on the GPU with eight times the language practice, then chose the supervised model over its preference-trained successor for 003.",
+    "paragraphs": [
+      "When the R9700 was free, I went back to random weights. I kept the tokenizer, teacher summaries and test passages from 001, doubled the batch size and ran four times as many steps. The GPU finished the language training loop in 113 seconds. On the same 71,985 answer tokens, loss fell from 6.12 to 4.98 nats per token. I’d reused the test passages, so this was a development comparison. The hardware, batch size and schedule changed together.",
+      "I kept the summary and preference training budgets fixed. At step 11 of 16, the model shifted the odds toward the judges’ preferred summary on just four of 14 test pairs, relative to the frozen supervised model. Scoring again at higher precision gave me the same total. Six individual pairs had switched sides. I took the supervised checkpoint forward into 003."
+    ],
+    "stats": [
+      ["Training targets", "2,621,440"],
+      ["Answer loss", "4.98 nats/token"],
+      ["Improved margins", "4 / 14 pairs"]
+    ],
+    "source": [
+      "STUDENT.md · Foundation-002 on the R9700",
+      "docs/model/measurements.json · 002.pretrain and 002.dpo",
+      "docs/model/intro.md · Checkpoint lineage"
+    ]
+  },
+  {
+    "id": "003",
+    "title": "Matching answers, writing summaries",
+    "summary": "I continued from 002’s supervised weights and watched the model learn to match summaries to answers while its own writing still failed blind review.",
+    "paragraphs": [
+      "I gave the model another 8.4 million next-token predictions, then taught it to summarize. To see whether it paid attention to the answer, I held the question and a teacher’s summary fixed. I tried the real answer and three others of similar length, checking which made the summary most likely. The right answer came first in 35 of 64 cases at the start and 58 after supervised training.",
+      "Then I asked the model to write. I showed summaries from before and after preference training to the same AI reviewer in two sessions, reversing their order. Both sessions rejected both drafts in 62 of 64 cases. Sixteen pairs were identical. I tried a narrower task: rank two options and judge a proposed choice. On 2,048 prompts per task, my ranking model got both decisions right 96.1% of the time for quotation attribution and only 51.0% for rules."
+    ],
+    "stats": [
+      ["Answer ranked first", "58 / 64"],
+      ["Both drafts rejected", "62 / 64"],
+      ["Rule choice + verdict", "51.0%"]
+    ],
+    "source": [
+      "CONTINUATION.md · Answer matching and blind generation check",
+      "docs/model/results.md · What ranking actually changed",
+      "CONTINUATION.md:104 · Language targets"
+    ]
+  },
+  {
+    "id": "004",
+    "title": "Where the rule broke",
+    "summary": "I split the 003 ranking model’s rule task into five decisions and traced the failure to matching action words with the choices on screen.",
+    "paragraphs": [
+      "I reused the 2,048 test cards from 003. In each of 1,024 pairs, changing one fact reversed the correct action. I asked the model to check two claims, combine them with AND or OR, choose an action and judge a proposed choice. After supervised practice, it got both claims and the combined condition right on every test card. Yet it still picked the wrong action about half the time. I could finally test that step on its own.",
+      "I started two reinforcement learning runs from the same supervised weights, with the same 4,096 training cards in the same order. A parser aligned facts and standardized conditions for both. In one run it also renamed the actions X and Z, leaving four familiar prompts. I scored the choice and verdict together, averaging over both proposals. The ordinary verbs scored 50.3%. X and Z scored 100%. When I restored the verbs for that model, its score fell to 50.7%."
+    ],
+    "stats": [
+      ["Ordinary verbs", "50.3%"],
+      ["Fixed X and Z", "100%"],
+      ["Verbs restored", "50.7%"]
+    ],
+    "source": [
+      "RULES.md · Matched branches and parser behavior",
+      "docs/model/results.md · The action-name experiment"
+    ]
+  },
+  {
+    "id": "005",
+    "title": "Back to the language model",
+    "summary": "I returned to 003’s language weights, left the 004 rule specialist intact and tested whether practice copying evidence could help the model write usable summaries.",
+    "paragraphs": [
+      "I returned to 003’s language checkpoint. I gave it another 39.8 million language targets, then practice finding and copying text, writing summaries and learning from preferences. This time I set the bar for blind review in advance. To count as usable, a summary had to win approval from both AI judges when shown first and again when shown second.",
+      "On 96 short English interviews, one summary from supervised 003 passed, compared with 19 from preference-trained 005. That comparison spans the whole training sequence. Both judges had supplied supervision and no humans rated the drafts. I wanted a direct check, so I asked for 6 to 18 consecutive words and nothing else, preserving case, punctuation and spacing. On 128 answers I got 66 exact excerpts. I reworded the request and got zero."
+    ],
+    "stats": [
+      ["003 summaries usable", "1 / 96"],
+      ["005 summaries usable", "19 / 96"],
+      ["Copies before / after", "66 / 0 of 128"]
+    ],
+    "source": [
+      "FOUNDATION-005.md · Ancestry, blind review and writing panel",
+      "docs/model/edition005/research.md · Literal evidence",
+      "docs/model/measurements005.json · Stages, blind review and DPO comparisons"
+    ]
+  }
+]

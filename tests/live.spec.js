@@ -5,6 +5,7 @@ const publications = [
   ['/', '/report.pdf'],
   ['/deep-dive/', '/deep-dive.pdf'],
   ['/model-card/', '/model-card.pdf'],
+  ['/system-card/', '/system-card.pdf'],
 ];
 
 test('live two-way sibling morph connects the main page and extraction', async ({ page }) => {
@@ -47,7 +48,7 @@ for (const [path, pdf] of publications) {
     await expect(page.locator('[property="og:url"]')).toHaveAttribute('content', url);
     await expect(page.locator('[name="citation_pdf_url"]')).toHaveAttribute('content', origin + pdf);
     for (const selector of ['[property="og:image"]', '[name="twitter:image"]']) {
-      await expect(page.locator(selector)).toHaveAttribute('content', `${url}og.png?v=3`);
+      await expect(page.locator(selector)).toHaveAttribute('content', `${url}social-04.png`);
     }
     await expect(page.locator('blockquote, q, iframe, textarea, [data-transcript], [data-excerpt]')).toHaveCount(0);
     const refs = page.locator('.refs > li');
@@ -68,15 +69,15 @@ for (const [path, pdf] of publications) {
 test('live assets and machine-readable evidence support cross-origin fetches', async ({ page }) => {
   await page.goto('https://mercuriusdream.com/');
   const paths = [
-    ...publications.flatMap(([path, pdf]) => [path, `${path}og.png?v=3`, pdf]),
+    ...publications.flatMap(([path, pdf]) => [path, `${path}social-04.png`, pdf]),
     '/styles.css', '/site.js', '/veil.js', '/llms.txt', '/compute.json', '/corpus.json', '/losses.json',
-    '/training.json', '/huggingface.svg', '/supplement.pdf', '/references.bib',
+    '/training.json', '/stages.json', '/foundation.pdf', '/foundation.md', '/system-card.md', '/huggingface.svg', '/supplement.pdf', '/references.bib',
   ];
   const fetched = await page.evaluate(({ origin, paths }) => Promise.all(paths.map(async path => {
     const response = await fetch(origin + path);
     const body = await response.arrayBuffer();
     const result = { path, status: response.status, type: response.type, bytes: body.byteLength };
-    if (path.endsWith('og.png?v=3')) {
+    if (path.endsWith('social-04.png')) {
       const image = await createImageBitmap(new Blob([body], { type: 'image/png' }));
       result.dimensions = [image.width, image.height];
       image.close();
@@ -89,8 +90,8 @@ test('live assets and machine-readable evidence support cross-origin fetches', a
     expect(result.status, result.path).toBe(200);
     expect(result.type, result.path).toBe('cors');
     expect(result.bytes, result.path).toBeGreaterThan(100);
-    if (result.path.endsWith('og.png?v=3')) expect(result.dimensions, result.path).toEqual([2400, 1260]);
+    if (result.path.endsWith('social-04.png')) expect(result.dimensions, result.path).toEqual([2400, 1260]);
     if (result.path.endsWith('.pdf')) expect(result.signature, result.path).toBe('%PDF-');
-    if (result.path.endsWith('.bib')) expect(result.entries, result.path).toBe(13);
+    if (result.path.endsWith('.bib')) expect(result.entries, result.path).toBe(16);
   }
 });

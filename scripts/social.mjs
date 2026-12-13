@@ -1,5 +1,6 @@
-// Regenerate all three social cards with `node scripts/social.mjs`. No server required.
+// Regenerate all four social cards with `node scripts/social.mjs`. No server required.
 import { chromium } from 'playwright';
+import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -14,14 +15,17 @@ try {
     const { pathname } = new URL(route.request().url());
     return assets.has(pathname) ? route.fulfill({ path: root + pathname.slice(1) }) : route.abort();
   });
-  for (const card of ['home', 'deep-dive', 'model-card']) {
+  for (const card of ['home', 'deep-dive', 'system-card', 'model-card']) {
     await page.goto(`http://localhost/og.html?card=${card}`);
     await page.locator('body[data-ready]').waitFor();
     const fontsLoaded = await page.evaluate(() => [...document.fonts].every(face => face.status === 'loaded'));
     if (!fontsLoaded) throw new Error(`${card}: missing local font`);
-    const path = root + (card === 'home' ? 'og.png' : `${card}/og.png`);
-    await page.screenshot({ path });
-    console.log(path);
+    const directory = root + (card === 'home' ? '' : `${card}/`);
+    const png = await page.screenshot({ type: 'png' });
+    for (const name of ['og.png', 'social-04.png']) {
+      await writeFile(directory + name, png);
+      console.log(directory + name);
+    }
   }
 } finally {
   await browser.close();

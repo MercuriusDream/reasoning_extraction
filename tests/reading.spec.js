@@ -152,7 +152,11 @@ test('scrolling leaves the intro running, expands each plot and edits the weight
     const scale = value => value === 'none' ? 1 : Number(value.slice(7).split(',')[0]);
     expect(scale(entering)).toBeLessThan(.98);
     expect(scale(full)).toBeGreaterThan(.995);
-    expect(await plot.evaluate(node => node.getBoundingClientRect().width)).toBeGreaterThan(800);
+    const width = await plot.evaluate(node => node.getBoundingClientRect().width);
+    if (await plot.evaluate(node => !!node.closest('#losses'))) {
+      expect(width).toBeGreaterThan(400);
+      expect(width).toBeLessThan(500);
+    } else expect(width).toBeGreaterThan(800);
   }
   await expect(page.locator('.reel')).toHaveCount(0, { timeout: 6000 });
   const heading = page.locator('#weights h2');

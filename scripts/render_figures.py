@@ -28,6 +28,20 @@ def bars(key, title, rows, ceiling, caption):
     return '\n'.join(lines)
 
 
+def countries(corpus):
+    names = {'US': 'United States', 'JP': 'Japan', 'BR': 'Brazil', 'IN': 'India', 'DE': 'Germany',
+             'FR': 'France', 'KR': 'South Korea', 'IT': 'Italy', 'MX': 'Mexico', 'GB': 'United Kingdom'}
+    data = corpus['countries']
+    counts = data['top']
+    if sum(counts.values()) + data['other_codes_total'] + data['missing'] != corpus['release']['interviews']:
+        raise ValueError('Country counts do not cover the public release')
+    return bars('countries', 'Interviews by country',
+                [(names[k], n, f'{n:,}') for k, n in counts.items()], max(counts.values()),
+                f'The ten largest counts in the public release. The other {data["distinct_codes"]-len(counts)} '
+                f'country codes cover {data["other_codes_total"]:,} interviews. Another {data["missing"]} have no country code. '
+                'These counts describe who shared an interview, not national opinion. <a href="/corpus.json">Country counts</a>')
+
+
 def languages(corpus):
     data = corpus['languages']
     counts = data['top']
@@ -70,6 +84,32 @@ def panel(blind):
     return '\n'.join(lines)
 
 
+def tradeoff(blind):
+    """Two distinct tasks; each observation is one released checkpoint."""
+    lines = ['<figure id="tradeoff" aria-labelledby="tradeoff-title">',
+             '  <h3 id="tradeoff-title">Recognizing a reply and choosing a quotation</h3>',
+             '  <div class="y-label">Matched replies out of 128</div>',
+             '  <div class="plane">']
+    for value in range(116, 129, 3):
+        lines.append(f'    <span class="y-tick" aria-hidden="true" style="bottom:{(value-116)/12:.0%}">{value}</span>')
+    for value in range(0, 301, 75):
+        lines.append(f'    <span class="x-tick" aria-hidden="true" style="left:{value/300:.0%}">{value}</span>')
+    for branch, row in blind['released'].items():
+        x, y = row['both_correct'], row['matches']
+        if not (0 <= x <= 300 and 116 <= y <= 128):
+            raise ValueError(f'Outside plot: {branch}')
+        text = f'{branch}: {y}/128 matched replies · {x}/768 correct pairs'
+        lines.append(f'    <span class="observation {branch}" style="left:{x/300:.4%};bottom:{(y-116)/12:.4%}" '
+                     f'tabindex="0" role="img" aria-label="{text}"><span>{branch}</span></span>')
+    main = blind['released']['main']
+    lines += ['  </div>', '  <div class="x-label">Correct quotation pairs out of 768</div>',
+              f'  <div class="reading" aria-live="polite">main: {main["matches"]}/128 matched replies · {main["both_correct"]}/768 correct pairs</div>',
+              '  <figcaption>Each point is a checkpoint. I tested matching on interview replies and quotation on fictional passages. '
+              '<code>base</code> matched every reply and solved zero quotation pairs. <code>unpinned-rep1</code> solved the most pairs '
+              'and missed ten matches. The vertical axis starts at 116 to show the differences.</figcaption>', '</figure>']
+    return '\n'.join(lines)
+
+
 def training_figures(data):
     runs = data['language']['runs']
     stages = data['foundation_005']['stages']
@@ -81,6 +121,7 @@ def training_figures(data):
     blind = data['blind']
     return {
         'panel': panel(blind),
+        'tradeoff': tradeoff(blind),
         'exposure': bars('exposure', 'Next-token targets per language run',
                          [(key, row['targets'], f'{row["targets"]:,}') for key, row in runs.items()],
                          max(row['targets'] for row in runs.values()),
@@ -171,6 +212,7 @@ def development(runs):
 def render(text, root):
     figures = {
         'languages': languages(json.loads((root / 'corpus.json').read_text())),
+        'countries': countries(json.loads((root / 'corpus.json').read_text())),
         **training_figures(json.loads((root / 'training.json').read_text())),
     }
     for key, figure in figures.items():

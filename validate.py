@@ -17,13 +17,13 @@ ROOT = Path(__file__).resolve().parent
 HOST = 'extraction.mercuriusdream.com'
 ORIGIN = f'https://{HOST}/'
 TITLE = 'Your Thoughts in AI'
-PAGES = {'': 'report.pdf', 'deep-dive/': 'deep-dive.pdf', 'model-card/': 'model-card.pdf'}
+PAGES = {'': 'report.pdf', 'deep-dive/': 'deep-dive.pdf', 'model-card/': 'model-card.pdf', 'system-card/': 'system-card.pdf'}
 SCRIPTS = ('site.js', 'veil.js')
 PUBLIC = (
     'CNAME', 'LICENSE', 'favicon.svg', 'huggingface.svg', 'losses.json', 'corpus.json',
     'robots.txt', 'sitemap.xml', 'llms.txt', 'compute.json', 'training.json', 'styles.css', *SCRIPTS,
-    *(directory + name for directory in PAGES for name in ('index.html', 'og.png')),
-    *PAGES.values(), 'supplement.pdf', 'references.bib',
+    *(directory + name for directory in PAGES for name in ('index.html', 'og.png', 'social-04.png')),
+    *PAGES.values(), 'supplement.pdf', 'references.bib', 'foundation.md', 'foundation.pdf', 'stages.json', 'system-card.md',
     'fonts/zalando-sans-latin.woff2', 'fonts/zen-kaku-gothic-new-kirigumo.woff2',
     'fonts/OFL-ZalandoSans.txt', 'fonts/OFL-ZenKakuGothicNew.txt',
 )
@@ -159,12 +159,13 @@ def validate_page(root, directory):
     check_aggregate_text(''.join(page.text), name, ''.join(page.prose))
     require(page.canonicals == [canonical] and page.meta.get('og:url') == canonical,
             f'incorrect canonical or og:url in {name}')
-    require(page.meta.get('og:image') == canonical + 'og.png?v=3', f'incorrect og:image in {name}')
+    require(page.meta.get('og:image') == canonical + 'social-04.png', f'incorrect og:image in {name}')
     for field in ('title', 'description', 'image', 'image:alt'):
         require(page.meta.get('og:' + field) and page.meta.get('twitter:' + field) == page.meta['og:' + field],
                 f'inconsistent social metadata in {name}: {field}')
     require(page.meta.get('citation_pdf_url') == ORIGIN + PAGES[directory], f'incorrect citation_pdf_url in {name}')
-    image = (root / directory / 'og.png').read_bytes()
+    image = (root / directory / 'social-04.png').read_bytes()
+    require(image == (root / directory / 'og.png').read_bytes(), f'stale OG fallback in {name}')
     require(image.startswith(b'\x89PNG\r\n\x1a\n') and len(image) > 24 and
             struct.unpack('>II', image[16:24]) == (2400, 1260), f'expected a 2400x1260 PNG: {directory}og.png')
     require([page.meta.get('og:image:' + key) for key in ('width', 'height')] == ['2400', '1260'],
@@ -204,13 +205,13 @@ def validate_links(pages):
 
 
 def validate_assets(root):
-    for pdf in (*PAGES.values(), 'supplement.pdf'):
+    for pdf in (*PAGES.values(), 'supplement.pdf', 'foundation.pdf'):
         raw = (root / pdf).read_bytes()
         require(raw.startswith(b'%PDF-') and raw.rstrip().endswith(b'%%EOF') and b'/StructTreeRoot' in raw,
                 f'expected a complete tagged document: {pdf}')
     bib = (root / 'references.bib').read_text()
     keys = re.findall(r'^@\w+\{([^,]+),', bib, re.M)
-    require(len(keys) == len(set(keys)) == 13, 'expected 13 distinct bibliography entries')
+    require(len(keys) == len(set(keys)) == 16, 'expected 16 distinct bibliography entries')
     for directory, pdf in PAGES.items():
         require(ORIGIN + directory in bib and ORIGIN + pdf in bib, f'missing bibliography links for {pdf}')
     css = (root / 'styles.css').read_text(encoding='utf-8')
@@ -240,7 +241,19 @@ def validate(root):
             'incorrect robots.txt sitemap')
     locations = ET.parse(root / 'sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')
     require(sorted(loc.text or '' for loc in locations) == sorted(ORIGIN + directory for directory in PAGES),
-            'expected exactly the three canonical URLs in sitemap.xml')
+            'expected exactly the four canonical URLs in sitemap.xml')
+    archive = (root / 'foundation.md').read_text(encoding='utf-8')
+    check_aggregate_text(archive, 'foundation.md')
+    require(len(re.findall(r'^## [0-9]{2} · ', archive, re.M)) == 15 and len(archive.split()) > 8500,
+            'incomplete Foundation archive')
+    stages = read_aggregate(root, 'stages.json')['series']
+    require(len(stages) == 21 and sum(len(row['validation']) for row in stages.values()) == 238,
+            'incomplete historical stage data')
+    for key, row in stages.items():
+        points = row['validation']
+        require(min(points, key=lambda point: point[1])[0] == row['best_step']
+                and points[-1][0] == row['steps'] and re.fullmatch(r'[0-9a-f]{64}', row['selected_weights_sha256']),
+                f'wrong stage metadata for {key}')
     corpus = read_aggregate(root, 'corpus.json')
     require(corpus['release']['interviews'] == 187098 and corpus['release']['languages'] == 82,
             'incorrect public corpus totals')
@@ -261,6 +274,11 @@ def validate(root):
     require(corpus['languages']['distinct_codes'] == 82
             and sum(corpus['languages']['top'].values()) + corpus['languages']['other_codes_total'] == 187098,
             'incorrect language counts')
+    countries = corpus['countries']
+    require(countries['distinct_codes'] == 154 and countries['missing'] == 7
+            and len(countries['top']) == 10 and sum(countries['top'].values())
+            + countries['other_codes_total'] + countries['missing'] == corpus['release']['interviews'],
+            'incorrect country counts')
     for count in list(corpus['languages']['top'].values())[:3]:
         require(f'{count:,}' in page_text, f'language count is missing from the page: {count:,}')
     for stage, loss in corpus['reply_test']['nats_per_reply_token'].items():
