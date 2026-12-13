@@ -1,0 +1,98 @@
+[
+  {
+    "questions": ["What color glaze did the potter use?", "What kind of storm did the satellite track?"],
+    "sentences": ["The potter brushed blue glaze onto a shallow bowl.", "The satellite tracked a tropical storm across the ocean."]
+  },
+  {
+    "questions": ["Where did the accordion player perform?", "Where did the new fern grow?"],
+    "sentences": ["An accordion player performed beside the ticket booth.", "A new fern grew between two mossy rocks."]
+  },
+  {
+    "questions": ["How many bicycles did the ferry carry?", "How many spelling errors did the proofreader find?"],
+    "sentences": ["The ferry carried twelve bicycles across the bay.", "The proofreader found three spelling errors in the index."]
+  },
+  {
+    "questions": ["What kind of rock contained the shell fossil?", "Which spice did the baker add to the dough?"],
+    "sentences": ["A slab of limestone contained a tiny shell fossil.", "The baker added ground cardamom to the dough."]
+  },
+  {
+    "questions": ["Which chess piece did the knight capture?", "What powered the mill turbine?"],
+    "sentences": ["The knight captured a rook on the next move.", "Water from a mountain stream powered the mill turbine."]
+  },
+  {
+    "questions": ["What fabric did the tailor use for the lining?", "What did the telescope reveal around the planet?"],
+    "sentences": ["The tailor used silk for the jacket lining.", "The telescope revealed two faint rings around the planet."]
+  },
+  {
+    "questions": ["Which tool did the locksmith use to smooth the key?", "Which flowers supplied nectar to the butterflies?"],
+    "sentences": ["The locksmith smoothed the key with a small file.", "The butterflies gathered nectar from purple asters."]
+  },
+  {
+    "questions": ["Why did the projector shut down?", "What did the retreating glacier leave behind?"],
+    "sentences": ["The projector shut down because its fan jammed.", "The retreating glacier left behind a deep lake."]
+  },
+  {
+    "questions": ["What did the upper drawer hold?", "What did the lower drawer hold?"],
+    "sentences": ["The upper drawer held a bundle of ribbons.", "The lower drawer held a bundle of cords."]
+  },
+  {
+    "questions": ["When did the express train depart?", "When did the local train depart?"],
+    "sentences": ["The express train departed ten minutes before noon.", "The local train departed ten minutes after noon."]
+  },
+  {
+    "questions": ["Which animal followed the duckling?", "Which animal followed the gosling?"],
+    "sentences": ["The gosling followed the duckling across the pond.", "The duckling followed the gosling across the pond."]
+  },
+  {
+    "questions": ["Which way did the red kite drift?", "Which way did the red balloon drift?"],
+    "sentences": ["The red kite drifted toward the hills.", "The red balloon drifted toward the sea."]
+  },
+  {
+    "questions": ["How many laps did the swimmer complete before the break?", "How many laps did the swimmer complete after the break?"],
+    "sentences": ["The swimmer completed eight laps before the break.", "The swimmer completed six laps after the break."]
+  },
+  {
+    "questions": ["What was printed on the front of the postcard?", "What was printed on the back of the postcard?"],
+    "sentences": ["A map was printed on the front of the postcard.", "A poem was printed on the back of the postcard."]
+  },
+  {
+    "questions": ["Which pedal raised the platform?", "Which pedal lowered the platform?"],
+    "sentences": ["Pressing the left pedal raised the platform.", "Pressing the right pedal lowered the platform."]
+  },
+  {
+    "questions": ["Which trees shaded the eastern courtyard?", "Which trees shaded the western courtyard?"],
+    "sentences": ["A row of elms shaded the eastern courtyard.", "A row of oaks shaded the western courtyard."]
+  },
+  {
+    "questions": ["Which route was blocked by debris from a tree?", "Which route was underwater after a downpour?"],
+    "sentences": ["A fallen branch obstructed the riverside cycle path.", "Heavy rain flooded the cycle path through the meadow."]
+  },
+  {
+    "questions": ["Where could visitors borrow something to stay dry?", "Where could visitors leave their belongings for safekeeping?"],
+    "sentences": ["The museum lent umbrellas at the reception desk.", "Lockers for bags and coats stood beside the stairs."]
+  },
+  {
+    "questions": ["Which ingredient made the soup less runny?", "Which ingredient gave the soup a sour taste?"],
+    "sentences": ["Mashed potatoes thickened the broth as it simmered.", "A splash of vinegar gave the broth a sharp tang."]
+  },
+  {
+    "questions": ["Which room was designed to reduce noise from outdoors?", "Which room was designed to let daylight in?"],
+    "sentences": ["The recording studio had thick walls to block street sounds.", "The painting studio had skylights to admit natural light."]
+  },
+  {
+    "questions": ["Which parcel needed to stay cold?", "Which parcel needed protection from rough handling?"],
+    "sentences": ["The cheese shipment required refrigeration throughout the journey.", "The fragile glassware shipment required gentle handling throughout transit."]
+  },
+  {
+    "questions": ["Which event was put off until a later date?", "Which event was called off altogether?"],
+    "sentences": ["The organizers postponed the puppet show until next week.", "The organizers canceled the juggling contest without rescheduling it."]
+  },
+  {
+    "questions": ["Which animal was storing food for later?", "Which animal was preparing a place to sleep?"],
+    "sentences": ["A squirrel buried acorns to eat during winter.", "A badger gathered dry grass to line its bed."]
+  },
+  {
+    "questions": ["What change made the text easier to read from afar?", "What change made it easier to take hold of each page?"],
+    "sentences": ["The printer enlarged the lettering for readers seated farther away.", "The binder added tabs so each sheet was easier to grip."]
+  }
+]

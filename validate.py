@@ -17,10 +17,10 @@ ROOT = Path(__file__).resolve().parent
 HOST = 'extraction.mercuriusdream.com'
 ORIGIN = f'https://{HOST}/'
 TITLE = 'Your Thoughts in AI'
-PAGES = {'': 'report.pdf', 'deep-dive/': 'deep-dive.pdf', 'model-card/': 'model-card.pdf', 'system-card/': 'system-card.pdf'}
+PAGES = {'': 'report.pdf', 'deep-dive/': 'deep-dive.pdf', 'model-card/': 'model-card.pdf', 'system-card/': 'system-card.pdf', 'paper/': 'paper.pdf'}
 SCRIPTS = ('site.js', 'veil.js')
 PUBLIC = (
-    'CNAME', 'LICENSE', 'favicon.svg', 'huggingface.svg', 'losses.json', 'corpus.json',
+    'paper.md', 'comparisons.json', 'precision.json', 'CNAME', 'LICENSE', 'favicon.svg', 'huggingface.svg', 'losses.json', 'corpus.json',
     'robots.txt', 'sitemap.xml', 'llms.txt', 'compute.json', 'training.json', 'styles.css', *SCRIPTS,
     *(directory + name for directory in PAGES for name in ('index.html', 'og.png', 'social-04.png')),
     *PAGES.values(), 'supplement.pdf', 'references.bib', 'foundation.md', 'foundation.pdf', 'stages.json', 'system-card.md',
@@ -170,8 +170,8 @@ def validate_page(root, directory):
             struct.unpack('>II', image[16:24]) == (2400, 1260), f'expected a 2400x1260 PNG: {directory}og.png')
     require([page.meta.get('og:image:' + key) for key in ('width', 'height')] == ['2400', '1260'],
             f'incorrect og:image dimensions in {name}')
-    require({key for key in page.anchors if re.fullmatch(r'ref-\d+', key)} == {f'ref-{n}' for n in range(1, 11)},
-            f'expected ten numbered references in {name}')
+    require({key for key in page.anchors if re.fullmatch(r'ref-\d+', key)} == {f'ref-{n}' for n in range(1, 17 if directory == 'paper/' else 11)},
+            f'check numbered references in {name}')
     require(page.targets <= page.ids, f'missing ARIA or label targets in {name}: {sorted(page.targets - page.ids)}')
     return page
 
@@ -211,7 +211,7 @@ def validate_assets(root):
                 f'expected a complete tagged document: {pdf}')
     bib = (root / 'references.bib').read_text()
     keys = re.findall(r'^@\w+\{([^,]+),', bib, re.M)
-    require(len(keys) == len(set(keys)) == 16, 'expected 16 distinct bibliography entries')
+    require(len(keys) == len(set(keys)) == 23, 'expected 23 distinct bibliography entries')
     for directory, pdf in PAGES.items():
         require(ORIGIN + directory in bib and ORIGIN + pdf in bib, f'missing bibliography links for {pdf}')
     css = (root / 'styles.css').read_text(encoding='utf-8')
@@ -241,7 +241,21 @@ def validate(root):
             'incorrect robots.txt sitemap')
     locations = ET.parse(root / 'sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')
     require(sorted(loc.text or '' for loc in locations) == sorted(ORIGIN + directory for directory in PAGES),
-            'expected exactly the four canonical URLs in sitemap.xml')
+            'expected the canonical URLs in sitemap.xml')
+    manuscript = (root / 'paper.md').read_text()
+    check_aggregate_text(manuscript, 'paper.md')
+    require(len(manuscript.split()) > 6000 and '<!--' not in manuscript, 'incomplete manuscript')
+    models = read_aggregate(root, 'comparisons.json')['models']
+    require([m['overall']['paired'] for m in models] == [0,37,174,162,264], 'changed paired counts')
+    measurements = read_aggregate(root, 'precision.json')['variants']
+    require(len(measurements) == 30 and len({v['sha256'] for v in measurements}) == 30, 'expected 30 weight identities')
+    for m in models:
+        scores = [v for v in measurements if v['branch'] == m['id']]
+        require([v['format'] for v in scores] == ['f32','f16','q8_0','fp8','q6_k','q4_0'], 'incomplete precision grid')
+        for v in scores:
+            require(v['exact_tokens'] == scores[0]['exact_tokens'] - v['lost'] + v['gained'] and
+                    0 <= 2*v['exact_pairs'] <= v['exact_tokens'] <= 96 and v['positions'] == 1342 and
+                    len(v['prefill_ms']) == 11, 'inconsistent open probes')
     archive = (root / 'foundation.md').read_text(encoding='utf-8')
     check_aggregate_text(archive, 'foundation.md')
     require(len(re.findall(r'^## [0-9]{2} · ', archive, re.M)) == 15 and len(archive.split()) > 8500,

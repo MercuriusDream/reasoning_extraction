@@ -1,0 +1,15 @@
+# Related work
+
+A model can copy a sentence perfectly and still answer the wrong question. I draw on work in extractive question answering to specify what the model must return, and on behavioral tests to specify when its choice should change.
+
+In [SQuAD: 100,000+ Questions for Machine Comprehension of Text](https://aclanthology.org/D16-1264/), Rajpurkar et al. (2016) define each answer as a span from the corresponding passage. I retain the requirement that the answer come from the passage, but I ask for a complete sentence. A shorter span can convey the requested fact while omitting the words that connect it to the question. I therefore score recovery of the fact separately from reproduction of the sentence.
+
+Jia and Liang (2017) hold the question and correct answer fixed while adding a distracting sentence in [Adversarial Examples for Evaluating Reading Comprehension Systems](https://aclanthology.org/D17-1215/). My primary test reverses that logic. I hold the passage fixed and change the question so that a different sentence becomes correct. Their test asks whether a model can resist distraction. Mine asks whether it can redirect its choice. A model that repeats the same sentence must miss at least one question.
+
+Gardner et al. (2020) propose making small, meaningful edits to existing test items in [Evaluating Models’ Local Decision Boundaries via Contrast Sets](https://aclanthology.org/2020.findings-emnlp.117/). I construct a contrast set by writing the two questions together instead. I count a pair as correct only if the model reproduces the requested sentence exactly and stops for each question.
+
+In [Beyond Accuracy: Behavioral Testing of NLP Models with CheckList](https://aclanthology.org/2020.acl-main.442/), Ribeiro et al. (2020) distinguish tests of invariance from tests that specify how a prediction should change. I use both. Reversing sentence order should preserve the quotation for a given question, even when the target moves. Changing the question should redirect the quotation without moving any sentence. I also exchange the facts between the two target sentences. For a fixed question, the model should then quote the same sentence frame with the newly assigned fact.
+
+Two distinctions limit what I infer from success. Gao et al. (2023) evaluate answer correctness and citation quality separately in [Enabling Large Language Models to Generate Text with Citations](https://aclanthology.org/2023.emnlp-main.398/). Here the quotation itself is the answer. I can verify its origin by matching text, but that check alone says nothing about its relevance.
+
+In [ERASER: A Benchmark to Evaluate Rationalized NLP Models](https://aclanthology.org/2020.acl-main.408/), DeYoung et al. (2020) distinguish agreement with human evidence annotations from the influence of that evidence on a prediction. I test whether the model selects the designated evidence for each question. Even a rule that counts shared words can switch sentences correctly, so a successful pair does not identify how the model chose the evidence.

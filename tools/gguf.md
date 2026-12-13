@@ -3,55 +3,109 @@ license: cc-by-4.0
 language: [en]
 inference: false
 base_model: MercuriusDream/reasoning_extraction
-tags: [foundation005, custom_code, pytorch]
+tags: [foundation005, custom_code, pytorch, quantized]
 ---
 
-# Foundation-005 · native GGUF
+# Foundation-005 · five checkpoints, six storage formats
 
-**Use the included Python runner. This is a custom `foundation005` GGUF, not a llama.cpp, Ollama or LM Studio model.** I use GGUF here to keep the original FP32 tensors and tokenizer in one file. It is not quantized and does not reduce memory use.
+**These weights need the native Python decoder. They do not load as ordinary Llama models in llama.cpp, Ollama or LM Studio.** The optional [LM Studio tool](#lm-studio) runs Python separately. I restored each variant to FP32 on CPU before evaluation. Smaller downloads do not reduce the size of the restored tensors.
 
-I trained a 97.6-million-parameter English decoder to quote an answer from a short passage. The file contains the [`main` checkpoint](https://huggingface.co/MercuriusDream/reasoning_extraction/tree/461e507af09b125753ac0db0867bc19de65f8cae). I verified every tensor and the tokenizer against the original. The custom graph uses 24 learned, token-dependent depth mixers. Replacing these with ordinary Llama residuals changes the computation.
+[Working paper](./paper.pdf) · [Interactive figures](https://extraction.mercuriusdream.com/paper/) · [Measurements](./precision.json) · [Probes](./probes.json) · [Source models](https://huggingface.co/MercuriusDream/reasoning_extraction) · [System card](https://extraction.mercuriusdream.com/system-card/)
+
+I trained this 97,573,632-parameter decoder to select evidence from short English passages. I released the five checkpoints below, all derived from Foundation-005. They have the same tokenizer and computation graph. On the original evaluation, `main` answered both questions correctly on 162 of 768 fictional pairs, compared with 412 for a word-overlap rule. None of the compressed copies has a new score on that sealed test.
 
 ## Run locally
 
-With Python 3.12 and the Hugging Face CLI installed, download the repository. Review `native_model.py`, `run.py` and the requirements before installing them in a fresh environment.
+Use Python 3.12 in a new environment and install the Hugging Face CLI. Pick **one** model. This example downloads the 56 MB Q4_0 version of `main`. Review the Python files and requirements before running them.
 
 ```sh
-hf download MercuriusDream/foundation005-native-gguf --local-dir foundation-gguf
-cd foundation-gguf
+hf download MercuriusDream/foundation005-native-gguf --local-dir foundation run.py native_model.py requirements.txt foundation005-main-q4_0.gguf
+cd foundation
 python -m pip install -r requirements.txt
-python run.py --model foundation005-main-f32.gguf
+python run.py --model foundation005-main-q4_0.gguf
 ```
 
-The default example uses a fictional passage. Try a question of your own:
+I got `Reviews still take most of Friday.` on the fictional example. Supply both inputs to try another:
 
 ```sh
-python run.py --model foundation005-main-f32.gguf --question "When does the library close?" --passage "The library opens at noon. It closes at six."
+python run.py --model foundation005-main-q4_0.gguf --question "When does the library close?" --passage "The library opens at noon. It closes at six."
 ```
 
-On my CPU the library example returned `It closes at six. It closes at six.` It picked the right sentence but repeated it, so the runner flagged the result as an inexact quotation. I got the same output from SafeTensors and GGUF.
+The model may repeat text, return the wrong sentence or invent a reply. I check whether the answer occurs verbatim, which does not check whether it answers the question. The built-in instruction and markers count toward the 192-token input limit. The runner reserves 64 steps for greedy generation including stop. Inference is offline after installation.
 
-After download and installation, inference runs on CPU without network access or Transformers. I reserve 64 of the 256 context tokens for generation. The model can return the wrong sentence or invent a reply. Check the source yourself. On 768 fictional pairs it answered both questions correctly in 162 cases; a word-overlap rule solved 412.
+## Choose a file
 
-## File format and provenance
+Names are `foundation005-<branch>-<format>.gguf` except for FP8. Replace `main` with `base`, `plain-control`, `tight-kl` or `unpinned-rep1` to change the training history. [All 30 links by checkpoint](https://extraction.mercuriusdream.com/paper/#downloads).
 
-The file stores the original 122 tensor names, all 97,573,632 values as F32, and the tokenizer JSON under `foundation005.tokenizer_json`. It contains no Python code. To reproduce this package or convert another released branch, follow [the export instructions](https://huggingface.co/MercuriusDream/reasoning_extraction#run-locally) in the SafeTensors repository.
+| Main file | MB | Changed next-token choices / 1,342 | Exact pairs / 48 |
+|---|---:|---:|---:|
+| [FP32](./foundation005-main-f32.gguf) | 391.46 | 0 | 11 |
+| [FP16](./foundation005-main-f16.gguf) | 196.42 | 0 | 11 |
+| [Q8_0](./foundation005-main-q8_0.gguf) | 105.00 | 0 | 11 |
+| [Scaled FP8](./foundation005-main-fp8.safetensors) | 97.76 | 3 | 12 |
+| [Q6_K](./foundation005-main-q6_k.gguf) | 81.38 | 2 | 11 |
+| [Q4_0](./foundation005-main-q4_0.gguf) | 56.24 | 16 | 13 |
 
-- Original SafeTensors SHA-256: `60ee746396572ef9f962ef571546e677c6473a6ebf060f1f038efb28b66d0a6c`
-- GGUF SHA-256: `d8989a8fad4f268fd9dbd445b30cf319e6c32b038494fc51056acccd48adace6`
-- [System card](https://extraction.mercuriusdream.com/system-card/) · [Model card](https://extraction.mercuriusdream.com/model-card/) · [Aggregate results](https://huggingface.co/datasets/MercuriusDream/foundation-measurements)
+I verified every FP32 GGUF value and the tokenizer against the corresponding public SafeTensors release. The other variants change only the 49 matrices. All 73 vectors remain FP32, including parameters of the 24 learned depth mixers. Each GGUF includes the tokenizer under `foundation005.tokenizer_json`. **FP8 is E4M3FN SafeTensors with one FP32 scale per matrix.** It needs the separate 1.15 MB `tokenizer.json` beside the file. This is not a standard Transformers checkpoint. For FP8, download these files instead:
+
+```sh
+hf download MercuriusDream/foundation005-native-gguf --local-dir foundation-fp8 run.py native_model.py requirements.txt tokenizer.json foundation005-main-fp8.safetensors
+cd foundation-fp8
+python -m pip install -r requirements.txt
+python run.py --model foundation005-main-fp8.safetensors
+```
+
+### Open precision test
+
+I used 24 new two-sentence fictional passages, two orders and two questions. I compared the highest-scoring allowed token with the FP32 prediction at each requested-answer prefix. Exact pairs require the target token sequence including stop for both questions. The 48 pairs reuse the same 24 passages. Small differences can go in either direction and do not establish a preferred precision. FP32 is the reference. See [the full methods](https://extraction.mercuriusdream.com/paper/#compression) for denominators, timing and limitations.
+
+To remeasure all variants, download the complete repository (about 4.65 GB), install the requirements and run `python measure.py . --out replication.json`. This checks the variants against the FP32 files, without downloading anything else. The `source_sha256` field is null in this mode. For conversion from the original releases, supply `--build-from sources` with one pinned source directory per branch containing `model.safetensors`, `tokenizer.json` and `SHA256SUMS`. Use an empty output directory with a copy of `tokenizer.json`. `precision.json` lists the exact revisions and source and output hashes. `SHA256SUMS` covers the distributed artifacts.
+
+To convert just one file, run the following in the directory containing the **original** `model.safetensors` and tokenizer using this release’s `run.py` and `native_model.py`:
+
+```sh
+python run.py --model model.safetensors --export-gguf copy.gguf --precision q8_0
+python run.py --model model.safetensors --export-fp8 copy.safetensors
+```
+
+GGUF choices: `f32`, `f16`, `q8_0`, `q6_k`, `q4_0`. Q6_K **export only** needs a trusted local GGML library with `quantize_row_q6_K_ref`; set `GGML_BASE_LIB` to its absolute path. I used the reference encoder from llama.cpp build 11669. Loading Q6_K requires no external GGML library.
+
+## LM Studio
+
+I tested the FP32 and Q4_0 files with the LM Studio 0.4.26+4 CLI and its llama.cpp 2.86.1 runtime. Neither appeared as a loadable model. Standalone llama.cpp build 11669 rejected the `foundation005` architecture. Relabeling the graph as Llama would silently change the residual computation.
+
+For tool-capable chats, download [lm_tool.py](./lm_tool.py) next to the runner and install `mcp==1.30.0` into the same Python environment. In [LM Studio’s MCP configuration](https://lmstudio.ai/docs/app/mcp), merge this server entry with existing entries, substituting absolute paths. The Python process loads one fixed file and exposes `extract_quote(question, passage)` over stdio.
+
+```json
+{
+  "mcpServers": {
+    "foundation005": {
+      "command": "/path/to/venv/bin/python",
+      "args": ["/path/to/foundation/lm_tool.py", "--model", "/path/to/foundation/foundation005-main-q4_0.gguf"]
+    }
+  }
+}
+```
+
+I verified the MCP exchange with the Python client on FP32, Q4_0 and FP8. I have not tested the end-to-end LM Studio chat UI. This is a tool a separate chat model can call, not a model in the picker. Check the exact tool arguments and output; the chat model can change either. Use invented examples only.
+
+## Attribution, changes and limitations
+
+I adapted the Anthropic Institute’s [Your thoughts on AI, public release v1](https://institute.anthropic.com/your-thoughts-on-ai/download/) for training. I continued four branches on synthetic examples. These are independent experiments, not Anthropic models. Original notices for [base](./notices/base.md), [plain-control](./notices/plain-control.md), [tight-kl](./notices/tight-kl.md), [main](./notices/main.md) and [unpinned-rep1](./notices/unpinned-rep1.md) concern the source weights. I repackaged them and made the precision changes described above. The original `main` FP32 GGUF is unchanged.
+
+I distribute no interview records or sealed prompts. A limited prefix test on the original `base` is not a privacy guarantee for any version. Treat weights as potentially sensitive. Do not try to identify participants, attribute generated text to them or use outputs to make decisions about them. Credit the original dataset separately, retain the source notices and describe further changes. The release is licensed under [CC BY 4.0](./LICENSE.txt).
 
 ## How to cite
 
 ```bibtex
-@techreport{mercuriusdream2026thoughts,
+@techreport{mercuriusdream2026copying,
   author = {{mercuriusdream}},
-  title = {Your Thoughts in {AI}},
+  title = {When copying is not answering: Paired tests of evidence selection in a 97.6-million-parameter language model},
   institution = {Independent research},
+  type = {Working paper},
   year = {2026},
-  url = {https://extraction.mercuriusdream.com/report.pdf},
-  note = {Foundation-005, main, native FP32 GGUF}
+  url = {https://extraction.mercuriusdream.com/paper/}
 }
 ```
 
-I adapted the Anthropic Institute’s [Your thoughts on AI, public release v1](https://institute.anthropic.com/your-thoughts-on-ai/download/) for training, continued training on fictional passages and repackaged my weights without changing the numerical values. No interviews are distributed in this repository. Credit the original dataset separately when reusing this work. This independent release, including the runner, is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Record the branch, precision, file hash and runtime with your results. [Full bibliography](./references.bib).

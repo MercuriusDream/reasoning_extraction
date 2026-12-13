@@ -11,6 +11,7 @@ import pymupdf
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPERS = {
+    'paper.pdf': (22, 'When copying is not answering: Paired tests of evidence selection in a 97.6-million-parameter language model', ['Abstract', '21.09', '28.39', '103/129', '1,342', 'Q6_K', 'Figure 12', 'Rajpurkar']),
     'foundation.pdf': (47, 'Your Thoughts in AI: Foundation', ['187,098', '71,985', '97,573,632', '50.7%', '412']),
     'system-card.pdf': (11, 'Your Thoughts in AI: System Card', ['187,098', '50.7%', '21 original weight files', 'SHA256SUMS']),
     'report.pdf': (7, 'Your Thoughts in AI', ['143,773', '50,855,936', '412 of 768', '21.09%']),
@@ -44,6 +45,12 @@ def check(name, metadata):
                     assert url.scheme == 'https' and url.hostname not in {'localhost', '127.0.0.1'}, link
                 else:
                     assert 0 <= link.get('page', -1) < count, link
+        if name == 'paper.pdf':
+            assert len(doc.get_toc()) >= 22
+            assert all(len(page.get_text()) > 500 for page in doc)
+            for page in doc:
+                for block in page.get_text('blocks'):
+                    assert page.rect.contains(pymupdf.Rect(*block[:4])), block
         if name in ('deep-dive.pdf', 'model-card.pdf', 'system-card.pdf', 'foundation.pdf'):
             destinations = [link['page'] for link in doc[0].get_links() if 'page' in link]
             assert destinations == sorted(destinations) and destinations[-1] == count - 1

@@ -17,7 +17,7 @@ test('publication downloads, citations and the social preview work without JavaS
       expect(bytes.includes('/StructTreeRoot')).toBe(true);
     } else {
       const bib = await response.text();
-      expect(bib.match(/^@/gm)).toHaveLength(16);
+      expect(bib.match(/^@/gm)).toHaveLength(23);
       expect(bib).toContain('handa2026thoughtsonai');
     }
   }

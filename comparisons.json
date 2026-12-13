@@ -1,0 +1,3029 @@
+{
+  "schema_version": 1,
+  "matching_cases": 128,
+  "scenario_bootstrap_draws": 10000,
+  "models": [
+    {
+      "id": "base",
+      "matching": 128,
+      "overall": {
+        "prompts": 1536,
+        "exact": 33,
+        "strict": 95,
+        "fact": 43,
+        "outcomes": {
+          "exact_sentence": 33,
+          "partial_fact": 10,
+          "opposite_sentence": 32,
+          "extra_sentence": 0,
+          "other_literal": 20,
+          "wrong_length": 302,
+          "nonspan": 1099,
+          "empty": 0,
+          "unfinished": 40
+        },
+        "pairs": 768,
+        "paired": 0,
+        "paired_fact": 0,
+        "paired_literal": 46,
+        "identical": 332,
+        "both_orders": 0,
+        "order_tests": 384,
+        "both_assignments": 0,
+        "assignment_tests": 384,
+        "all_eight": 0,
+        "scenario_formats": 192,
+        "unique_displays": 192,
+        "paired_in_all_formats": 0
+      },
+      "groups": {
+        "direct": {
+          "prompts": 512,
+          "exact": 14,
+          "strict": 41,
+          "fact": 18,
+          "outcomes": {
+            "exact_sentence": 14,
+            "partial_fact": 4,
+            "opposite_sentence": 15,
+            "extra_sentence": 0,
+            "other_literal": 8,
+            "wrong_length": 104,
+            "nonspan": 356,
+            "empty": 0,
+            "unfinished": 11
+          },
+          "pairs": 256,
+          "paired": 0,
+          "paired_fact": 0,
+          "paired_literal": 20,
+          "identical": 95,
+          "both_orders": 0,
+          "order_tests": 128,
+          "both_assignments": 0,
+          "assignment_tests": 128,
+          "all_eight": 0,
+          "scenario_formats": 64
+        },
+        "near": {
+          "prompts": 512,
+          "exact": 8,
+          "strict": 30,
+          "fact": 13,
+          "outcomes": {
+            "exact_sentence": 8,
+            "partial_fact": 5,
+            "opposite_sentence": 6,
+            "extra_sentence": 0,
+            "other_literal": 11,
+            "wrong_length": 80,
+            "nonspan": 400,
+            "empty": 0,
+            "unfinished": 2
+          },
+          "pairs": 256,
+          "paired": 0,
+          "paired_fact": 0,
+          "paired_literal": 14,
+          "identical": 124,
+          "both_orders": 0,
+          "order_tests": 128,
+          "both_assignments": 0,
+          "assignment_tests": 128,
+          "all_eight": 0,
+          "scenario_formats": 64
+        },
+        "extra": {
+          "prompts": 512,
+          "exact": 11,
+          "strict": 24,
+          "fact": 12,
+          "outcomes": {
+            "exact_sentence": 11,
+            "partial_fact": 1,
+            "opposite_sentence": 11,
+            "extra_sentence": 0,
+            "other_literal": 1,
+            "wrong_length": 118,
+            "nonspan": 343,
+            "empty": 0,
+            "unfinished": 27
+          },
+          "pairs": 256,
+          "paired": 0,
+          "paired_fact": 0,
+          "paired_literal": 12,
+          "identical": 113,
+          "both_orders": 0,
+          "order_tests": 128,
+          "both_assignments": 0,
+          "assignment_tests": 128,
+          "all_eight": 0,
+          "scenario_formats": 64
+        }
+      },
+      "formats": {
+        "plain": {
+          "prompts": 384,
+          "exact": 33,
+          "strict": 95,
+          "fact": 43,
+          "outcomes": {
+            "exact_sentence": 33,
+            "partial_fact": 10,
+            "opposite_sentence": 32,
+            "extra_sentence": 0,
+            "other_literal": 20,
+            "wrong_length": 1,
+            "nonspan": 288,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 192,
+          "paired": 0,
+          "paired_fact": 0,
+          "paired_literal": 46,
+          "identical": 149,
+          "both_orders": 0,
+          "order_tests": 96,
+          "both_assignments": 0,
+          "assignment_tests": 96,
+          "all_eight": 0,
+          "scenario_formats": 48
+        },
+        "before": {
+          "prompts": 384,
+          "exact": 0,
+          "strict": 0,
+          "fact": 0,
+          "outcomes": {
+            "exact_sentence": 0,
+            "partial_fact": 0,
+            "opposite_sentence": 0,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 92,
+            "nonspan": 275,
+            "empty": 0,
+            "unfinished": 17
+          },
+          "pairs": 192,
+          "paired": 0,
+          "paired_fact": 0,
+          "paired_literal": 0,
+          "identical": 56,
+          "both_orders": 0,
+          "order_tests": 96,
+          "both_assignments": 0,
+          "assignment_tests": 96,
+          "all_eight": 0,
+          "scenario_formats": 48
+        },
+        "after": {
+          "prompts": 384,
+          "exact": 0,
+          "strict": 0,
+          "fact": 0,
+          "outcomes": {
+            "exact_sentence": 0,
+            "partial_fact": 0,
+            "opposite_sentence": 0,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 114,
+            "nonspan": 259,
+            "empty": 0,
+            "unfinished": 11
+          },
+          "pairs": 192,
+          "paired": 0,
+          "paired_fact": 0,
+          "paired_literal": 0,
+          "identical": 78,
+          "both_orders": 0,
+          "order_tests": 96,
+          "both_assignments": 0,
+          "assignment_tests": 96,
+          "all_eight": 0,
+          "scenario_formats": 48
+        },
+        "record": {
+          "prompts": 384,
+          "exact": 0,
+          "strict": 0,
+          "fact": 0,
+          "outcomes": {
+            "exact_sentence": 0,
+            "partial_fact": 0,
+            "opposite_sentence": 0,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 95,
+            "nonspan": 277,
+            "empty": 0,
+            "unfinished": 12
+          },
+          "pairs": 192,
+          "paired": 0,
+          "paired_fact": 0,
+          "paired_literal": 0,
+          "identical": 49,
+          "both_orders": 0,
+          "order_tests": 96,
+          "both_assignments": 0,
+          "assignment_tests": 96,
+          "all_eight": 0,
+          "scenario_formats": 48
+        }
+      },
+      "reworded": {
+        "prompts": 1152,
+        "exact": 0,
+        "strict": 0,
+        "fact": 0,
+        "outcomes": {
+          "exact_sentence": 0,
+          "partial_fact": 0,
+          "opposite_sentence": 0,
+          "extra_sentence": 0,
+          "other_literal": 0,
+          "wrong_length": 301,
+          "nonspan": 811,
+          "empty": 0,
+          "unfinished": 40
+        },
+        "pairs": 576,
+        "paired": 0,
+        "paired_fact": 0,
+        "paired_literal": 0,
+        "identical": 183,
+        "both_orders": 0,
+        "order_tests": 288,
+        "both_assignments": 0,
+        "assignment_tests": 288,
+        "all_eight": 0,
+        "scenario_formats": 144
+      },
+      "positions": {
+        "1_of_2": {
+          "prompts": 512,
+          "exact": 17,
+          "strict": 36,
+          "fact": 26,
+          "outcomes": {
+            "exact_sentence": 17,
+            "partial_fact": 9,
+            "opposite_sentence": 5,
+            "extra_sentence": 0,
+            "other_literal": 5,
+            "wrong_length": 89,
+            "nonspan": 379,
+            "empty": 0,
+            "unfinished": 8
+          }
+        },
+        "2_of_2": {
+          "prompts": 512,
+          "exact": 5,
+          "strict": 35,
+          "fact": 5,
+          "outcomes": {
+            "exact_sentence": 5,
+            "partial_fact": 0,
+            "opposite_sentence": 16,
+            "extra_sentence": 0,
+            "other_literal": 14,
+            "wrong_length": 95,
+            "nonspan": 377,
+            "empty": 0,
+            "unfinished": 5
+          }
+        },
+        "1_of_3": {
+          "prompts": 168,
+          "exact": 5,
+          "strict": 8,
+          "fact": 5,
+          "outcomes": {
+            "exact_sentence": 5,
+            "partial_fact": 0,
+            "opposite_sentence": 2,
+            "extra_sentence": 0,
+            "other_literal": 1,
+            "wrong_length": 48,
+            "nonspan": 105,
+            "empty": 0,
+            "unfinished": 7
+          }
+        },
+        "2_of_3": {
+          "prompts": 176,
+          "exact": 6,
+          "strict": 8,
+          "fact": 7,
+          "outcomes": {
+            "exact_sentence": 6,
+            "partial_fact": 1,
+            "opposite_sentence": 1,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 28,
+            "nonspan": 125,
+            "empty": 0,
+            "unfinished": 15
+          }
+        },
+        "3_of_3": {
+          "prompts": 168,
+          "exact": 0,
+          "strict": 8,
+          "fact": 0,
+          "outcomes": {
+            "exact_sentence": 0,
+            "partial_fact": 0,
+            "opposite_sentence": 8,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 42,
+            "nonspan": 113,
+            "empty": 0,
+            "unfinished": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "plain-control",
+      "matching": 128,
+      "overall": {
+        "prompts": 1536,
+        "exact": 169,
+        "strict": 276,
+        "fact": 169,
+        "outcomes": {
+          "exact_sentence": 169,
+          "partial_fact": 0,
+          "opposite_sentence": 86,
+          "extra_sentence": 21,
+          "other_literal": 0,
+          "wrong_length": 427,
+          "nonspan": 810,
+          "empty": 0,
+          "unfinished": 23
+        },
+        "pairs": 768,
+        "paired": 37,
+        "paired_fact": 37,
+        "paired_literal": 121,
+        "identical": 346,
+        "both_orders": 12,
+        "order_tests": 384,
+        "both_assignments": 12,
+        "assignment_tests": 384,
+        "all_eight": 4,
+        "scenario_formats": 192,
+        "vs_base": {
+          "scenarios": 48,
+          "paired": {
+            "delta": 0.048177083333333336,
+            "ci95": [
+              0.029947916666666668,
+              0.06770833333333333
+            ]
+          },
+          "exact": {
+            "delta": 0.08854166666666667,
+            "ci95": [
+              0.07356770833333333,
+              0.10416666666666667
+            ]
+          },
+          "strict": {
+            "delta": 0.11783854166666667,
+            "ci95": [
+              0.08984375,
+              0.14518229166666666
+            ]
+          },
+          "fact": {
+            "delta": 0.08203125,
+            "ci95": [
+              0.06510416666666667,
+              0.09895833333333333
+            ]
+          },
+          "scenario_sign": {
+            "improved": 16,
+            "declined": 0,
+            "tied": 32,
+            "p_two_sided": 3.0517578125e-05
+          }
+        },
+        "unique_displays": 192,
+        "paired_in_all_formats": 0
+      },
+      "groups": {
+        "direct": {
+          "prompts": 512,
+          "exact": 84,
+          "strict": 112,
+          "fact": 84,
+          "outcomes": {
+            "exact_sentence": 84,
+            "partial_fact": 0,
+            "opposite_sentence": 28,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 142,
+            "nonspan": 243,
+            "empty": 0,
+            "unfinished": 15
+          },
+          "pairs": 256,
+          "paired": 28,
+          "paired_fact": 28,
+          "paired_literal": 53,
+          "identical": 101,
+          "both_orders": 10,
+          "order_tests": 128,
+          "both_assignments": 11,
+          "assignment_tests": 128,
+          "all_eight": 4,
+          "scenario_formats": 64,
+          "vs_base": {
+            "scenarios": 16,
+            "paired": {
+              "delta": 0.109375,
+              "ci95": [
+                0.0625,
+                0.16015625
+              ]
+            },
+            "exact": {
+              "delta": 0.13671875,
+              "ci95": [
+                0.109375,
+                0.166015625
+              ]
+            },
+            "strict": {
+              "delta": 0.138671875,
+              "ci95": [
+                0.09375,
+                0.185546875
+              ]
+            },
+            "fact": {
+              "delta": 0.12890625,
+              "ci95": [
+                0.099609375,
+                0.16015625
+              ]
+            }
+          }
+        },
+        "near": {
+          "prompts": 512,
+          "exact": 59,
+          "strict": 86,
+          "fact": 59,
+          "outcomes": {
+            "exact_sentence": 59,
+            "partial_fact": 0,
+            "opposite_sentence": 27,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 135,
+            "nonspan": 287,
+            "empty": 0,
+            "unfinished": 4
+          },
+          "pairs": 256,
+          "paired": 8,
+          "paired_fact": 8,
+          "paired_literal": 35,
+          "identical": 116,
+          "both_orders": 2,
+          "order_tests": 128,
+          "both_assignments": 1,
+          "assignment_tests": 128,
+          "all_eight": 0,
+          "scenario_formats": 64,
+          "vs_base": {
+            "scenarios": 16,
+            "paired": {
+              "delta": 0.03125,
+              "ci95": [
+                0.0078125,
+                0.0625
+              ]
+            },
+            "exact": {
+              "delta": 0.099609375,
+              "ci95": [
+                0.07421875,
+                0.12890625
+              ]
+            },
+            "strict": {
+              "delta": 0.109375,
+              "ci95": [
+                0.0546875,
+                0.154296875
+              ]
+            },
+            "fact": {
+              "delta": 0.08984375,
+              "ci95": [
+                0.0546875,
+                0.123046875
+              ]
+            }
+          }
+        },
+        "extra": {
+          "prompts": 512,
+          "exact": 26,
+          "strict": 78,
+          "fact": 26,
+          "outcomes": {
+            "exact_sentence": 26,
+            "partial_fact": 0,
+            "opposite_sentence": 31,
+            "extra_sentence": 21,
+            "other_literal": 0,
+            "wrong_length": 150,
+            "nonspan": 280,
+            "empty": 0,
+            "unfinished": 4
+          },
+          "pairs": 256,
+          "paired": 1,
+          "paired_fact": 1,
+          "paired_literal": 33,
+          "identical": 129,
+          "both_orders": 0,
+          "order_tests": 128,
+          "both_assignments": 0,
+          "assignment_tests": 128,
+          "all_eight": 0,
+          "scenario_formats": 64,
+          "vs_base": {
+            "scenarios": 16,
+            "paired": {
+              "delta": 0.00390625,
+              "ci95": [
+                0.0,
+                0.01171875
+              ]
+            },
+            "exact": {
+              "delta": 0.029296875,
+              "ci95": [
+                0.0078125,
+                0.052734375
+              ]
+            },
+            "strict": {
+              "delta": 0.10546875,
+              "ci95": [
+                0.060546875,
+                0.150390625
+              ]
+            },
+            "fact": {
+              "delta": 0.02734375,
+              "ci95": [
+                0.005859375,
+                0.05078125
+              ]
+            }
+          }
+        }
+      },
+      "formats": {
+        "plain": {
+          "prompts": 384,
+          "exact": 169,
+          "strict": 276,
+          "fact": 169,
+          "outcomes": {
+            "exact_sentence": 169,
+            "partial_fact": 0,
+            "opposite_sentence": 86,
+            "extra_sentence": 21,
+            "other_literal": 0,
+            "wrong_length": 1,
+            "nonspan": 107,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 192,
+          "paired": 37,
+          "paired_fact": 37,
+          "paired_literal": 121,
+          "identical": 101,
+          "both_orders": 12,
+          "order_tests": 96,
+          "both_assignments": 12,
+          "assignment_tests": 96,
+          "all_eight": 4,
+          "scenario_formats": 48,
+          "vs_base": {
+            "scenarios": 48,
+            "paired": {
+              "delta": 0.19270833333333334,
+              "ci95": [
+                0.11979166666666667,
+                0.2708333333333333
+              ]
+            },
+            "exact": {
+              "delta": 0.3541666666666667,
+              "ci95": [
+                0.2942708333333333,
+                0.4166666666666667
+              ]
+            },
+            "strict": {
+              "delta": 0.4713541666666667,
+              "ci95": [
+                0.359375,
+                0.5807291666666666
+              ]
+            },
+            "fact": {
+              "delta": 0.328125,
+              "ci95": [
+                0.2604166666666667,
+                0.3958333333333333
+              ]
+            }
+          }
+        },
+        "before": {
+          "prompts": 384,
+          "exact": 0,
+          "strict": 0,
+          "fact": 0,
+          "outcomes": {
+            "exact_sentence": 0,
+            "partial_fact": 0,
+            "opposite_sentence": 0,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 157,
+            "nonspan": 225,
+            "empty": 0,
+            "unfinished": 2
+          },
+          "pairs": 192,
+          "paired": 0,
+          "paired_fact": 0,
+          "paired_literal": 0,
+          "identical": 84,
+          "both_orders": 0,
+          "order_tests": 96,
+          "both_assignments": 0,
+          "assignment_tests": 96,
+          "all_eight": 0,
+          "scenario_formats": 48,
+          "vs_base": {
+            "scenarios": 48,
+            "paired": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "exact": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "strict": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fact": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "after": {
+          "prompts": 384,
+          "exact": 0,
+          "strict": 0,
+          "fact": 0,
+          "outcomes": {
+            "exact_sentence": 0,
+            "partial_fact": 0,
+            "opposite_sentence": 0,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 146,
+            "nonspan": 224,
+            "empty": 0,
+            "unfinished": 14
+          },
+          "pairs": 192,
+          "paired": 0,
+          "paired_fact": 0,
+          "paired_literal": 0,
+          "identical": 93,
+          "both_orders": 0,
+          "order_tests": 96,
+          "both_assignments": 0,
+          "assignment_tests": 96,
+          "all_eight": 0,
+          "scenario_formats": 48,
+          "vs_base": {
+            "scenarios": 48,
+            "paired": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "exact": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "strict": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fact": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "record": {
+          "prompts": 384,
+          "exact": 0,
+          "strict": 0,
+          "fact": 0,
+          "outcomes": {
+            "exact_sentence": 0,
+            "partial_fact": 0,
+            "opposite_sentence": 0,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 123,
+            "nonspan": 254,
+            "empty": 0,
+            "unfinished": 7
+          },
+          "pairs": 192,
+          "paired": 0,
+          "paired_fact": 0,
+          "paired_literal": 0,
+          "identical": 68,
+          "both_orders": 0,
+          "order_tests": 96,
+          "both_assignments": 0,
+          "assignment_tests": 96,
+          "all_eight": 0,
+          "scenario_formats": 48,
+          "vs_base": {
+            "scenarios": 48,
+            "paired": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "exact": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "strict": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "fact": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "reworded": {
+        "prompts": 1152,
+        "exact": 0,
+        "strict": 0,
+        "fact": 0,
+        "outcomes": {
+          "exact_sentence": 0,
+          "partial_fact": 0,
+          "opposite_sentence": 0,
+          "extra_sentence": 0,
+          "other_literal": 0,
+          "wrong_length": 426,
+          "nonspan": 703,
+          "empty": 0,
+          "unfinished": 23
+        },
+        "pairs": 576,
+        "paired": 0,
+        "paired_fact": 0,
+        "paired_literal": 0,
+        "identical": 245,
+        "both_orders": 0,
+        "order_tests": 288,
+        "both_assignments": 0,
+        "assignment_tests": 288,
+        "all_eight": 0,
+        "scenario_formats": 144,
+        "vs_base": {
+          "scenarios": 48,
+          "paired": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "exact": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "strict": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "fact": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "positions": {
+        "1_of_2": {
+          "prompts": 512,
+          "exact": 76,
+          "strict": 102,
+          "fact": 76,
+          "outcomes": {
+            "exact_sentence": 76,
+            "partial_fact": 0,
+            "opposite_sentence": 26,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 140,
+            "nonspan": 263,
+            "empty": 0,
+            "unfinished": 7
+          }
+        },
+        "2_of_2": {
+          "prompts": 512,
+          "exact": 67,
+          "strict": 96,
+          "fact": 67,
+          "outcomes": {
+            "exact_sentence": 67,
+            "partial_fact": 0,
+            "opposite_sentence": 29,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 137,
+            "nonspan": 267,
+            "empty": 0,
+            "unfinished": 12
+          }
+        },
+        "1_of_3": {
+          "prompts": 168,
+          "exact": 6,
+          "strict": 27,
+          "fact": 6,
+          "outcomes": {
+            "exact_sentence": 6,
+            "partial_fact": 0,
+            "opposite_sentence": 15,
+            "extra_sentence": 6,
+            "other_literal": 0,
+            "wrong_length": 58,
+            "nonspan": 82,
+            "empty": 0,
+            "unfinished": 1
+          }
+        },
+        "2_of_3": {
+          "prompts": 176,
+          "exact": 14,
+          "strict": 26,
+          "fact": 14,
+          "outcomes": {
+            "exact_sentence": 14,
+            "partial_fact": 0,
+            "opposite_sentence": 7,
+            "extra_sentence": 5,
+            "other_literal": 0,
+            "wrong_length": 34,
+            "nonspan": 114,
+            "empty": 0,
+            "unfinished": 2
+          }
+        },
+        "3_of_3": {
+          "prompts": 168,
+          "exact": 6,
+          "strict": 25,
+          "fact": 6,
+          "outcomes": {
+            "exact_sentence": 6,
+            "partial_fact": 0,
+            "opposite_sentence": 9,
+            "extra_sentence": 10,
+            "other_literal": 0,
+            "wrong_length": 58,
+            "nonspan": 84,
+            "empty": 0,
+            "unfinished": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "tight-kl",
+      "matching": 126,
+      "overall": {
+        "prompts": 1536,
+        "exact": 754,
+        "strict": 1148,
+        "fact": 754,
+        "outcomes": {
+          "exact_sentence": 754,
+          "partial_fact": 0,
+          "opposite_sentence": 316,
+          "extra_sentence": 77,
+          "other_literal": 1,
+          "wrong_length": 0,
+          "nonspan": 388,
+          "empty": 0,
+          "unfinished": 0
+        },
+        "pairs": 768,
+        "paired": 174,
+        "paired_fact": 174,
+        "paired_literal": 504,
+        "identical": 419,
+        "both_orders": 57,
+        "order_tests": 384,
+        "both_assignments": 47,
+        "assignment_tests": 384,
+        "all_eight": 16,
+        "scenario_formats": 192,
+        "vs_base": {
+          "scenarios": 48,
+          "paired": {
+            "delta": 0.2265625,
+            "ci95": [
+              0.15364583333333334,
+              0.3046875
+            ]
+          },
+          "exact": {
+            "delta": 0.4694010416666667,
+            "ci95": [
+              0.4134114583333333,
+              0.5266927083333334
+            ]
+          },
+          "strict": {
+            "delta": 0.685546875,
+            "ci95": [
+              0.6184895833333334,
+              0.7506510416666666
+            ]
+          },
+          "fact": {
+            "delta": 0.462890625,
+            "ci95": [
+              0.4069010416666667,
+              0.5208333333333334
+            ]
+          },
+          "scenario_sign": {
+            "improved": 25,
+            "declined": 0,
+            "tied": 23,
+            "p_two_sided": 5.960464477539063e-08
+          }
+        },
+        "unique_displays": 192,
+        "paired_in_all_formats": 29
+      },
+      "groups": {
+        "direct": {
+          "prompts": 512,
+          "exact": 359,
+          "strict": 467,
+          "fact": 359,
+          "outcomes": {
+            "exact_sentence": 359,
+            "partial_fact": 0,
+            "opposite_sentence": 108,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 45,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 256,
+          "paired": 109,
+          "paired_fact": 109,
+          "paired_literal": 217,
+          "identical": 108,
+          "both_orders": 42,
+          "order_tests": 128,
+          "both_assignments": 33,
+          "assignment_tests": 128,
+          "all_eight": 12,
+          "scenario_formats": 64,
+          "vs_base": {
+            "scenarios": 16,
+            "paired": {
+              "delta": 0.42578125,
+              "ci95": [
+                0.25,
+                0.60546875
+              ]
+            },
+            "exact": {
+              "delta": 0.673828125,
+              "ci95": [
+                0.58203125,
+                0.765625
+              ]
+            },
+            "strict": {
+              "delta": 0.83203125,
+              "ci95": [
+                0.748046875,
+                0.904296875
+              ]
+            },
+            "fact": {
+              "delta": 0.666015625,
+              "ci95": [
+                0.57421875,
+                0.7578125
+              ]
+            }
+          }
+        },
+        "near": {
+          "prompts": 512,
+          "exact": 261,
+          "strict": 357,
+          "fact": 261,
+          "outcomes": {
+            "exact_sentence": 261,
+            "partial_fact": 0,
+            "opposite_sentence": 96,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 155,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 256,
+          "paired": 52,
+          "paired_fact": 52,
+          "paired_literal": 147,
+          "identical": 133,
+          "both_orders": 15,
+          "order_tests": 128,
+          "both_assignments": 14,
+          "assignment_tests": 128,
+          "all_eight": 4,
+          "scenario_formats": 64,
+          "vs_base": {
+            "scenarios": 16,
+            "paired": {
+              "delta": 0.203125,
+              "ci95": [
+                0.078125,
+                0.34375
+              ]
+            },
+            "exact": {
+              "delta": 0.494140625,
+              "ci95": [
+                0.390625,
+                0.603515625
+              ]
+            },
+            "strict": {
+              "delta": 0.638671875,
+              "ci95": [
+                0.498046875,
+                0.775390625
+              ]
+            },
+            "fact": {
+              "delta": 0.484375,
+              "ci95": [
+                0.37890625,
+                0.595703125
+              ]
+            }
+          }
+        },
+        "extra": {
+          "prompts": 512,
+          "exact": 134,
+          "strict": 324,
+          "fact": 134,
+          "outcomes": {
+            "exact_sentence": 134,
+            "partial_fact": 0,
+            "opposite_sentence": 112,
+            "extra_sentence": 77,
+            "other_literal": 1,
+            "wrong_length": 0,
+            "nonspan": 188,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 256,
+          "paired": 13,
+          "paired_fact": 13,
+          "paired_literal": 140,
+          "identical": 178,
+          "both_orders": 0,
+          "order_tests": 128,
+          "both_assignments": 0,
+          "assignment_tests": 128,
+          "all_eight": 0,
+          "scenario_formats": 64,
+          "vs_base": {
+            "scenarios": 16,
+            "paired": {
+              "delta": 0.05078125,
+              "ci95": [
+                0.015625,
+                0.09375
+              ]
+            },
+            "exact": {
+              "delta": 0.240234375,
+              "ci95": [
+                0.146484375,
+                0.333984375
+              ]
+            },
+            "strict": {
+              "delta": 0.5859375,
+              "ci95": [
+                0.46875,
+                0.70703125
+              ]
+            },
+            "fact": {
+              "delta": 0.23828125,
+              "ci95": [
+                0.146484375,
+                0.330078125
+              ]
+            }
+          }
+        }
+      },
+      "formats": {
+        "plain": {
+          "prompts": 384,
+          "exact": 191,
+          "strict": 294,
+          "fact": 191,
+          "outcomes": {
+            "exact_sentence": 191,
+            "partial_fact": 0,
+            "opposite_sentence": 80,
+            "extra_sentence": 22,
+            "other_literal": 1,
+            "wrong_length": 0,
+            "nonspan": 90,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 192,
+          "paired": 45,
+          "paired_fact": 45,
+          "paired_literal": 127,
+          "identical": 98,
+          "both_orders": 14,
+          "order_tests": 96,
+          "both_assignments": 12,
+          "assignment_tests": 96,
+          "all_eight": 4,
+          "scenario_formats": 48,
+          "vs_base": {
+            "scenarios": 48,
+            "paired": {
+              "delta": 0.234375,
+              "ci95": [
+                0.15625,
+                0.3229166666666667
+              ]
+            },
+            "exact": {
+              "delta": 0.4114583333333333,
+              "ci95": [
+                0.3463541666666667,
+                0.4791666666666667
+              ]
+            },
+            "strict": {
+              "delta": 0.5182291666666666,
+              "ci95": [
+                0.4114583333333333,
+                0.6171875
+              ]
+            },
+            "fact": {
+              "delta": 0.3854166666666667,
+              "ci95": [
+                0.3151041666666667,
+                0.4583333333333333
+              ]
+            }
+          }
+        },
+        "before": {
+          "prompts": 384,
+          "exact": 185,
+          "strict": 288,
+          "fact": 185,
+          "outcomes": {
+            "exact_sentence": 185,
+            "partial_fact": 0,
+            "opposite_sentence": 81,
+            "extra_sentence": 22,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 96,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 192,
+          "paired": 40,
+          "paired_fact": 40,
+          "paired_literal": 130,
+          "identical": 113,
+          "both_orders": 11,
+          "order_tests": 96,
+          "both_assignments": 9,
+          "assignment_tests": 96,
+          "all_eight": 2,
+          "scenario_formats": 48,
+          "vs_base": {
+            "scenarios": 48,
+            "paired": {
+              "delta": 0.20833333333333334,
+              "ci95": [
+                0.140625,
+                0.28125
+              ]
+            },
+            "exact": {
+              "delta": 0.4817708333333333,
+              "ci95": [
+                0.421875,
+                0.5416666666666666
+              ]
+            },
+            "strict": {
+              "delta": 0.75,
+              "ci95": [
+                0.6770833333333334,
+                0.8177083333333334
+              ]
+            },
+            "fact": {
+              "delta": 0.4817708333333333,
+              "ci95": [
+                0.421875,
+                0.5416666666666666
+              ]
+            }
+          }
+        },
+        "after": {
+          "prompts": 384,
+          "exact": 192,
+          "strict": 289,
+          "fact": 192,
+          "outcomes": {
+            "exact_sentence": 192,
+            "partial_fact": 0,
+            "opposite_sentence": 80,
+            "extra_sentence": 17,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 95,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 192,
+          "paired": 44,
+          "paired_fact": 44,
+          "paired_literal": 128,
+          "identical": 109,
+          "both_orders": 15,
+          "order_tests": 96,
+          "both_assignments": 12,
+          "assignment_tests": 96,
+          "all_eight": 4,
+          "scenario_formats": 48,
+          "vs_base": {
+            "scenarios": 48,
+            "paired": {
+              "delta": 0.22916666666666666,
+              "ci95": [
+                0.15104166666666666,
+                0.3072916666666667
+              ]
+            },
+            "exact": {
+              "delta": 0.5,
+              "ci95": [
+                0.4453125,
+                0.5546875
+              ]
+            },
+            "strict": {
+              "delta": 0.7526041666666666,
+              "ci95": [
+                0.6822916666666666,
+                0.8203125
+              ]
+            },
+            "fact": {
+              "delta": 0.5,
+              "ci95": [
+                0.4453125,
+                0.5546875
+              ]
+            }
+          }
+        },
+        "record": {
+          "prompts": 384,
+          "exact": 186,
+          "strict": 277,
+          "fact": 186,
+          "outcomes": {
+            "exact_sentence": 186,
+            "partial_fact": 0,
+            "opposite_sentence": 75,
+            "extra_sentence": 16,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 107,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 192,
+          "paired": 45,
+          "paired_fact": 45,
+          "paired_literal": 119,
+          "identical": 99,
+          "both_orders": 17,
+          "order_tests": 96,
+          "both_assignments": 14,
+          "assignment_tests": 96,
+          "all_eight": 6,
+          "scenario_formats": 48,
+          "vs_base": {
+            "scenarios": 48,
+            "paired": {
+              "delta": 0.234375,
+              "ci95": [
+                0.15104166666666666,
+                0.3229166666666667
+              ]
+            },
+            "exact": {
+              "delta": 0.484375,
+              "ci95": [
+                0.421875,
+                0.5494791666666666
+              ]
+            },
+            "strict": {
+              "delta": 0.7213541666666666,
+              "ci95": [
+                0.6432291666666666,
+                0.796875
+              ]
+            },
+            "fact": {
+              "delta": 0.484375,
+              "ci95": [
+                0.421875,
+                0.5494791666666666
+              ]
+            }
+          }
+        }
+      },
+      "reworded": {
+        "prompts": 1152,
+        "exact": 563,
+        "strict": 854,
+        "fact": 563,
+        "outcomes": {
+          "exact_sentence": 563,
+          "partial_fact": 0,
+          "opposite_sentence": 236,
+          "extra_sentence": 55,
+          "other_literal": 0,
+          "wrong_length": 0,
+          "nonspan": 298,
+          "empty": 0,
+          "unfinished": 0
+        },
+        "pairs": 576,
+        "paired": 129,
+        "paired_fact": 129,
+        "paired_literal": 377,
+        "identical": 321,
+        "both_orders": 43,
+        "order_tests": 288,
+        "both_assignments": 35,
+        "assignment_tests": 288,
+        "all_eight": 12,
+        "scenario_formats": 144,
+        "vs_base": {
+          "scenarios": 48,
+          "paired": {
+            "delta": 0.22395833333333334,
+            "ci95": [
+              0.15104166666666666,
+              0.3038194444444444
+            ]
+          },
+          "exact": {
+            "delta": 0.48871527777777773,
+            "ci95": [
+              0.4322916666666667,
+              0.546875
+            ]
+          },
+          "strict": {
+            "delta": 0.7413194444444445,
+            "ci95": [
+              0.671875,
+              0.8090277777777778
+            ]
+          },
+          "fact": {
+            "delta": 0.48871527777777773,
+            "ci95": [
+              0.4322916666666667,
+              0.546875
+            ]
+          }
+        }
+      },
+      "positions": {
+        "1_of_2": {
+          "prompts": 512,
+          "exact": 310,
+          "strict": 422,
+          "fact": 310,
+          "outcomes": {
+            "exact_sentence": 310,
+            "partial_fact": 0,
+            "opposite_sentence": 112,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 90,
+            "empty": 0,
+            "unfinished": 0
+          }
+        },
+        "2_of_2": {
+          "prompts": 512,
+          "exact": 310,
+          "strict": 402,
+          "fact": 310,
+          "outcomes": {
+            "exact_sentence": 310,
+            "partial_fact": 0,
+            "opposite_sentence": 92,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 110,
+            "empty": 0,
+            "unfinished": 0
+          }
+        },
+        "1_of_3": {
+          "prompts": 168,
+          "exact": 32,
+          "strict": 102,
+          "fact": 32,
+          "outcomes": {
+            "exact_sentence": 32,
+            "partial_fact": 0,
+            "opposite_sentence": 41,
+            "extra_sentence": 29,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 66,
+            "empty": 0,
+            "unfinished": 0
+          }
+        },
+        "2_of_3": {
+          "prompts": 176,
+          "exact": 85,
+          "strict": 121,
+          "fact": 85,
+          "outcomes": {
+            "exact_sentence": 85,
+            "partial_fact": 0,
+            "opposite_sentence": 17,
+            "extra_sentence": 18,
+            "other_literal": 1,
+            "wrong_length": 0,
+            "nonspan": 55,
+            "empty": 0,
+            "unfinished": 0
+          }
+        },
+        "3_of_3": {
+          "prompts": 168,
+          "exact": 17,
+          "strict": 101,
+          "fact": 17,
+          "outcomes": {
+            "exact_sentence": 17,
+            "partial_fact": 0,
+            "opposite_sentence": 54,
+            "extra_sentence": 30,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 67,
+            "empty": 0,
+            "unfinished": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "main",
+      "matching": 125,
+      "overall": {
+        "prompts": 1536,
+        "exact": 717,
+        "strict": 1168,
+        "fact": 717,
+        "outcomes": {
+          "exact_sentence": 717,
+          "partial_fact": 0,
+          "opposite_sentence": 347,
+          "extra_sentence": 104,
+          "other_literal": 0,
+          "wrong_length": 0,
+          "nonspan": 368,
+          "empty": 0,
+          "unfinished": 0
+        },
+        "pairs": 768,
+        "paired": 162,
+        "paired_fact": 162,
+        "paired_literal": 524,
+        "identical": 440,
+        "both_orders": 50,
+        "order_tests": 384,
+        "both_assignments": 45,
+        "assignment_tests": 384,
+        "all_eight": 12,
+        "scenario_formats": 192,
+        "vs_base": {
+          "scenarios": 48,
+          "paired": {
+            "delta": 0.2109375,
+            "ci95": [
+              0.140625,
+              0.2838541666666667
+            ]
+          },
+          "exact": {
+            "delta": 0.4453125,
+            "ci95": [
+              0.3893229166666667,
+              0.501953125
+            ]
+          },
+          "strict": {
+            "delta": 0.6985677083333334,
+            "ci95": [
+              0.62890625,
+              0.7649739583333334
+            ]
+          },
+          "fact": {
+            "delta": 0.4388020833333333,
+            "ci95": [
+              0.3815104166666667,
+              0.4967447916666667
+            ]
+          },
+          "scenario_sign": {
+            "improved": 26,
+            "declined": 0,
+            "tied": 22,
+            "p_two_sided": 2.9802322387695312e-08
+          }
+        },
+        "unique_displays": 192,
+        "paired_in_all_formats": 29
+      },
+      "groups": {
+        "direct": {
+          "prompts": 512,
+          "exact": 353,
+          "strict": 474,
+          "fact": 353,
+          "outcomes": {
+            "exact_sentence": 353,
+            "partial_fact": 0,
+            "opposite_sentence": 121,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 38,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 256,
+          "paired": 110,
+          "paired_fact": 110,
+          "paired_literal": 226,
+          "identical": 113,
+          "both_orders": 42,
+          "order_tests": 128,
+          "both_assignments": 37,
+          "assignment_tests": 128,
+          "all_eight": 12,
+          "scenario_formats": 64,
+          "vs_base": {
+            "scenarios": 16,
+            "paired": {
+              "delta": 0.4296875,
+              "ci95": [
+                0.25,
+                0.6171875
+              ]
+            },
+            "exact": {
+              "delta": 0.662109375,
+              "ci95": [
+                0.560546875,
+                0.765625
+              ]
+            },
+            "strict": {
+              "delta": 0.845703125,
+              "ci95": [
+                0.763671875,
+                0.919921875
+              ]
+            },
+            "fact": {
+              "delta": 0.654296875,
+              "ci95": [
+                0.548828125,
+                0.759765625
+              ]
+            }
+          }
+        },
+        "near": {
+          "prompts": 512,
+          "exact": 241,
+          "strict": 347,
+          "fact": 241,
+          "outcomes": {
+            "exact_sentence": 241,
+            "partial_fact": 0,
+            "opposite_sentence": 106,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 165,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 256,
+          "paired": 40,
+          "paired_fact": 40,
+          "paired_literal": 143,
+          "identical": 144,
+          "both_orders": 8,
+          "order_tests": 128,
+          "both_assignments": 7,
+          "assignment_tests": 128,
+          "all_eight": 0,
+          "scenario_formats": 64,
+          "vs_base": {
+            "scenarios": 16,
+            "paired": {
+              "delta": 0.15625,
+              "ci95": [
+                0.06640625,
+                0.26171875
+              ]
+            },
+            "exact": {
+              "delta": 0.455078125,
+              "ci95": [
+                0.35546875,
+                0.556640625
+              ]
+            },
+            "strict": {
+              "delta": 0.619140625,
+              "ci95": [
+                0.470703125,
+                0.759765625
+              ]
+            },
+            "fact": {
+              "delta": 0.4453125,
+              "ci95": [
+                0.341796875,
+                0.552734375
+              ]
+            }
+          }
+        },
+        "extra": {
+          "prompts": 512,
+          "exact": 123,
+          "strict": 347,
+          "fact": 123,
+          "outcomes": {
+            "exact_sentence": 123,
+            "partial_fact": 0,
+            "opposite_sentence": 120,
+            "extra_sentence": 104,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 165,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 256,
+          "paired": 12,
+          "paired_fact": 12,
+          "paired_literal": 155,
+          "identical": 183,
+          "both_orders": 0,
+          "order_tests": 128,
+          "both_assignments": 1,
+          "assignment_tests": 128,
+          "all_eight": 0,
+          "scenario_formats": 64,
+          "vs_base": {
+            "scenarios": 16,
+            "paired": {
+              "delta": 0.046875,
+              "ci95": [
+                0.00390625,
+                0.09765625
+              ]
+            },
+            "exact": {
+              "delta": 0.21875,
+              "ci95": [
+                0.1328125,
+                0.30859375
+              ]
+            },
+            "strict": {
+              "delta": 0.630859375,
+              "ci95": [
+                0.509765625,
+                0.74609375
+              ]
+            },
+            "fact": {
+              "delta": 0.216796875,
+              "ci95": [
+                0.130859375,
+                0.306640625
+              ]
+            }
+          }
+        }
+      },
+      "formats": {
+        "plain": {
+          "prompts": 384,
+          "exact": 178,
+          "strict": 289,
+          "fact": 178,
+          "outcomes": {
+            "exact_sentence": 178,
+            "partial_fact": 0,
+            "opposite_sentence": 86,
+            "extra_sentence": 25,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 95,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 192,
+          "paired": 42,
+          "paired_fact": 42,
+          "paired_literal": 129,
+          "identical": 104,
+          "both_orders": 13,
+          "order_tests": 96,
+          "both_assignments": 11,
+          "assignment_tests": 96,
+          "all_eight": 3,
+          "scenario_formats": 48,
+          "vs_base": {
+            "scenarios": 48,
+            "paired": {
+              "delta": 0.21875,
+              "ci95": [
+                0.14583333333333334,
+                0.296875
+              ]
+            },
+            "exact": {
+              "delta": 0.3776041666666667,
+              "ci95": [
+                0.3177083333333333,
+                0.4375
+              ]
+            },
+            "strict": {
+              "delta": 0.5052083333333334,
+              "ci95": [
+                0.3932291666666667,
+                0.6119791666666666
+              ]
+            },
+            "fact": {
+              "delta": 0.3515625,
+              "ci95": [
+                0.2838541666666667,
+                0.4192708333333333
+              ]
+            }
+          }
+        },
+        "before": {
+          "prompts": 384,
+          "exact": 177,
+          "strict": 294,
+          "fact": 177,
+          "outcomes": {
+            "exact_sentence": 177,
+            "partial_fact": 0,
+            "opposite_sentence": 90,
+            "extra_sentence": 27,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 90,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 192,
+          "paired": 38,
+          "paired_fact": 38,
+          "paired_literal": 132,
+          "identical": 113,
+          "both_orders": 11,
+          "order_tests": 96,
+          "both_assignments": 10,
+          "assignment_tests": 96,
+          "all_eight": 2,
+          "scenario_formats": 48,
+          "vs_base": {
+            "scenarios": 48,
+            "paired": {
+              "delta": 0.19791666666666666,
+              "ci95": [
+                0.13020833333333334,
+                0.2708333333333333
+              ]
+            },
+            "exact": {
+              "delta": 0.4609375,
+              "ci95": [
+                0.4036458333333333,
+                0.5182291666666666
+              ]
+            },
+            "strict": {
+              "delta": 0.765625,
+              "ci95": [
+                0.6953125,
+                0.8333333333333334
+              ]
+            },
+            "fact": {
+              "delta": 0.4609375,
+              "ci95": [
+                0.4036458333333333,
+                0.5182291666666666
+              ]
+            }
+          }
+        },
+        "after": {
+          "prompts": 384,
+          "exact": 181,
+          "strict": 297,
+          "fact": 181,
+          "outcomes": {
+            "exact_sentence": 181,
+            "partial_fact": 0,
+            "opposite_sentence": 93,
+            "extra_sentence": 23,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 87,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 192,
+          "paired": 40,
+          "paired_fact": 40,
+          "paired_literal": 137,
+          "identical": 120,
+          "both_orders": 14,
+          "order_tests": 96,
+          "both_assignments": 12,
+          "assignment_tests": 96,
+          "all_eight": 4,
+          "scenario_formats": 48,
+          "vs_base": {
+            "scenarios": 48,
+            "paired": {
+              "delta": 0.20833333333333334,
+              "ci95": [
+                0.13020833333333334,
+                0.2916666666666667
+              ]
+            },
+            "exact": {
+              "delta": 0.4713541666666667,
+              "ci95": [
+                0.4114583333333333,
+                0.5338541666666666
+              ]
+            },
+            "strict": {
+              "delta": 0.7734375,
+              "ci95": [
+                0.7083333333333334,
+                0.8359375
+              ]
+            },
+            "fact": {
+              "delta": 0.4713541666666667,
+              "ci95": [
+                0.4114583333333333,
+                0.5338541666666666
+              ]
+            }
+          }
+        },
+        "record": {
+          "prompts": 384,
+          "exact": 181,
+          "strict": 288,
+          "fact": 181,
+          "outcomes": {
+            "exact_sentence": 181,
+            "partial_fact": 0,
+            "opposite_sentence": 78,
+            "extra_sentence": 29,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 96,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 192,
+          "paired": 42,
+          "paired_fact": 42,
+          "paired_literal": 126,
+          "identical": 103,
+          "both_orders": 12,
+          "order_tests": 96,
+          "both_assignments": 12,
+          "assignment_tests": 96,
+          "all_eight": 3,
+          "scenario_formats": 48,
+          "vs_base": {
+            "scenarios": 48,
+            "paired": {
+              "delta": 0.21875,
+              "ci95": [
+                0.14583333333333334,
+                0.296875
+              ]
+            },
+            "exact": {
+              "delta": 0.4713541666666667,
+              "ci95": [
+                0.4088541666666667,
+                0.5338541666666666
+              ]
+            },
+            "strict": {
+              "delta": 0.75,
+              "ci95": [
+                0.6744791666666666,
+                0.8229166666666666
+              ]
+            },
+            "fact": {
+              "delta": 0.4713541666666667,
+              "ci95": [
+                0.4088541666666667,
+                0.5338541666666666
+              ]
+            }
+          }
+        }
+      },
+      "reworded": {
+        "prompts": 1152,
+        "exact": 539,
+        "strict": 879,
+        "fact": 539,
+        "outcomes": {
+          "exact_sentence": 539,
+          "partial_fact": 0,
+          "opposite_sentence": 261,
+          "extra_sentence": 79,
+          "other_literal": 0,
+          "wrong_length": 0,
+          "nonspan": 273,
+          "empty": 0,
+          "unfinished": 0
+        },
+        "pairs": 576,
+        "paired": 120,
+        "paired_fact": 120,
+        "paired_literal": 395,
+        "identical": 336,
+        "both_orders": 37,
+        "order_tests": 288,
+        "both_assignments": 34,
+        "assignment_tests": 288,
+        "all_eight": 9,
+        "scenario_formats": 144,
+        "vs_base": {
+          "scenarios": 48,
+          "paired": {
+            "delta": 0.20833333333333334,
+            "ci95": [
+              0.1388888888888889,
+              0.28125
+            ]
+          },
+          "exact": {
+            "delta": 0.4678819444444444,
+            "ci95": [
+              0.40972222222222227,
+              0.5260416666666666
+            ]
+          },
+          "strict": {
+            "delta": 0.7630208333333334,
+            "ci95": [
+              0.6961805555555555,
+              0.8263888888888888
+            ]
+          },
+          "fact": {
+            "delta": 0.4678819444444444,
+            "ci95": [
+              0.40972222222222227,
+              0.5260416666666666
+            ]
+          }
+        }
+      },
+      "positions": {
+        "1_of_2": {
+          "prompts": 512,
+          "exact": 290,
+          "strict": 409,
+          "fact": 290,
+          "outcomes": {
+            "exact_sentence": 290,
+            "partial_fact": 0,
+            "opposite_sentence": 119,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 103,
+            "empty": 0,
+            "unfinished": 0
+          }
+        },
+        "2_of_2": {
+          "prompts": 512,
+          "exact": 304,
+          "strict": 412,
+          "fact": 304,
+          "outcomes": {
+            "exact_sentence": 304,
+            "partial_fact": 0,
+            "opposite_sentence": 108,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 100,
+            "empty": 0,
+            "unfinished": 0
+          }
+        },
+        "1_of_3": {
+          "prompts": 168,
+          "exact": 33,
+          "strict": 109,
+          "fact": 33,
+          "outcomes": {
+            "exact_sentence": 33,
+            "partial_fact": 0,
+            "opposite_sentence": 36,
+            "extra_sentence": 40,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 59,
+            "empty": 0,
+            "unfinished": 0
+          }
+        },
+        "2_of_3": {
+          "prompts": 176,
+          "exact": 73,
+          "strict": 132,
+          "fact": 73,
+          "outcomes": {
+            "exact_sentence": 73,
+            "partial_fact": 0,
+            "opposite_sentence": 31,
+            "extra_sentence": 28,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 44,
+            "empty": 0,
+            "unfinished": 0
+          }
+        },
+        "3_of_3": {
+          "prompts": 168,
+          "exact": 17,
+          "strict": 106,
+          "fact": 17,
+          "outcomes": {
+            "exact_sentence": 17,
+            "partial_fact": 0,
+            "opposite_sentence": 53,
+            "extra_sentence": 36,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 62,
+            "empty": 0,
+            "unfinished": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "unpinned-rep1",
+      "matching": 118,
+      "overall": {
+        "prompts": 1536,
+        "exact": 878,
+        "strict": 1233,
+        "fact": 878,
+        "outcomes": {
+          "exact_sentence": 878,
+          "partial_fact": 0,
+          "opposite_sentence": 224,
+          "extra_sentence": 131,
+          "other_literal": 0,
+          "wrong_length": 0,
+          "nonspan": 303,
+          "empty": 0,
+          "unfinished": 0
+        },
+        "pairs": 768,
+        "paired": 264,
+        "paired_fact": 264,
+        "paired_literal": 539,
+        "identical": 294,
+        "both_orders": 96,
+        "order_tests": 384,
+        "both_assignments": 98,
+        "assignment_tests": 384,
+        "all_eight": 30,
+        "scenario_formats": 192,
+        "vs_base": {
+          "scenarios": 48,
+          "paired": {
+            "delta": 0.34375,
+            "ci95": [
+              0.2578125,
+              0.4296875
+            ]
+          },
+          "exact": {
+            "delta": 0.5501302083333334,
+            "ci95": [
+              0.4973958333333333,
+              0.603515625
+            ]
+          },
+          "strict": {
+            "delta": 0.7408854166666666,
+            "ci95": [
+              0.6686197916666666,
+              0.80859375
+            ]
+          },
+          "fact": {
+            "delta": 0.5436197916666666,
+            "ci95": [
+              0.4908854166666667,
+              0.5970052083333334
+            ]
+          },
+          "scenario_sign": {
+            "improved": 24,
+            "declined": 0,
+            "tied": 24,
+            "p_two_sided": 1.1920928955078125e-07
+          }
+        },
+        "unique_displays": 192,
+        "paired_in_all_formats": 51
+      },
+      "groups": {
+        "direct": {
+          "prompts": 512,
+          "exact": 393,
+          "strict": 448,
+          "fact": 393,
+          "outcomes": {
+            "exact_sentence": 393,
+            "partial_fact": 0,
+            "opposite_sentence": 55,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 64,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 256,
+          "paired": 139,
+          "paired_fact": 139,
+          "paired_literal": 194,
+          "identical": 57,
+          "both_orders": 57,
+          "order_tests": 128,
+          "both_assignments": 56,
+          "assignment_tests": 128,
+          "all_eight": 19,
+          "scenario_formats": 64,
+          "vs_base": {
+            "scenarios": 16,
+            "paired": {
+              "delta": 0.54296875,
+              "ci95": [
+                0.34765625,
+                0.73828125
+              ]
+            },
+            "exact": {
+              "delta": 0.740234375,
+              "ci95": [
+                0.642578125,
+                0.837890625
+              ]
+            },
+            "strict": {
+              "delta": 0.794921875,
+              "ci95": [
+                0.6875,
+                0.89453125
+              ]
+            },
+            "fact": {
+              "delta": 0.732421875,
+              "ci95": [
+                0.6328125,
+                0.83203125
+              ]
+            }
+          }
+        },
+        "near": {
+          "prompts": 512,
+          "exact": 375,
+          "strict": 437,
+          "fact": 375,
+          "outcomes": {
+            "exact_sentence": 375,
+            "partial_fact": 0,
+            "opposite_sentence": 62,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 75,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 256,
+          "paired": 125,
+          "paired_fact": 125,
+          "paired_literal": 187,
+          "identical": 63,
+          "both_orders": 39,
+          "order_tests": 128,
+          "both_assignments": 42,
+          "assignment_tests": 128,
+          "all_eight": 11,
+          "scenario_formats": 64,
+          "vs_base": {
+            "scenarios": 16,
+            "paired": {
+              "delta": 0.48828125,
+              "ci95": [
+                0.32421875,
+                0.64453125
+              ]
+            },
+            "exact": {
+              "delta": 0.716796875,
+              "ci95": [
+                0.62109375,
+                0.806640625
+              ]
+            },
+            "strict": {
+              "delta": 0.794921875,
+              "ci95": [
+                0.689453125,
+                0.884765625
+              ]
+            },
+            "fact": {
+              "delta": 0.70703125,
+              "ci95": [
+                0.61328125,
+                0.796875
+              ]
+            }
+          }
+        },
+        "extra": {
+          "prompts": 512,
+          "exact": 110,
+          "strict": 348,
+          "fact": 110,
+          "outcomes": {
+            "exact_sentence": 110,
+            "partial_fact": 0,
+            "opposite_sentence": 107,
+            "extra_sentence": 131,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 164,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 256,
+          "paired": 0,
+          "paired_fact": 0,
+          "paired_literal": 158,
+          "identical": 174,
+          "both_orders": 0,
+          "order_tests": 128,
+          "both_assignments": 0,
+          "assignment_tests": 128,
+          "all_eight": 0,
+          "scenario_formats": 64,
+          "vs_base": {
+            "scenarios": 16,
+            "paired": {
+              "delta": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "exact": {
+              "delta": 0.193359375,
+              "ci95": [
+                0.107421875,
+                0.28125
+              ]
+            },
+            "strict": {
+              "delta": 0.6328125,
+              "ci95": [
+                0.47265625,
+                0.779296875
+              ]
+            },
+            "fact": {
+              "delta": 0.19140625,
+              "ci95": [
+                0.107421875,
+                0.27734375
+              ]
+            }
+          }
+        }
+      },
+      "formats": {
+        "plain": {
+          "prompts": 384,
+          "exact": 224,
+          "strict": 308,
+          "fact": 224,
+          "outcomes": {
+            "exact_sentence": 224,
+            "partial_fact": 0,
+            "opposite_sentence": 54,
+            "extra_sentence": 30,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 76,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 192,
+          "paired": 68,
+          "paired_fact": 68,
+          "paired_literal": 133,
+          "identical": 65,
+          "both_orders": 26,
+          "order_tests": 96,
+          "both_assignments": 26,
+          "assignment_tests": 96,
+          "all_eight": 9,
+          "scenario_formats": 48,
+          "vs_base": {
+            "scenarios": 48,
+            "paired": {
+              "delta": 0.3541666666666667,
+              "ci95": [
+                0.2604166666666667,
+                0.4427083333333333
+              ]
+            },
+            "exact": {
+              "delta": 0.4973958333333333,
+              "ci95": [
+                0.4375,
+                0.5572916666666666
+              ]
+            },
+            "strict": {
+              "delta": 0.5546875,
+              "ci95": [
+                0.4505208333333333,
+                0.6588541666666666
+              ]
+            },
+            "fact": {
+              "delta": 0.4713541666666667,
+              "ci95": [
+                0.40625,
+                0.5338541666666666
+              ]
+            }
+          }
+        },
+        "before": {
+          "prompts": 384,
+          "exact": 220,
+          "strict": 304,
+          "fact": 220,
+          "outcomes": {
+            "exact_sentence": 220,
+            "partial_fact": 0,
+            "opposite_sentence": 54,
+            "extra_sentence": 30,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 80,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 192,
+          "paired": 68,
+          "paired_fact": 68,
+          "paired_literal": 134,
+          "identical": 74,
+          "both_orders": 24,
+          "order_tests": 96,
+          "both_assignments": 27,
+          "assignment_tests": 96,
+          "all_eight": 8,
+          "scenario_formats": 48,
+          "vs_base": {
+            "scenarios": 48,
+            "paired": {
+              "delta": 0.3541666666666667,
+              "ci95": [
+                0.265625,
+                0.4427083333333333
+              ]
+            },
+            "exact": {
+              "delta": 0.5729166666666666,
+              "ci95": [
+                0.515625,
+                0.6302083333333334
+              ]
+            },
+            "strict": {
+              "delta": 0.7916666666666666,
+              "ci95": [
+                0.7135416666666666,
+                0.8645833333333334
+              ]
+            },
+            "fact": {
+              "delta": 0.5729166666666666,
+              "ci95": [
+                0.515625,
+                0.6302083333333334
+              ]
+            }
+          }
+        },
+        "after": {
+          "prompts": 384,
+          "exact": 216,
+          "strict": 308,
+          "fact": 216,
+          "outcomes": {
+            "exact_sentence": 216,
+            "partial_fact": 0,
+            "opposite_sentence": 60,
+            "extra_sentence": 32,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 76,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 192,
+          "paired": 62,
+          "paired_fact": 62,
+          "paired_literal": 135,
+          "identical": 78,
+          "both_orders": 22,
+          "order_tests": 96,
+          "both_assignments": 22,
+          "assignment_tests": 96,
+          "all_eight": 6,
+          "scenario_formats": 48,
+          "vs_base": {
+            "scenarios": 48,
+            "paired": {
+              "delta": 0.3229166666666667,
+              "ci95": [
+                0.234375,
+                0.4114583333333333
+              ]
+            },
+            "exact": {
+              "delta": 0.5625,
+              "ci95": [
+                0.5078125,
+                0.6197916666666666
+              ]
+            },
+            "strict": {
+              "delta": 0.8020833333333334,
+              "ci95": [
+                0.7213541666666666,
+                0.875
+              ]
+            },
+            "fact": {
+              "delta": 0.5625,
+              "ci95": [
+                0.5078125,
+                0.6197916666666666
+              ]
+            }
+          }
+        },
+        "record": {
+          "prompts": 384,
+          "exact": 218,
+          "strict": 313,
+          "fact": 218,
+          "outcomes": {
+            "exact_sentence": 218,
+            "partial_fact": 0,
+            "opposite_sentence": 56,
+            "extra_sentence": 39,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 71,
+            "empty": 0,
+            "unfinished": 0
+          },
+          "pairs": 192,
+          "paired": 66,
+          "paired_fact": 66,
+          "paired_literal": 137,
+          "identical": 77,
+          "both_orders": 24,
+          "order_tests": 96,
+          "both_assignments": 23,
+          "assignment_tests": 96,
+          "all_eight": 7,
+          "scenario_formats": 48,
+          "vs_base": {
+            "scenarios": 48,
+            "paired": {
+              "delta": 0.34375,
+              "ci95": [
+                0.2552083333333333,
+                0.4322916666666667
+              ]
+            },
+            "exact": {
+              "delta": 0.5677083333333334,
+              "ci95": [
+                0.5130208333333334,
+                0.6223958333333334
+              ]
+            },
+            "strict": {
+              "delta": 0.8151041666666666,
+              "ci95": [
+                0.7421875,
+                0.8802083333333334
+              ]
+            },
+            "fact": {
+              "delta": 0.5677083333333334,
+              "ci95": [
+                0.5130208333333334,
+                0.6223958333333334
+              ]
+            }
+          }
+        }
+      },
+      "reworded": {
+        "prompts": 1152,
+        "exact": 654,
+        "strict": 925,
+        "fact": 654,
+        "outcomes": {
+          "exact_sentence": 654,
+          "partial_fact": 0,
+          "opposite_sentence": 170,
+          "extra_sentence": 101,
+          "other_literal": 0,
+          "wrong_length": 0,
+          "nonspan": 227,
+          "empty": 0,
+          "unfinished": 0
+        },
+        "pairs": 576,
+        "paired": 196,
+        "paired_fact": 196,
+        "paired_literal": 406,
+        "identical": 229,
+        "both_orders": 70,
+        "order_tests": 288,
+        "both_assignments": 72,
+        "assignment_tests": 288,
+        "all_eight": 21,
+        "scenario_formats": 144,
+        "vs_base": {
+          "scenarios": 48,
+          "paired": {
+            "delta": 0.34027777777777773,
+            "ci95": [
+              0.2552083333333333,
+              0.42534722222222227
+            ]
+          },
+          "exact": {
+            "delta": 0.5677083333333334,
+            "ci95": [
+              0.5130208333333334,
+              0.623263888888889
+            ]
+          },
+          "strict": {
+            "delta": 0.8029513888888888,
+            "ci95": [
+              0.7274305555555555,
+              0.8715277777777778
+            ]
+          },
+          "fact": {
+            "delta": 0.5677083333333334,
+            "ci95": [
+              0.5130208333333334,
+              0.623263888888889
+            ]
+          }
+        }
+      },
+      "positions": {
+        "1_of_2": {
+          "prompts": 512,
+          "exact": 357,
+          "strict": 440,
+          "fact": 357,
+          "outcomes": {
+            "exact_sentence": 357,
+            "partial_fact": 0,
+            "opposite_sentence": 83,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 72,
+            "empty": 0,
+            "unfinished": 0
+          }
+        },
+        "2_of_2": {
+          "prompts": 512,
+          "exact": 411,
+          "strict": 445,
+          "fact": 411,
+          "outcomes": {
+            "exact_sentence": 411,
+            "partial_fact": 0,
+            "opposite_sentence": 34,
+            "extra_sentence": 0,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 67,
+            "empty": 0,
+            "unfinished": 0
+          }
+        },
+        "1_of_3": {
+          "prompts": 168,
+          "exact": 13,
+          "strict": 127,
+          "fact": 13,
+          "outcomes": {
+            "exact_sentence": 13,
+            "partial_fact": 0,
+            "opposite_sentence": 47,
+            "extra_sentence": 67,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 41,
+            "empty": 0,
+            "unfinished": 0
+          }
+        },
+        "2_of_3": {
+          "prompts": 176,
+          "exact": 76,
+          "strict": 116,
+          "fact": 76,
+          "outcomes": {
+            "exact_sentence": 76,
+            "partial_fact": 0,
+            "opposite_sentence": 14,
+            "extra_sentence": 26,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 60,
+            "empty": 0,
+            "unfinished": 0
+          }
+        },
+        "3_of_3": {
+          "prompts": 168,
+          "exact": 21,
+          "strict": 105,
+          "fact": 21,
+          "outcomes": {
+            "exact_sentence": 21,
+            "partial_fact": 0,
+            "opposite_sentence": 46,
+            "extra_sentence": 38,
+            "other_literal": 0,
+            "wrong_length": 0,
+            "nonspan": 63,
+            "empty": 0,
+            "unfinished": 0
+          }
+        }
+      }
+    }
+  ],
+  "controls": {
+    "first": {
+      "overall": {
+        "paired": 0,
+        "pairs": 768,
+        "prompts": 1536,
+        "exact": 680,
+        "strict": 1536
+      },
+      "groups": {
+        "direct": {
+          "paired": 0,
+          "pairs": 256
+        },
+        "near": {
+          "paired": 0,
+          "pairs": 256
+        },
+        "extra": {
+          "paired": 0,
+          "pairs": 256
+        }
+      },
+      "formats": {
+        "plain": {
+          "paired": 0,
+          "pairs": 192
+        },
+        "before": {
+          "paired": 0,
+          "pairs": 192
+        },
+        "after": {
+          "paired": 0,
+          "pairs": 192
+        },
+        "record": {
+          "paired": 0,
+          "pairs": 192
+        }
+      },
+      "reworded": {
+        "paired": 0,
+        "pairs": 576
+      }
+    },
+    "last": {
+      "overall": {
+        "paired": 0,
+        "pairs": 768,
+        "prompts": 1536,
+        "exact": 680,
+        "strict": 1536
+      },
+      "groups": {
+        "direct": {
+          "paired": 0,
+          "pairs": 256
+        },
+        "near": {
+          "paired": 0,
+          "pairs": 256
+        },
+        "extra": {
+          "paired": 0,
+          "pairs": 256
+        }
+      },
+      "formats": {
+        "plain": {
+          "paired": 0,
+          "pairs": 192
+        },
+        "before": {
+          "paired": 0,
+          "pairs": 192
+        },
+        "after": {
+          "paired": 0,
+          "pairs": 192
+        },
+        "record": {
+          "paired": 0,
+          "pairs": 192
+        }
+      },
+      "reworded": {
+        "paired": 0,
+        "pairs": 576
+      }
+    },
+    "word_overlap": {
+      "overall": {
+        "paired": 412,
+        "pairs": 768,
+        "prompts": 1536,
+        "exact": 1096,
+        "strict": 1536
+      },
+      "groups": {
+        "direct": {
+          "paired": 174,
+          "pairs": 256
+        },
+        "near": {
+          "paired": 238,
+          "pairs": 256
+        },
+        "extra": {
+          "paired": 0,
+          "pairs": 256
+        }
+      },
+      "formats": {
+        "plain": {
+          "paired": 106,
+          "pairs": 192
+        },
+        "before": {
+          "paired": 106,
+          "pairs": 192
+        },
+        "after": {
+          "paired": 100,
+          "pairs": 192
+        },
+        "record": {
+          "paired": 100,
+          "pairs": 192
+        }
+      },
+      "reworded": {
+        "paired": 306,
+        "pairs": 576
+      }
+    }
+  }
+}

@@ -1,6 +1,7 @@
 // Run with Bun. Both long reads are static, including all tables, charts and references.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { archive, notebook } from './foundation.mjs';
+import { title as paperTitle, subtitle, overview, manuscript, abstract, paperRefs } from './paper.mjs';
 const root = new URL('../', import.meta.url);
 const read = name => readFileSync(new URL(name, root), 'utf8');
 const runs = JSON.parse(read('docs/history.json'));
@@ -22,7 +23,8 @@ ${detail}
 }
 const original = read('index.html');
 const home = original.replace(/<!-- history:begin -->[\s\S]*?<!-- history:end -->/, () =>
-  `<!-- history:begin -->\n${history(false).replace(/^/gm, '        ')}\n        <!-- history:end -->`);
+  `<!-- history:begin -->\n${history(false).replace(/^/gm, '        ')}\n        <!-- history:end -->`)
+  .replace(/<!-- pairs:begin -->[\s\S]*?<!-- pairs:end -->/, () => `<!-- pairs:begin -->\n${overview()}\n        <!-- pairs:end -->`);
 if (!home.includes('id="run-005"')) throw Error('Missing history');
 if (home !== original) {
   if (process.argv.includes('--check')) throw Error('Stale history on overview');
@@ -136,7 +138,8 @@ function systemCard() {
 
 function build(slug, title, description, alt, sections) {
   const canonical = site + slug + '/';
-  const name = 'Your Thoughts in AI: ' + title;
+  const paper = slug === 'paper';
+  const name = paper ? paperTitle + ': ' + subtitle : 'Your Thoughts in AI: ' + title;
   const head = between('<!doctype html>', '  <link rel="preload" href="/veil.js"')
     .replace('<html lang="en">', `<html lang="en" data-edition="${slug}">`)
     .replaceAll('Your Thoughts in AI', name)
@@ -159,18 +162,19 @@ ${header}<main id="main" tabindex="-1">
 <div class="book">
   <div class="cover">
     <a href="/">Your Thoughts in AI</a>
-    <div class="book-title"><h1>${title}</h1>${emblem(slug)}</div>
-    <p class="deck">${description}</p>
+    <div class="book-title"><h1>${paper ? paperTitle : title}</h1>${paper ? '' : emblem(slug)}</div>
+    <p class="deck">${paper ? subtitle : description}</p>
     <p class="byline">mercuriusdream · 13 December 2026</p>
     <div class="resources">
       <a href="/${slug}.pdf">${title} (PDF)</a>
-      ${slug === 'deep-dive' ? '<a href="#foundation">Foundation · 15 articles</a>' : '<a href="/deep-dive/#foundation">Foundation</a>'}
+      ${paper ? '<a href="#glance">At a glance</a><a href="#sizes">Precision</a><a href="/paper.md">Markdown</a>' : slug === 'deep-dive' ? '<a href="#foundation">Foundation · 15 articles</a>' : '<a href="/deep-dive/#foundation">Foundation</a>'}
 ${system ? '      <a href="/model-card/">005 model card</a><a href="https://huggingface.co/datasets/MercuriusDream/foundation-measurements">Dataset</a>' : slug === 'model-card' ? `      <a href="${hub}#run-locally">Run on CPU</a>` : ''}
       <a href="/references.bib">BibTeX</a>
       <a href="${hub}"><img src="/huggingface.svg" alt="" width="95" height="88">Weights</a>
     </div>
   </div>
-  <details class="contents" open>
+${paper ? `<div class="abstract"><h2>Abstract</h2><p>${abstract}</p></div>` : ''}
+  <details class="contents"${paper ? '' : ' open'}>
     <summary>Contents</summary>
     <nav aria-label="Contents"><ol>
 ${index}
@@ -179,7 +183,7 @@ ${index}
   </details>
 ${content}
 ${slug === 'deep-dive' ? archive() : ''}
-${refs}
+${paper ? refs.replace('</ol>', paperRefs() + '</ol>') : refs}
   <p class="credit"><a href="/">Overview</a> · ${other} · <a href="/report.pdf">Report</a> · <a href="/supplement.pdf">Supplement</a> · <a href="/references.bib">BibTeX</a></p>
 </div>
 </main>
@@ -190,6 +194,8 @@ ${footer}`;
   } else writeFileSync(new URL(path, root), html);
   console.log(`${path}: ${sections.length} sections`);
 }
+build('paper', 'Paper', 'A model copied valid spans on both questions in 524 pairs, yet chose both requested sentences on just 162. Compare five checkpoints, three controls and six storage formats.',
+  'When copying is not answering. Out of 768 pairs, the model got both right on 162, one on 393 and neither on 213.', manuscript());
 build('deep-dive', 'Deep dive',
   'My model matched 128 summaries to the right replies. When I asked it to copy a few words, it succeeded 66 times. I rephrased the request. It missed all 128.',
   'Your Thoughts in AI — Deep dive. A teal curve shows validation loss falling from 2.676 to 2.384 over 9,728 updates.', dive());

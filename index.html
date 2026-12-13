@@ -66,6 +66,7 @@
       <a class="chip home-link" href="https://mercuriusdream.com/" aria-label="Back to 霧雲"><span lang="ja">霧雲</span></a>
       <nav class="editions" aria-label="Research pages">
         <a href="/" aria-current="page">Overview</a>
+        <a href="/paper/">Paper</a>
         <a href="/deep-dive/">Deep dive</a>
         <a href="/system-card/">System card</a>
       </nav>
@@ -120,6 +121,20 @@
         <a href="/supplement.pdf">Methods and results (PDF)</a>
         <a href="/references.bib">BibTeX</a>
       </nav>
+
+      <section id="at-a-glance">
+        <h2>One passage, two questions</h2>
+        <p>I got 717 correct answers to 1,536 questions. But on 393 pairs, the model got just one question right. Here’s how often each checkpoint got both.</p>
+        <!-- pairs:begin -->
+<figure class="study-plot overview6" aria-label="Pairs by number of correct answers"><div class="partitions"><div class="key6"><span>Method</span><span></span><span>Both</span><span>One</span><span>Neither</span></div><div data-series="base" data-detail="Base · 0 both, 33 one, 735 neither. 2.1% of questions, 0.0% of pairs correct."><span>Base</span><span class="band" aria-hidden="true"><i style="width:0%"></i><i style="width:4.2969%"></i><i style="width:95.7031%"></i></span><span>0</span><span>33</span><span>735</span></div>
+<div data-series="plain-control" data-detail="Plain · 37 both, 95 one, 636 neither. 11.0% of questions, 4.8% of pairs correct."><span>Plain</span><span class="band" aria-hidden="true"><i style="width:4.8177%"></i><i style="width:12.3698%"></i><i style="width:82.8125%"></i></span><span>37</span><span>95</span><span>636</span></div>
+<div data-series="tight-kl" data-detail="Tight KL · 174 both, 406 one, 188 neither. 49.1% of questions, 22.7% of pairs correct."><span>Tight KL</span><span class="band" aria-hidden="true"><i style="width:22.6563%"></i><i style="width:52.8646%"></i><i style="width:24.4792%"></i></span><span>174</span><span>406</span><span>188</span></div>
+<div data-series="main" data-detail="Main · 162 both, 393 one, 213 neither. 46.7% of questions, 21.1% of pairs correct."><span>Main</span><span class="band" aria-hidden="true"><i style="width:21.0938%"></i><i style="width:51.1719%"></i><i style="width:27.7344%"></i></span><span>162</span><span>393</span><span>213</span></div>
+<div data-series="unpinned-rep1" data-detail="Unpinned · 264 both, 350 one, 154 neither. 57.2% of questions, 34.4% of pairs correct."><span>Unpinned</span><span class="band" aria-hidden="true"><i style="width:34.375%"></i><i style="width:45.5729%"></i><i style="width:20.0521%"></i></span><span>264</span><span>350</span><span>154</span></div>
+<div data-series="word_overlap" data-detail="Overlap · 412 both, 272 one, 84 neither. 71.4% of questions, 53.6% of pairs correct."><span>Overlap</span><span class="band" aria-hidden="true"><i style="width:53.6458%"></i><i style="width:35.4167%"></i><i style="width:10.9375%"></i></span><span>412</span><span>272</span><span>84</span></div></div><figcaption>Each bar covers 768 pairs. Overlap picks the sentence with the most words in common with the request. <a href="/paper/#controls">Compare the rules</a>.</figcaption></figure>
+        <!-- pairs:end -->
+        <p><a href="/paper/">When copying is not answering</a> · <a href="/paper.pdf">Paper (PDF)</a> · <a href="/paper/#compression">Compare weight formats</a></p>
+      </section>
 
       <section id="interviews">
         <h2>The interviews <span class="draft" aria-hidden="true">about AI</span></h2>
@@ -749,7 +764,7 @@
       <section id="weights">
         <h2>Weights <span class="draft" aria-hidden="true">to be released</span></h2>
         <p>I released <a href="https://huggingface.co/MercuriusDream/reasoning_extraction">five checkpoints on Hugging Face</a>. The default is <code>main</code>. Choose <code>base</code> to study the model before the synthetic quotation runs.</p>
-        <p>To try it on your own CPU, use the <a href="https://huggingface.co/MercuriusDream/reasoning_extraction#run-locally">offline runner</a>. I also packed <code>main</code> and its tokenizer into <a href="https://huggingface.co/MercuriusDream/foundation005-native-gguf">one FP32 GGUF</a>. It needs the included Python runner because the decoder mixes information across layers differently from a standard Llama model.</p>
+        <p>To try it on your own CPU, use the <a href="https://huggingface.co/MercuriusDream/reasoning_extraction#run-locally">offline runner</a>. I also packed <code>main</code> and its tokenizer into <a href="https://huggingface.co/MercuriusDream/foundation005-native-gguf">one FP32 GGUF</a>. I released all five checkpoints at <a href="/paper/#compression">six storage precisions</a>, down to Q4_0. The GGUF files need the included Python runner because the decoder mixes information across layers differently from a standard Llama model.</p>
         <p>I kept raw transcripts out of the release. To check for memorized text, I gave <code>base</code> a question and the first eight answer tokens. Across 762 training pairs and 762 fresh pairs, it reproduced the next eight tokens in a row zero times. I tested one decoding rule and one prefix length. Other prompts and <code>main</code> remain untested for this behavior.</p>
         <p>The model can invent text. Never attribute a generated answer to a participant.</p>
       </section>
@@ -775,6 +790,7 @@
       </section>
 
       <nav class="continue" aria-label="Further reading">
+        <a href="/paper/">Paper <span>Compare five checkpoints and six storage formats</span></a>
         <a href="/deep-dive/">Deep dive <span>From the first search index to the last blind test</span></a>
         <a href="/deep-dive/#foundation">Foundation <span>Fifteen articles on the experiments behind the release</span></a>
         <a href="/system-card/">System card <span>Compare 001–005, their data and their limitations</span></a>

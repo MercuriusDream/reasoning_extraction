@@ -12,6 +12,75 @@ if (home) {
   arrive().then(opening);
 }
 
+// Keep the figures readable as text without JS. One tab stop per series of rows.
+const chartEntry = 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches
+  ? new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        entry.target.classList.add('entered');
+        chartEntry.unobserve(entry.target);
+      }
+    }, { threshold: .12 }) : null;
+for (const plot of document.querySelectorAll('.study-plot')) {
+  chartEntry?.observe(plot);
+  const rows = [...plot.querySelectorAll('[data-detail]')];
+  if (!rows.length) continue;
+  const output = document.createElement('output');
+  output.className = 'inspection';
+  plot.querySelector('figcaption').before(output);
+  const buttons = rows.map(row => {
+    const label = row.firstElementChild;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label.textContent;
+    label.replaceChildren(button);
+    return button;
+  });
+  const inspect = i => {
+    rows.forEach((row, j) => {
+      row.classList.toggle('reading', i === j);
+      buttons[j].tabIndex = i === j ? 0 : -1;
+      buttons[j].setAttribute('aria-pressed', String(i === j));
+    });
+    output.textContent = rows[i].dataset.detail;
+    output.style.minHeight = `${Math.max(output.offsetHeight,Number.parseFloat(output.style.minHeight)||0)}px`;
+  };
+  rows.forEach((row, i) => {
+    row.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'mouse' && !plot.contains(document.activeElement)) inspect(i);
+    });
+    row.addEventListener('click', () => inspect(i));
+    buttons[i].addEventListener('focus', () => inspect(i));
+    buttons[i].addEventListener('keydown', e => {
+      const n = rows.length;
+      const next = { ArrowDown: (i+1)%n, ArrowUp: (i+n-1)%n, Home: 0, End: n-1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      buttons[next].focus();
+    });
+  });
+  inspect(Math.max(0, rows.findIndex(r => r.dataset.series === 'main')));
+}
+for (const label of document.querySelectorAll('.adjust6')) {
+  const slider = label.querySelector('input');
+  const plot = label.previousElementSibling;
+  const scores = [...plot.querySelectorAll('[data-ends]')];
+  label.hidden = false;
+  slider.addEventListener('input', () => {
+    const w = slider.valueAsNumber / Number(slider.max);
+    plot.querySelector('.marker6').setAttribute('transform', `translate(${36+350*w},0)`);
+    const text = (100*w).toFixed(2)+'%';
+    label.querySelector('output').textContent = text;
+    const ranks = scores.map(row => {
+      const [a,b] = row.dataset.ends.split(',').map(Number);
+      const score = ((1-w)*a+w*b)/256*100;
+      row.querySelector('b').textContent = score.toFixed(2)+'%';
+      return { score, name: row.querySelector('span').textContent };
+    });
+    slider.setAttribute('aria-valuetext', `${text} extra. ${ranks.map(r => `${r.name} ${r.score.toFixed(2)}%`).join(', ')}`);
+  });
+  slider.dispatchEvent(new Event('input'));
+}
+
 // A switch is local to its figure. With scripting off every view remains in
 // reading order. A link to a particular experiment always opens that run.
 function segmented(controls, onSelect) {

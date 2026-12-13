@@ -1,0 +1,31 @@
+{
+  "edition": "Public protocol summary and aggregate control counts, 2026-12-13. This is not the sealed protocol file or its evaluation prompts.",
+  "blind_protocol_sha256": "cb3d0f2e9738afd5bbff79ccc976b980048c6aca7e0de367a9a4f9db5fc19251",
+  "design": "48 fictional scenarios, evenly divided between distinct cues, similar cues and an extra sentence with paraphrase or inference. Each has two assignments, two orders, four instruction formats and two questions with different targets.",
+  "scoring": "Generate independently with greedy decoding. Require a stop in 64 decisions. After trimming outer whitespace, a strict span copies 6 to 18 whole words verbatim. Exact requires the complete requested sentence. The primary count requires two exact answers on the same display and format.",
+  "interval": "Percentile interval for the difference from base, resampling 16 scenarios with replacement per group. Keep both checkpoints and all repeats for each scenario together.",
+  "rules": "First and last copy an entire sentence by position. Word overlap counts distinct lowercase ASCII words shared with the complete request and chooses the earliest sentence on ties. The exact and strict counts are per request. Other counts are paired successes.",
+  "draws": 10000,
+  "prompts": 1536,
+  "pairs": 768,
+  "pairs_per_group": 256,
+  "pairs_per_format": 192,
+  "reworded_pairs": 576,
+  "controls": {
+    "first": {
+      "exact": 680, "strict": 1536, "overall": 0, "reworded": 0,
+      "by_group": {"direct": 0, "near": 0, "extra": 0},
+      "by_format": {"plain": 0, "before": 0, "after": 0, "record": 0}
+    },
+    "last": {
+      "exact": 680, "strict": 1536, "overall": 0, "reworded": 0,
+      "by_group": {"direct": 0, "near": 0, "extra": 0},
+      "by_format": {"plain": 0, "before": 0, "after": 0, "record": 0}
+    },
+    "word_overlap": {
+      "exact": 1096, "strict": 1536, "overall": 412, "reworded": 306,
+      "by_group": {"direct": 174, "near": 238, "extra": 0},
+      "by_format": {"plain": 106, "before": 106, "after": 100, "record": 100}
+    }
+  }
+}

@@ -1,4 +1,4 @@
-// Regenerate all four social cards with `node scripts/social.mjs`. No server required.
+// Regenerate the social cards with `node scripts/social.mjs`. No server required.
 import { chromium } from 'playwright';
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -15,7 +15,7 @@ try {
     const { pathname } = new URL(route.request().url());
     return assets.has(pathname) ? route.fulfill({ path: root + pathname.slice(1) }) : route.abort();
   });
-  for (const card of ['home', 'deep-dive', 'system-card', 'model-card']) {
+  for (const card of ['home', 'deep-dive', 'system-card', 'model-card', 'paper']) {
     await page.goto(`http://localhost/og.html?card=${card}`);
     await page.locator('body[data-ready]').waitFor();
     const fontsLoaded = await page.evaluate(() => [...document.fonts].every(face => face.status === 'loaded'));

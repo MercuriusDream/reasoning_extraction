@@ -4,6 +4,7 @@ const origin = 'https://extraction.mercuriusdream.com';
 const publications = [
   ['/', '/report.pdf'],
   ['/deep-dive/', '/deep-dive.pdf'],
+  ['/paper/', '/paper.pdf'],
   ['/model-card/', '/model-card.pdf'],
   ['/system-card/', '/system-card.pdf'],
 ];
@@ -52,7 +53,7 @@ for (const [path, pdf] of publications) {
     }
     await expect(page.locator('blockquote, q, iframe, textarea, [data-transcript], [data-excerpt]')).toHaveCount(0);
     const refs = page.locator('.refs > li');
-    await expect(refs).toHaveCount(10);
+    await expect(refs).toHaveCount(path === '/paper/' ? 16 : 10);
     expect(await refs.locator('a[href*="#cite-"]').evaluateAll(links => links.map(a => a.href)))
       .toEqual(Array.from({ length: 10 }, (_, i) => `${origin}/#cite-${i + 1}`));
     if (path !== '/') {
@@ -60,7 +61,7 @@ for (const [path, pdf] of publications) {
       await refs.locator('a[href="/#cite-1"]').click();
       await expect(page).toHaveURL(`${origin}/#cite-1`);
       await expect(page.locator('#cite-1')).toBeInViewport();
-      expect(await referenceList(page)).toEqual(references);
+      expect(await referenceList(page)).toEqual(references.slice(0,10));
     }
     expect(errors).toEqual([]);
   });
@@ -71,7 +72,7 @@ test('live assets and machine-readable evidence support cross-origin fetches', a
   const paths = [
     ...publications.flatMap(([path, pdf]) => [path, `${path}social-04.png`, pdf]),
     '/styles.css', '/site.js', '/veil.js', '/llms.txt', '/compute.json', '/corpus.json', '/losses.json',
-    '/training.json', '/stages.json', '/foundation.pdf', '/foundation.md', '/system-card.md', '/huggingface.svg', '/supplement.pdf', '/references.bib',
+    '/paper.md', '/precision.json', '/comparisons.json', '/training.json', '/stages.json', '/foundation.pdf', '/foundation.md', '/system-card.md', '/huggingface.svg', '/supplement.pdf', '/references.bib',
   ];
   const fetched = await page.evaluate(({ origin, paths }) => Promise.all(paths.map(async path => {
     const response = await fetch(origin + path);
@@ -92,6 +93,6 @@ test('live assets and machine-readable evidence support cross-origin fetches', a
     expect(result.bytes, result.path).toBeGreaterThan(100);
     if (result.path.endsWith('social-04.png')) expect(result.dimensions, result.path).toEqual([2400, 1260]);
     if (result.path.endsWith('.pdf')) expect(result.signature, result.path).toBe('%PDF-');
-    if (result.path.endsWith('.bib')) expect(result.entries, result.path).toBe(16);
+    if (result.path.endsWith('.bib')) expect(result.entries, result.path).toBe(23);
   }
 });

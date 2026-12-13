@@ -9,7 +9,7 @@ async function expectHeader(page) {
   await expect(heading).toHaveAccessibleName(title);
   await expect(heading).toHaveText(title); // Decorative wordplay must not leak into copied text.
   await expect(heading.locator('em')).toHaveCSS('font-style', 'normal');
-  await expect(page.locator('header a')).toHaveCount(4);
+  await expect(page.locator('header a')).toHaveCount(5);
   await expect(page.locator('.editions [aria-current="page"]')).toHaveText('Overview');
   await expect(page.locator('.home-link')).toHaveText('霧雲');
   await expect(page.locator('.voices[aria-hidden="true"]')).toHaveCount(2);
