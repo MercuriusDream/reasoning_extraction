@@ -1,0 +1,47 @@
+{
+  "release": {
+    "interviews": 187098,
+    "languages": 82,
+    "source": "docs/model/data.md — Source and selection. Anthropic, Your thoughts on AI, public release v1 (CC BY 4.0): https://institute.anthropic.com/your-thoughts-on-ai/download/"
+  },
+  "original": {
+    "interviews": 7712,
+    "source": "docs/model/data.md — Source and selection; Original interview counts. Distinct English interviews across training, validation and test, including the summary and feedback tasks."
+  },
+  "foundation_005_language": {
+    "interviews": 32768,
+    "question_answer_pairs": 471076,
+    "next_token_targets": 39845888,
+    "source": "FOUNDATION-005.md — Sampling and separation, Fresh language row (additional English training interviews and pairs); Language and supervised training (targets, excluding replay)."
+  },
+  "reply_test": {
+    "interviews": 256,
+    "reply_tokens": 143773,
+    "nats_per_reply_token": {
+      "003 language": 4.415,
+      "005 language": 3.996,
+      "005 mid": 4.123,
+      "005 SFT": 4.195,
+      "005 DPO": 4.19
+    },
+    "source": "FOUNDATION-005.md — Sampling and separation, Fresh language test column; Language modeling and answer matching, Reply column. Cross-entropy on the same held-out English replies, not validation loss. Values as reported to three decimal places."
+  },
+  "languages": {
+    "distinct_codes": 82,
+    "method": "Counted the language and country fields of every record in Anthropic Institute, Your thoughts on AI, public release v1, without reading interview text. Seven records have no country.",
+    "top": {
+      "en": 93372,
+      "es": 23744,
+      "pt": 12765,
+      "ja": 11787,
+      "fr": 11561,
+      "de": 7024,
+      "ko": 6308,
+      "it": 5276,
+      "ru": 3345,
+      "zh": 2426
+    },
+    "other_codes_total": 9490,
+    "source": "https://institute.anthropic.com/your-thoughts-on-ai/download/"
+  }
+}

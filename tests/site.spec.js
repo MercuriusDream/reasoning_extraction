@@ -46,8 +46,12 @@ test('forced colors retain readable heading and visible link focus', async ({ pa
   await page.keyboard.press('Tab');
   await expect(page.locator('.home-link')).toBeFocused();
   await expect(page.locator('.home-link')).not.toHaveCSS('outline-style', 'none');
-  await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'Weights', exact: true }).first()).toBeFocused();
+  for (const name of ['Weights', 'Source data', 'Research report (PDF)', 'Methods and results (PDF)', 'BibTeX', '[1] Study overview', '[2] Interview corpus']) {
+    await page.keyboard.press('Tab');
+    const link = page.getByRole('link', { name, exact: true }).first();
+    await expect(link).toBeFocused();
+    await expect(link).not.toHaveCSS('outline-style', 'none');
+  }
 });
 
 test('reduced motion bypasses the title and veil on arrival and departure', async ({ page }) => {
@@ -60,7 +64,9 @@ test('reduced motion bypasses the title and veil on arrival and departure', asyn
   });
   await page.goto('/#title=24,96,20,500', { referer: home });
   await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
-  await expect(page.locator('[data-carry], [data-veil], #carried-title')).toHaveCount(0);
+  await expect(page.locator('[data-carry], [data-veil], #carried-title, .reel')).toHaveCount(0);
+  await expect(page.locator('#weights .draft')).toBeHidden();
+  await expect(page.locator('figure').first()).toHaveCSS('transform', 'none');
   expect(await page.evaluate(() => window.veiled)).toBe(false);
   await page.locator('.home-link').click();
   await expect(page).toHaveURL(home);

@@ -32,8 +32,10 @@ function carry() {
   // The sibling has the plain title. Only the local copy includes the visual correction.
   function draw([x, y, size, weight], local) {
     const copy = document.createElement('span');
-    if (local) copy.append(...title.cloneNode(true).childNodes);
-    else copy.textContent = title.textContent;
+    if (local) {
+      copy.append(...title.cloneNode(true).childNodes);
+      copy.style.letterSpacing = style.letterSpacing;
+    } else copy.textContent = title.textContent;
     Object.assign(copy.style, { fontSize: `${size}px`, fontWeight: weight, lineHeight: style.lineHeight });
     layer.append(copy);
     const box = copy.getBoundingClientRect();
@@ -52,7 +54,7 @@ function carry() {
   return { layer, draw, here: [ink.left, ink.top, parseFloat(style.fontSize), Number(style.fontWeight)] };
 }
 
-export function arrive() {
+export async function arrive() {
   if (!root.hasAttribute('data-veil')) return;
   const from = root.dataset.carry?.split(',').map(Number);
   const valid = from?.length === 4 && from.every(Number.isFinite) && from[2] > 0 && from[2] < 256;
@@ -70,23 +72,22 @@ export function arrive() {
   const scale = here[2] / from[2];
   const start = `translate(${-dx}px, ${-dy}px) scale(${1 / scale})`;
   Object.assign(after.style, { transform: start, opacity: '0' });
-  requestAnimationFrame(() => requestAnimationFrame(async () => {
-    if (!layer.isConnected) return;
-    root.removeAttribute('data-veil');
-    try {
-      if (!after.animate || reduced.matches) return;
-      const style = getComputedStyle(root);
-      const timing = { duration: parseFloat(style.getPropertyValue('--dur-veil')), easing: style.getPropertyValue('--ease-morph').trim(), fill: 'both' };
-      await Promise.all([
-        before.animate({ transform: ['none', `translate(${dx}px, ${dy}px) scale(${scale})`], opacity: [1, 0] }, timing).finished,
-        after.animate({ transform: [start, 'none'], opacity: [0, 1] }, timing).finished,
-      ]);
-    } catch {
-      // A departure can interrupt the arrival. Its layer owns the title now.
-    } finally {
-      if (layer.isConnected) dropTitle();
-    }
-  }));
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  if (!layer.isConnected) return;
+  root.removeAttribute('data-veil');
+  try {
+    if (!after.animate || reduced.matches) return;
+    const style = getComputedStyle(root);
+    const timing = { duration: parseFloat(style.getPropertyValue('--dur-veil')), easing: style.getPropertyValue('--ease-morph').trim(), fill: 'both' };
+    await Promise.all([
+      before.animate({ transform: ['none', `translate(${dx}px, ${dy}px) scale(${scale})`], opacity: [1, 0] }, timing).finished,
+      after.animate({ transform: [start, 'none'], opacity: [0, 1] }, timing).finished,
+    ]);
+  } catch {
+    // A departure can interrupt the arrival. Its layer owns the title now.
+  } finally {
+    if (layer.isConnected) dropTitle();
+  }
 }
 
 let recoveryTimer;

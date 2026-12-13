@@ -13,6 +13,8 @@ test('live two-way sibling morph connects the main page and extraction', async (
   await page.waitForURL(url => url.origin === 'https://extraction.mercuriusdream.com', { timeout: 15000 });
   await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Your Thoughts in AI');
   await expect(page.locator('[data-veil], [data-carry], #carried-title')).toHaveCount(0);
+  await expect(page.locator('.headline + .release-actions a')).toHaveCount(2);
+  await expect(page.locator('#losses figure svg')).toHaveCount(4);
   await page.locator('.home-link').click();
   await page.waitForURL(url => url.origin === 'https://mercuriusdream.com', { timeout: 15000 });
   await expect(page.getByRole('button', { name: 'What I did' })).toHaveAttribute('aria-expanded', 'true');
@@ -24,7 +26,7 @@ test('live assets and machine-readable evidence support cross-origin fetches', a
   await page.goto('https://mercuriusdream.com/');
   const fetched = await page.evaluate(async () => {
     const results = [];
-    for (const path of ['/', '/styles.css', '/site.js', '/veil.js', '/llms.txt', '/compute.json', '/og.png']) {
+    for (const path of ['/', '/styles.css', '/site.js', '/veil.js', '/llms.txt', '/compute.json', '/corpus.json', '/losses.json', '/training.json', '/huggingface.svg', '/og.png', '/report.pdf', '/supplement.pdf', '/references.bib']) {
       const response = await fetch(`https://extraction.mercuriusdream.com${path}`);
       const body = await response.arrayBuffer();
       results.push({ path, status: response.status, type: response.type, bytes: body.byteLength });

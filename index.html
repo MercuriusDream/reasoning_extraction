@@ -4,25 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your Thoughts in AI</title>
-  <meta name="description" content="How English interviews from the Anthropic Institute’s public Your thoughts on AI corpus became pretraining text for a small language model. Source data and open weights.">
+  <meta name="description" content="What did a 97.6M-parameter language model learn from English interviews about AI? Training curves, held-out tests, open weights and a research report.">
+  <meta name="author" content="mercuriusdream">
+  <meta name="citation_title" content="Your Thoughts in AI">
+  <meta name="citation_author" content="mercuriusdream">
+  <meta name="citation_publication_date" content="2026/12/13">
+  <meta name="citation_pdf_url" content="https://extraction.mercuriusdream.com/report.pdf">
   <link rel="canonical" href="https://extraction.mercuriusdream.com/">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Machine-readable project summary">
   <meta name="theme-color" content="#f2f4f5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#151618" media="(prefers-color-scheme: dark)">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="霧雲">
   <meta property="og:title" content="Your Thoughts in AI">
-  <meta property="og:description" content="Pretraining a small language model on English interviews from the Anthropic Institute’s Your thoughts on AI corpus.">
+  <meta property="og:description" content="What did a 97.6M-parameter language model learn from interviews about AI? Explore the training curves, held-out tests and open weights.">
   <meta property="og:url" content="https://extraction.mercuriusdream.com/">
-  <meta property="og:image" content="https://extraction.mercuriusdream.com/og.png">
+  <meta property="og:image" content="https://extraction.mercuriusdream.com/og.png?v=2">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="2400">
   <meta property="og:image:height" content="1260">
-  <meta property="og:image:alt" content="Your Thoughts in AI — pretraining a language model on interviews about AI">
+  <meta property="og:image:alt" content="Your Thoughts in AI. The word on is crossed out and replaced with in, between quotation marks made of multilingual pronouns.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@mercuriusdream">
+  <meta name="twitter:title" content="Your Thoughts in AI">
+  <meta name="twitter:description" content="What did a 97.6M-parameter language model learn from interviews about AI? Explore the training curves, held-out tests and open weights.">
+  <meta name="twitter:image" content="https://extraction.mercuriusdream.com/og.png?v=2">
+  <meta name="twitter:image:alt" content="Your Thoughts in AI. The word on is crossed out and replaced with in, between quotation marks made of multilingual pronouns.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preload" href="/fonts/zalando-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/zen-kaku-gothic-new-kirigumo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <link rel="preload" href="/veil.js" as="script" crossorigin>
   <script>
@@ -52,38 +62,588 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="stage">
     <header class="top">
-      <a class="chip home-link" href="https://mercuriusdream.com/" aria-label="霧雲 — home"><span aria-hidden="true">←</span> <span lang="ja">霧雲</span></a>
-      <nav class="top-links" aria-label="Project links">
-        <a class="chip" href="https://huggingface.co/MercuriusDream/reasoning_extraction" target="_blank" rel="noopener noreferrer">Weights <span aria-hidden="true">↗</span></a>
-        <a class="chip" href="https://institute.anthropic.com/your-thoughts-on-ai/download/" target="_blank" rel="noopener noreferrer">Source data <span aria-hidden="true">↗</span></a>
-      </nav>
+      <a class="chip home-link" href="https://mercuriusdream.com/" aria-label="Back to 霧雲"><span lang="ja">霧雲</span></a>
     </header>
 
     <main id="main" tabindex="-1">
-      <h1 aria-label="Your Thoughts in AI">Your Thoughts <em>in</em> AI</h1>
-      <p class="opening">The <a href="https://institute.anthropic.com/your-thoughts-on-ai/">Anthropic Institute</a> asked people what they wanted AI to change and what they wanted to protect from it. I used some of those conversations to pretrain a small language model.</p>
+      <div class="landing">
+        <!-- The opening mark says “I”, the closing mark “we”. No interview excerpts. -->
+        <svg class="voices singular" viewBox="0 0 260 184" aria-hidden="true">
+          <text y="13"><tspan x="105">私</tspan><tspan x="244">ich</tspan></text>
+          <text y="28"><tspan x="86">I 나 io</tspan><tspan x="225">je я ik</tspan></text>
+          <text y="43"><tspan x="68">eu ฉัน</tspan><tspan x="207">yo 我 I</tspan></text>
+          <text y="58"><tspan x="52">我 je ik</tspan><tspan x="191">minä אני</tspan></text>
+          <text y="73"><tspan x="40">jag أنا I</tspan><tspan x="179">jeg मैं ja</tspan></text>
+          <text y="88"><tspan x="32">я ich 나</tspan><tspan x="171">I я 私 io</tspan></text>
+          <text y="103"><tspan x="46">yo én tôi 私 I</tspan><tspan x="185">mimi 我 أنا je</tspan></text>
+          <text y="118"><tspan x="52">ako я 我 εγώ io</tspan><tspan x="191">io jag 나 I eu tôi</tspan></text>
+          <text y="133"><tspan x="52">je ben 私 ik eu ฉัน</tspan><tspan x="191">tôi मैं minä aku ja</tspan></text>
+          <text y="148"><tspan x="52">मैं jag I minä 나</tspan><tspan x="191">eu yo אני ik 我 I</tspan></text>
+          <text y="163"><tspan x="52">ik 私 я mimi</tspan><tspan x="191">ich ja 나 tôi</tspan></text>
+          <text y="178"><tspan x="52">tôi 我</tspan><tspan x="191">I 我 je</tspan></text>
+        </svg>
+        <svg class="voices plural" viewBox="0 0 260 184" aria-hidden="true">
+          <text y="13"><tspan x="69">nous</tspan><tspan x="208">우리 vi</tspan></text>
+          <text y="28"><tspan x="69">we vi 我们</tspan><tspan x="208">wij wir نحن</tspan></text>
+          <text y="43"><tspan x="69">nós 我們 نحن vi</tspan><tspan x="208">हम we мы 我们</tspan></text>
+          <text y="58"><tspan x="69">мы 우리 wij ہم wir</tspan><tspan x="208">noi 私たち nós vi</tspan></text>
+          <text y="73"><tspan x="69">私たち nosotros</tspan><tspan x="208">chúng ta chúng tôi</tspan></text>
+          <text y="88"><tspan x="75">noi 我们 мы</tspan><tspan x="214">we हम 우리</tspan></text>
+          <text y="103"><tspan x="89">हम wir</tspan><tspan x="228">wij mēs</tspan></text>
+          <text y="118"><tspan x="81">nós мы</tspan><tspan x="220">noi เรา</tspan></text>
+          <text y="133"><tspan x="69">vi nous</tspan><tspan x="208">мы nós</tspan></text>
+          <text y="148"><tspan x="53">우리 vi</tspan><tspan x="192">wir vi</tspan></text>
+          <text y="163"><tspan x="35">wir हम</tspan><tspan x="174">我们</tspan></text>
+          <text y="178"><tspan x="16">we</tspan><tspan x="155">noi</tspan></text>
+        </svg>
+        <div class="headline">
+          <h1 aria-label="Your Thoughts in AI">Your Thoughts <em>in</em> AI</h1>
+        </div>
+        <nav class="release-actions" aria-label="Project links">
+          <a class="release-button weights-link" href="https://huggingface.co/MercuriusDream/reasoning_extraction" target="_blank" rel="noopener noreferrer"><img src="/huggingface.svg" width="95" height="88" alt="">Weights</a>
+          <a class="release-button" href="https://institute.anthropic.com/your-thoughts-on-ai/download/" target="_blank" rel="noopener noreferrer">Source data</a>
+        </nav>
+      </div>
+
+      <nav aria-label="Publication" class="publication">
+        <a href="/report.pdf">Research report (PDF)</a>
+        <a href="/supplement.pdf">Methods and results (PDF)</a>
+        <a href="/references.bib">BibTeX</a>
+      </nav>
 
       <section>
-        <h2>The interviews</h2>
-        <p>Anthropic’s public release of <a href="https://institute.anthropic.com/your-thoughts-on-ai/download/"><cite>Your thoughts on AI</cite></a> (v1) contains 187,098 interviews in 82 languages. I initially selected 7,712 distinct English interviews.</p>
-        <p>I excluded interviews with content warnings and screened for contact information and sensitive terms. I paired each question with the participant’s next reply, keeping all pairs from an interview together in the same training, validation or test set.</p>
+        <h2>The interviews <span class="draft" aria-hidden="true">about AI</span></h2>
+        <p>People on Claude spoke with Anthropic Interviewer, a tool that asks questions and follows up on the answers. They discussed how they used AI, when it helped and when it made things harder. Taking part was voluntary, as was making the conversation public. The interviews aren’t a representative opinion poll.</p>
+        <p>In its overview of the wider study, Anthropic describes a tension around <span class="cited">work.<sup class="fn"><a id="cite-1" href="#ref-1" aria-label="[1] Study overview">[1]</a></sup></span> People wanted AI to take on routine tasks and worried it might take their jobs. They also wanted to protect friendships and the arts.</p>
+        <p>I counted 187,098 interviews and 82 language codes in the Anthropic Institute’s first public release of <cite>Your thoughts on AI</cite>. The records list <span class="cited">154 countries.<sup class="fn"><a id="cite-2" href="#ref-2" aria-label="[2] Interview corpus">[2]</a></sup></span></p>
       </section>
 
-      <section>
-        <h2>Pretraining</h2>
-        <p>I started with 97,573,632 randomly initialized parameters, without importing weights from another language model. The model learned to predict the next token in the interviewer’s questions, the participants’ replies and the markers separating them.</p>
-        <p>A later run, Foundation-005, used 41,344 additional English interviews for training across several tasks. Of these, 32,768 supplied 471,076 question–answer pairs for language training. That stage covered 39,845,888 new prediction targets in windows of 256 tokens.</p>
+      <section id="search">
+        <h2>Searching the interviews</h2>
+        <p>I built a local search index of participants’ replies. I left out the interviewer’s questions and split long replies into shorter passages.</p>
+        <p>I used EmbeddingGemma to turn each passage into a text embedding, a vector of 768 numbers. I combined a search for similar vectors with a keyword search. That let me find related passages even when people used different words.</p>
+        <p>Several matches can come from the same conversation. The results are passages, not distinct interviews.</p>
       </section>
 
+      <section id="subset">
+        <h2 id="subset-title">The English subset</h2>
+        <p>I counted the interviews by language code. English was the largest group, but more than half the interviews were in other languages. I trained on English alone.</p>
+        <!-- languages:begin -->
+        <figure class="comparison" id="languages" aria-labelledby="languages-title">
+          <h3 id="languages-title">Interviews by language</h3>
+          <ul>
+            <li><span>English</span><svg aria-hidden="true" viewBox="0 0 93372 1" preserveAspectRatio="none"><rect width="93372" height="1"/></svg><span>93,372</span></li>
+            <li><span>Spanish</span><svg aria-hidden="true" viewBox="0 0 93372 1" preserveAspectRatio="none"><rect width="23744" height="1"/></svg><span>23,744</span></li>
+            <li><span>Portuguese</span><svg aria-hidden="true" viewBox="0 0 93372 1" preserveAspectRatio="none"><rect width="12765" height="1"/></svg><span>12,765</span></li>
+            <li><span>Japanese</span><svg aria-hidden="true" viewBox="0 0 93372 1" preserveAspectRatio="none"><rect width="11787" height="1"/></svg><span>11,787</span></li>
+            <li><span>French</span><svg aria-hidden="true" viewBox="0 0 93372 1" preserveAspectRatio="none"><rect width="11561" height="1"/></svg><span>11,561</span></li>
+            <li><span>German</span><svg aria-hidden="true" viewBox="0 0 93372 1" preserveAspectRatio="none"><rect width="7024" height="1"/></svg><span>7,024</span></li>
+            <li><span>Korean</span><svg aria-hidden="true" viewBox="0 0 93372 1" preserveAspectRatio="none"><rect width="6308" height="1"/></svg><span>6,308</span></li>
+            <li><span>Italian</span><svg aria-hidden="true" viewBox="0 0 93372 1" preserveAspectRatio="none"><rect width="5276" height="1"/></svg><span>5,276</span></li>
+            <li><span>Russian</span><svg aria-hidden="true" viewBox="0 0 93372 1" preserveAspectRatio="none"><rect width="3345" height="1"/></svg><span>3,345</span></li>
+            <li><span>Chinese</span><svg aria-hidden="true" viewBox="0 0 93372 1" preserveAspectRatio="none"><rect width="2426" height="1"/></svg><span>2,426</span></li>
+            <li><span>Other 72</span><svg aria-hidden="true" viewBox="0 0 93372 1" preserveAspectRatio="none"><rect width="9490" height="1"/></svg><span>9,490</span></li>
+          </ul>
+          <figcaption>English accounts for 49.9% of the public interviews. The other 93,726 interviews are absent from this model’s training data. <a href="/corpus.json">Language counts</a></figcaption>
+        </figure>
+        <!-- languages:end -->
+        <p>I selected 7,712 distinct English interviews for the first experiments. Of those, I allocated 7,200 to language training and reserved the rest for supervision, validation and testing.</p>
+        <figure class="corpus-scale" aria-labelledby="subset-title">
+          <div class="corpus-bars">
+            <div class="corpus-row">
+              <div>Public release<span>All 82 languages</span></div>
+              <strong>187,098</strong>
+              <svg aria-hidden="true" viewBox="0 0 187098 1" preserveAspectRatio="none"><rect width="187098" height="1"/></svg>
+            </div>
+            <div class="corpus-row">
+              <div>Original selection<span>English · training, validation and test</span></div>
+              <strong>7,712</strong>
+              <svg aria-hidden="true" viewBox="0 0 187098 1" preserveAspectRatio="none"><rect width="7712" height="1"/></svg>
+            </div>
+            <div class="corpus-row">
+              <div>Foundation-005<span>Additional English interviews for language training</span></div>
+              <strong>32,768</strong>
+              <svg aria-hidden="true" viewBox="0 0 187098 1" preserveAspectRatio="none"><rect width="32768" height="1"/></svg>
+            </div>
+          </div>
+          <figcaption>The 32,768 additional English interviews supplied <strong>471,076 question–answer pairs</strong> and <strong>39,845,888 prediction targets</strong>. The two selections are separate groups within the public release.</figcaption>
+        </figure>
+      </section>
+
+      <section id="pretraining">
+        <h2>Pretraining <span class="draft" aria-hidden="true">on interviews</span></h2>
+        <p>Unlike the search index, the training text included both sides of the conversation.</p>
+        <p>I started with 97,573,632 randomly initialized parameters. The model learned to predict the next token in the interviewer’s questions, the participants’ replies and the markers separating them.</p>
+        <p>The run numbers aren’t a sequence of upgrades. Foundation-001 was a pilot. I started again for 002, trained on the original language pool and then taught the model to write summaries. For 003 I took that checkpoint and continued language training on 8,192 more interviews. I kept the tokenizer and the 256-token context window fixed.</p>
+        <p>A later run, Foundation-005, used 41,344 additional English interviews for training across several tasks. Of these, 32,768 supplied 471,076 question–answer pairs for continued language training. I drew 155,648 windows from that text. At 256 prediction targets per window, that came to <span class="cited">39,845,888 targets.<sup class="fn"><a id="cite-3" href="#ref-3" aria-label="[3] Training history">[3]</a></sup></span></p>
+        <p>For 005 I went back to the 003 language checkpoint. I left out the later 003 specialist training and all of 004. Two experiments after 005 preference training shared 4,096 of the 41,344 interviews. Neither experiment’s updates went into the released <code>base</code> checkpoint.</p>
+        <!-- exposure:begin -->
+        <figure class="comparison" id="exposure" aria-labelledby="exposure-title">
+          <h3 id="exposure-title">Next-token targets per language run</h3>
+          <ul>
+            <li><span>001</span><svg aria-hidden="true" viewBox="0 0 39845888 1" preserveAspectRatio="none"><rect width="327680" height="1"/></svg><span>327,680</span></li>
+            <li><span>002</span><svg aria-hidden="true" viewBox="0 0 39845888 1" preserveAspectRatio="none"><rect width="2621440" height="1"/></svg><span>2,621,440</span></li>
+            <li><span>003</span><svg aria-hidden="true" viewBox="0 0 39845888 1" preserveAspectRatio="none"><rect width="8388608" height="1"/></svg><span>8,388,608</span></li>
+            <li><span>005</span><svg aria-hidden="true" viewBox="0 0 39845888 1" preserveAspectRatio="none"><rect width="39845888" height="1"/></svg><span>39,845,888</span></li>
+          </ul>
+          <figcaption>The released model inherited <strong>50,855,936 targets</strong> across 002, 003 and 005, before counting any text replayed during later tasks. The 001 pilot is shown for comparison only.</figcaption>
+        </figure>
+        <!-- exposure:end -->
+        <!-- holdout:begin -->
+        <figure class="comparison" id="holdout" aria-labelledby="holdout-title">
+          <h3 id="holdout-title">Language test loss · nats per target</h3>
+          <ul>
+            <li><span>001</span><svg aria-hidden="true" viewBox="0 0 5 1" preserveAspectRatio="none"><rect width="4.485112905502319" height="1"/></svg><span>4.485</span></li>
+            <li><span>002</span><svg aria-hidden="true" viewBox="0 0 5 1" preserveAspectRatio="none"><rect width="3.428224802017212" height="1"/></svg><span>3.428</span></li>
+            <li><span>003</span><svg aria-hidden="true" viewBox="0 0 5 1" preserveAspectRatio="none"><rect width="3.015967607498169" height="1"/></svg><span>3.016</span></li>
+            <li><span>005</span><svg aria-hidden="true" viewBox="0 0 5 1" preserveAspectRatio="none"><rect width="2.7242424488067627" height="1"/></svg><span>2.724</span></li>
+          </ul>
+          <figcaption>I scored the same 4,096 next-token targets each time. Shorter bars mean better predictions. The data and training schedule both changed, so the comparison can’t isolate the effect of adding more interviews.</figcaption>
+        </figure>
+        <!-- holdout:end -->
+      </section>
+
+      <section id="stages">
+        <h2>From prediction to writing</h2>
+        <p>I first taught the model to copy parts of an answer, sometimes with another speaker’s answer as a distraction. Then I used supervised fine-tuning (SFT) to teach it to write summaries, quote evidence or do both. During both stages, I kept giving it short stretches of interview text to predict.</p>
+        <p>In the last stage, direct preference optimization (DPO), I used 331 pairs of candidate answers. The training objective rewarded a shift toward the preferred answer relative to the model before that stage. This produced <code>base</code>.</p>
+        <p>I started language training on a CPU and moved to an AMD Radeon AI PRO R9700 after update 325. I kept the optimizer state as well as the weights.</p>
+        <!-- stage-time:begin -->
+        <figure class="comparison" id="stage-time" aria-labelledby="stage-time-title">
+          <h3 id="stage-time-title">Foundation-005 · time by stage</h3>
+          <ul>
+            <li><span>Language</span><svg aria-hidden="true" viewBox="0 0 3251.726 1" preserveAspectRatio="none"><rect width="3251.726" height="1"/></svg><span>54.20 min</span></li>
+            <li><span>Midtraining</span><svg aria-hidden="true" viewBox="0 0 3251.726 1" preserveAspectRatio="none"><rect width="690.636" height="1"/></svg><span>11.51 min</span></li>
+            <li><span>Summary SFT</span><svg aria-hidden="true" viewBox="0 0 3251.726 1" preserveAspectRatio="none"><rect width="248.39" height="1"/></svg><span>4.14 min</span></li>
+            <li><span>DPO (base)</span><svg aria-hidden="true" viewBox="0 0 3251.726 1" preserveAspectRatio="none"><rect width="20.881" height="1"/></svg><span>0.35 min</span></li>
+          </ul>
+          <figcaption>These four runs took <strong>70.19 minutes</strong> in all. The timers include local evaluation and updates beyond the selected checkpoint. They exclude earlier runs, teacher generation, setup, verification and the two experimental branches.</figcaption>
+        </figure>
+        <!-- stage-time:end -->
+      </section>
+
+      <!-- LOSS CHARTS:BEGIN -->
+      <section id="losses" aria-labelledby="losses-title">
+        <h2 id="losses-title">Validation loss <span class="draft" aria-hidden="true">by stage</span></h2>
+        <p class="loss-note">Each stage of Foundation-005 has its own scale. The larger dot marks the checkpoint with the lowest <span class="cited">validation loss.<sup class="fn"><a id="cite-4" href="#ref-4" aria-label="[4] Loss data">[4]</a></sup></span></p>
+        <div class="curves">
+          <figure>
+            <h3>Language modeling <span>cross-entropy</span></h3>
+            <svg role="img" aria-label="Language modeling validation cross-entropy starts at 2.676 and reaches its minimum of 2.384 at update 9,728.">
+              <line class="grid" x2="100%" y1="0.0000%" y2="0.0000%"/>
+              <text x="-12" y="0.0000%" dy=".35em" text-anchor="end">2.702</text>
+              <line class="grid" x2="100%" y1="50.0000%" y2="50.0000%"/>
+              <text x="-12" y="50.0000%" dy=".35em" text-anchor="end">2.543</text>
+              <line class="grid" x2="100%" y1="100.0000%" y2="100.0000%"/>
+              <text x="-12" y="100.0000%" dy=".35em" text-anchor="end">2.384</text>
+              <line class="series" x1="0.0000%" y1="7.9733%" x2="5.2632%" y2="8.5576%"/>
+              <line class="series" x1="5.2632%" y1="8.5576%" x2="10.5263%" y2="0.0000%"/>
+              <line class="series" x1="10.5263%" y1="0.0000%" x2="15.7895%" y2="1.0364%"/>
+              <line class="series" x1="15.7895%" y1="1.0364%" x2="21.0526%" y2="13.6326%"/>
+              <line class="series" x1="21.0526%" y1="13.6326%" x2="26.3158%" y2="18.5971%"/>
+              <line class="series" x1="26.3158%" y1="18.5971%" x2="31.5789%" y2="30.1191%"/>
+              <line class="series" x1="31.5789%" y1="30.1191%" x2="36.8421%" y2="38.2589%"/>
+              <line class="series" x1="36.8421%" y1="38.2589%" x2="42.1053%" y2="44.4994%"/>
+              <line class="series" x1="42.1053%" y1="44.4994%" x2="47.3684%" y2="50.8305%"/>
+              <line class="series" x1="47.3684%" y1="50.8305%" x2="52.6316%" y2="57.6861%"/>
+              <line class="series" x1="52.6316%" y1="57.6861%" x2="57.8947%" y2="67.4608%"/>
+              <line class="series" x1="57.8947%" y1="67.4608%" x2="63.1579%" y2="73.9176%"/>
+              <line class="series" x1="63.1579%" y1="73.9176%" x2="68.4211%" y2="80.1807%"/>
+              <line class="series" x1="68.4211%" y1="80.1807%" x2="73.6842%" y2="82.9282%"/>
+              <line class="series" x1="73.6842%" y1="82.9282%" x2="78.9474%" y2="88.1004%"/>
+              <line class="series" x1="78.9474%" y1="88.1004%" x2="84.2105%" y2="91.4997%"/>
+              <line class="series" x1="84.2105%" y1="91.4997%" x2="89.4737%" y2="93.7210%"/>
+              <line class="series" x1="89.4737%" y1="93.7210%" x2="94.7368%" y2="97.2993%"/>
+              <line class="series" x1="94.7368%" y1="97.2993%" x2="100.0000%" y2="100.0000%"/>
+              <circle class="point" aria-hidden="true" focusable="false" cx="0.0000%" cy="7.9733%" r="3"><title>Update 0 · validation 2.676327</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="5.2632%" cy="8.5576%" r="3"><title>Update 512 · validation 2.674469</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="10.5263%" cy="0.0000%" r="3"><title>Update 1,024 · validation 2.701684</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="15.7895%" cy="1.0364%" r="3"><title>Update 1,536 · validation 2.698388</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="21.0526%" cy="13.6326%" r="3"><title>Update 2,048 · validation 2.658329</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="26.3158%" cy="18.5971%" r="3"><title>Update 2,560 · validation 2.642540</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="31.5789%" cy="30.1191%" r="3"><title>Update 3,072 · validation 2.605897</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="36.8421%" cy="38.2589%" r="3"><title>Update 3,584 · validation 2.580011</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="42.1053%" cy="44.4994%" r="3"><title>Update 4,096 · validation 2.560164</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="47.3684%" cy="50.8305%" r="3"><title>Update 4,608 · validation 2.540030</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="52.6316%" cy="57.6861%" r="3"><title>Update 5,120 · validation 2.518227</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="57.8947%" cy="67.4608%" r="3"><title>Update 5,632 · validation 2.487141</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="63.1579%" cy="73.9176%" r="3"><title>Update 6,144 · validation 2.466607</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="68.4211%" cy="80.1807%" r="3"><title>Update 6,656 · validation 2.446688</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="73.6842%" cy="82.9282%" r="3"><title>Update 7,168 · validation 2.437951</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="78.9474%" cy="88.1004%" r="3"><title>Update 7,680 · validation 2.421502</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="84.2105%" cy="91.4997%" r="3"><title>Update 8,192 · validation 2.410691</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="89.4737%" cy="93.7210%" r="3"><title>Update 8,704 · validation 2.403626</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="94.7368%" cy="97.2993%" r="3"><title>Update 9,216 · validation 2.392247</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="100.0000%" cy="100.0000%" r="3"><title>Update 9,728 · validation 2.383658</title></circle>
+              <circle class="winner" aria-hidden="true" focusable="false" cx="100.0000%" cy="100.0000%" r="6"><title>Selected update 9,728 · validation 2.383658</title></circle>
+              <text x="0" y="100%" dy="1.9em">0</text>
+              <text class="mid-tick" x="50.0000%" y="100%" dy="1.9em" text-anchor="middle">4,864</text>
+              <text x="100%" y="100%" dy="1.9em" text-anchor="end">9,728 updates</text>
+            </svg>
+            <figcaption><span>Step 9,728</span> <span>Validation 2.384</span> <span>Test 2.724</span>
+              <p>The model briefly got worse on the validation text before it improved. Its lowest loss came at the last update.</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <h3>Midtraining <span>cross-entropy</span></h3>
+            <svg role="img" aria-label="Midtraining validation cross-entropy starts at 4.372 and reaches its minimum of 0.581 at update 4,602.">
+              <line class="grid" x2="100%" y1="0.0000%" y2="0.0000%"/>
+              <text x="-12" y="0.0000%" dy=".35em" text-anchor="end">4.372</text>
+              <line class="grid" x2="100%" y1="50.0000%" y2="50.0000%"/>
+              <text x="-12" y="50.0000%" dy=".35em" text-anchor="end">2.477</text>
+              <line class="grid" x2="100%" y1="100.0000%" y2="100.0000%"/>
+              <text x="-12" y="100.0000%" dy=".35em" text-anchor="end">0.581</text>
+              <line class="series" x1="0.0000%" y1="0.0000%" x2="9.9957%" y2="36.6261%"/>
+              <line class="series" x1="9.9957%" y1="36.6261%" x2="19.9913%" y2="72.7005%"/>
+              <line class="series" x1="19.9913%" y1="72.7005%" x2="29.9870%" y2="88.0488%"/>
+              <line class="series" x1="29.9870%" y1="88.0488%" x2="39.9826%" y2="93.7559%"/>
+              <line class="series" x1="39.9826%" y1="93.7559%" x2="49.9783%" y2="97.4638%"/>
+              <line class="series" x1="49.9783%" y1="97.4638%" x2="59.9739%" y2="96.7096%"/>
+              <line class="series" x1="59.9739%" y1="96.7096%" x2="69.9696%" y2="98.5474%"/>
+              <line class="series" x1="69.9696%" y1="98.5474%" x2="79.9652%" y2="99.1800%"/>
+              <line class="series" x1="79.9652%" y1="99.1800%" x2="89.9609%" y2="99.2950%"/>
+              <line class="series" x1="89.9609%" y1="99.2950%" x2="99.9565%" y2="99.9557%"/>
+              <line class="series" x1="99.9565%" y1="99.9557%" x2="100.0000%" y2="100.0000%"/>
+              <circle class="point" aria-hidden="true" focusable="false" cx="0.0000%" cy="0.0000%" r="3"><title>Update 0 · validation 4.371607</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="9.9957%" cy="36.6261%" r="3"><title>Update 460 · validation 2.983399</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="19.9913%" cy="72.7005%" r="3"><title>Update 920 · validation 1.616102</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="29.9870%" cy="88.0488%" r="3"><title>Update 1,380 · validation 1.034370</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="39.9826%" cy="93.7559%" r="3"><title>Update 1,840 · validation 0.818057</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="49.9783%" cy="97.4638%" r="3"><title>Update 2,300 · validation 0.677523</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="59.9739%" cy="96.7096%" r="3"><title>Update 2,760 · validation 0.706107</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="69.9696%" cy="98.5474%" r="3"><title>Update 3,220 · validation 0.636452</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="79.9652%" cy="99.1800%" r="3"><title>Update 3,680 · validation 0.612475</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="89.9609%" cy="99.2950%" r="3"><title>Update 4,140 · validation 0.608117</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="99.9565%" cy="99.9557%" r="3"><title>Update 4,600 · validation 0.583072</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="100.0000%" cy="100.0000%" r="3"><title>Update 4,602 · validation 0.581394</title></circle>
+              <circle class="winner" aria-hidden="true" focusable="false" cx="100.0000%" cy="100.0000%" r="6"><title>Selected update 4,602 · validation 0.581394</title></circle>
+              <text x="0" y="100%" dy="1.9em">0</text>
+              <text class="mid-tick" x="50.0000%" y="100%" dy="1.9em" text-anchor="middle">2,301</text>
+              <text x="100%" y="100%" dy="1.9em" text-anchor="end">4,602 updates</text>
+            </svg>
+            <figcaption><span>Step 4,602</span> <span>Validation 0.581</span> <span>Test 0.619</span>
+              <p>Most of the drop came early. By update 1,380 the loss had fallen from 4.372 to 1.034.</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <h3>Grounded SFT <span>cross-entropy</span></h3>
+            <svg role="img" aria-label="Grounded SFT validation cross-entropy starts at 6.041 and reaches its minimum of 2.833 at update 456. It ends at 3.162 after 1,524 updates.">
+              <line class="grid" x2="100%" y1="0.0000%" y2="0.0000%"/>
+              <text x="-12" y="0.0000%" dy=".35em" text-anchor="end">6.041</text>
+              <line class="grid" x2="100%" y1="50.0000%" y2="50.0000%"/>
+              <text x="-12" y="50.0000%" dy=".35em" text-anchor="end">4.437</text>
+              <line class="grid" x2="100%" y1="100.0000%" y2="100.0000%"/>
+              <text x="-12" y="100.0000%" dy=".35em" text-anchor="end">2.833</text>
+              <line class="series" x1="0.0000%" y1="0.0000%" x2="9.9738%" y2="88.1331%"/>
+              <line class="series" x1="9.9738%" y1="88.1331%" x2="19.9475%" y2="97.1814%"/>
+              <line class="series" x1="19.9475%" y1="97.1814%" x2="29.9213%" y2="100.0000%"/>
+              <line class="series" x1="29.9213%" y1="100.0000%" x2="39.8950%" y2="96.1013%"/>
+              <line class="series" x1="39.8950%" y1="96.1013%" x2="49.8688%" y2="94.9043%"/>
+              <line class="series" x1="49.8688%" y1="94.9043%" x2="59.8425%" y2="95.6665%"/>
+              <line class="series" x1="59.8425%" y1="95.6665%" x2="69.8163%" y2="92.2115%"/>
+              <line class="series" x1="69.8163%" y1="92.2115%" x2="79.7900%" y2="90.7544%"/>
+              <line class="series" x1="79.7900%" y1="90.7544%" x2="89.7638%" y2="90.5260%"/>
+              <line class="series" x1="89.7638%" y1="90.5260%" x2="99.7375%" y2="89.7324%"/>
+              <line class="series" x1="99.7375%" y1="89.7324%" x2="100.0000%" y2="89.7561%"/>
+              <circle class="point" aria-hidden="true" focusable="false" cx="0.0000%" cy="0.0000%" r="3"><title>Update 0 · validation 6.041229</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="9.9738%" cy="88.1331%" r="3"><title>Update 152 · validation 3.214138</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="19.9475%" cy="97.1814%" r="3"><title>Update 304 · validation 2.923893</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="29.9213%" cy="100.0000%" r="3"><title>Update 456 · validation 2.833478</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="39.8950%" cy="96.1013%" r="3"><title>Update 608 · validation 2.958538</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="49.8688%" cy="94.9043%" r="3"><title>Update 760 · validation 2.996934</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="59.8425%" cy="95.6665%" r="3"><title>Update 912 · validation 2.972486</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="69.8163%" cy="92.2115%" r="3"><title>Update 1,064 · validation 3.083312</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="79.7900%" cy="90.7544%" r="3"><title>Update 1,216 · validation 3.130055</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="89.7638%" cy="90.5260%" r="3"><title>Update 1,368 · validation 3.137381</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="99.7375%" cy="89.7324%" r="3"><title>Update 1,520 · validation 3.162835</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="100.0000%" cy="89.7561%" r="3"><title>Update 1,524 · validation 3.162076</title></circle>
+              <circle class="winner" aria-hidden="true" focusable="false" cx="29.9213%" cy="100.0000%" r="6"><title>Selected update 456 · validation 2.833478</title></circle>
+              <text x="0" y="100%" dy="1.9em">0</text>
+              <text class="mid-tick" x="50.0000%" y="100%" dy="1.9em" text-anchor="middle">762</text>
+              <text x="100%" y="100%" dy="1.9em" text-anchor="end">1,524 updates</text>
+            </svg>
+            <figcaption><span>Step 456</span> <span>Validation 2.833</span> <span>Test 2.845</span>
+              <p>Training continued to update 1,524, but the validation loss was already at its lowest by update 456. I kept that earlier checkpoint.</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <h3>Preference (DPO) <span>logistic loss</span></h3>
+            <svg role="img" aria-label="Preference (DPO) validation logistic loss starts at 0.693 and reaches its minimum of 0.515 at update 83.">
+              <line class="grid" x2="100%" y1="0.0000%" y2="0.0000%"/>
+              <text x="-12" y="0.0000%" dy=".35em" text-anchor="end">0.693</text>
+              <line class="grid" x2="100%" y1="50.0000%" y2="50.0000%"/>
+              <text x="-12" y="50.0000%" dy=".35em" text-anchor="end">0.604</text>
+              <line class="grid" x2="100%" y1="100.0000%" y2="100.0000%"/>
+              <text x="-12" y="100.0000%" dy=".35em" text-anchor="end">0.515</text>
+              <line class="series" x1="0.0000%" y1="0.0000%" x2="24.0964%" y2="32.1593%"/>
+              <line class="series" x1="24.0964%" y1="32.1593%" x2="48.1928%" y2="70.0449%"/>
+              <line class="series" x1="48.1928%" y1="70.0449%" x2="72.2892%" y2="91.7300%"/>
+              <line class="series" x1="72.2892%" y1="91.7300%" x2="96.3855%" y2="99.3725%"/>
+              <line class="series" x1="96.3855%" y1="99.3725%" x2="100.0000%" y2="100.0000%"/>
+              <circle class="point" aria-hidden="true" focusable="false" cx="0.0000%" cy="0.0000%" r="3"><title>Update 0 · validation 0.693147</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="24.0964%" cy="32.1593%" r="3"><title>Update 20 · validation 0.635927</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="48.1928%" cy="70.0449%" r="3"><title>Update 40 · validation 0.568519</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="72.2892%" cy="91.7300%" r="3"><title>Update 60 · validation 0.529936</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="96.3855%" cy="99.3725%" r="3"><title>Update 80 · validation 0.516338</title></circle>
+              <circle class="point" aria-hidden="true" focusable="false" cx="100.0000%" cy="100.0000%" r="3"><title>Update 83 · validation 0.515221</title></circle>
+              <circle class="winner" aria-hidden="true" focusable="false" cx="100.0000%" cy="100.0000%" r="6"><title>Selected update 83 · validation 0.515221</title></circle>
+              <text x="0" y="100%" dy="1.9em">0</text>
+              <text class="mid-tick" x="49.3976%" y="100%" dy="1.9em" text-anchor="middle">41</text>
+              <text x="100%" y="100%" dy="1.9em" text-anchor="end">83 updates</text>
+            </svg>
+            <figcaption><span>Step 83</span> <span>Validation 0.515</span> <span>Test 0.514</span>
+              <p>Here the model learned to favor one answer over another. The loss measures that preference, not next-token prediction.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <!-- LOSS CHARTS:END -->
+
+      <section id="reply-test">
+        <h2>Predicting replies in new interviews</h2>
+        <p>The language-modeling chart includes both questions and answers. To isolate the answers, I scored five checkpoints on the same 143,773 reply tokens from 256 held-out English interviews.</p>
+        <figure>
+          <div class="corpus-unit"><span>Test loss · nats per reply token</span><span>Lower is better</span></div>
+          <svg role="img" aria-label="Test loss in nats per reply token. 003 language modeling: 4.415. 005 language modeling: 3.996. 005 midtraining: 4.123. 005 supervised fine-tuning: 4.195. 005 preference training: 4.190. Lower is better.">
+            <line class="corpus-guide" x1="10%" x2="10%" y2="100%"/>
+            <line class="corpus-guide" x1="30%" x2="30%" y2="100%"/>
+            <line class="corpus-guide" x1="50%" x2="50%" y2="100%"/>
+            <line class="corpus-guide" x1="70%" x2="70%" y2="100%"/>
+            <line class="corpus-guide" x1="90%" x2="90%" y2="100%"/>
+            <line class="corpus-trace" x1="10%" y1="0%" x2="30%" y2="100%"/>
+            <line class="corpus-trace" x1="30%" y1="100%" x2="50%" y2="69.6897%"/>
+            <line class="corpus-trace" x1="50%" y1="69.6897%" x2="70%" y2="52.5060%"/>
+            <line class="corpus-trace" x1="70%" y1="52.5060%" x2="90%" y2="53.6993%"/>
+            <circle cx="10%" cy="0%" r="5"/><text x="10%" y="0%" dy="-.9em" text-anchor="middle">4.415</text>
+            <circle cx="30%" cy="100%" r="5"/><text x="30%" y="100%" dy="1.8em" text-anchor="middle">3.996</text>
+            <circle cx="50%" cy="69.6897%" r="5"/><text x="50%" y="69.6897%" dy="-.9em" text-anchor="middle">4.123</text>
+            <circle cx="70%" cy="52.5060%" r="5"/><text x="70%" y="52.5060%" dy="-.9em" text-anchor="middle">4.195</text>
+            <circle cx="90%" cy="53.6993%" r="5"/><text x="90%" y="53.6993%" dy="-.9em" text-anchor="middle">4.190</text>
+          </svg>
+          <div class="corpus-stages" aria-hidden="true">
+            <span>003 <span>Language modeling</span><b>LM</b></span>
+            <span>005 <span>Language modeling</span><b>LM</b></span>
+            <span>005 <span>Midtraining</span><b>Mid</b></span>
+            <span>005 <span>Supervised fine-tuning</span><b>SFT</b></span>
+            <span>005 <span>Preference training</span><b>DPO</b></span>
+          </div>
+          <figcaption>Loss fell from 4.415 to 3.996 during language training. It rose to 4.195 after midtraining and supervised fine-tuning, then edged down to 4.190 during preference training. Spacing shows checkpoint order, not training time.</figcaption>
+        </figure>
+        <details>
+          <summary>Reply test and sources</summary>
+          <p>Foundation-005 continued language modeling from the Foundation-003 language checkpoint. Midtraining, supervised fine-tuning and preference optimization followed. Cross-entropy is over reply tokens only and does not measure summary accuracy.</p>
+          <p><a href="/corpus.json">Interview counts, reply losses and sources (JSON)</a></p>
+        </details>
+      </section>
+
+
       <section>
-        <h2>The released weights</h2>
-        <p>After pretraining, I fine-tuned the model with machine-written summaries and preference judgments. That checkpoint is <code>base</code> in the <a href="https://huggingface.co/MercuriusDream/reasoning_extraction">five-checkpoint release</a>. The later quotation runs used only synthetic examples.</p>
-        <p>The release contains no raw participant transcripts. I haven’t audited the weights for memorization. A generated answer should never be attributed to a participant.</p>
+        <h2>What the loss tells us</h2>
+        <p>The language checkpoint was best at predicting the replies. Later stages trained the model for different tasks. A lower loss on those tasks didn’t mean it could predict the next word in a participant’s answer any better.</p>
+        <p>Anthropic’s findings come from a separate analysis. Claude grouped answers by topic, researchers revised the categories and Claude used them to tag the <span class="cited">interviews.<sup class="fn"><a id="cite-5" href="#ref-5" aria-label="[5] Interview and analysis methods">[5]</a></sup></span> I used the exchanges themselves as pretraining text, not the topic tags.</p>
+        <p>Anthropic’s analysis covers both public and private <span class="cited">interviews.<sup class="fn"><a id="cite-6" href="#ref-6" aria-label="[6] Anthropic’s analysis">[6]</a></sup></span> My English subset leaves out what people said in other languages. Lower loss on this text can’t tell us how common a view was across the study.</p>
+      </section>
+
+      <section id="architecture">
+        <h2>What stayed fixed</h2>
+        <p>The model has 12 layers, each with 12 attention heads. I grouped the layers into four blocks using Block AttnRes, which lets the model learn how much to draw from earlier <span class="cited">blocks.<sup class="fn"><a id="cite-7" href="#ref-7" aria-label="[7] Attention Residuals">[7]</a></sup></span> I adapted MuonClip for dense multi-head <span class="cited">attention.<sup class="fn"><a id="cite-8" href="#ref-8" aria-label="[8] MuonClip">[8]</a></sup></span></p>
+        <p>For preference training I froze a copy of the supervised model as the reference for <span class="cited">DPO.<sup class="fn"><a id="cite-9" href="#ref-9" aria-label="[9] Direct Preference Optimization">[9]</a></sup></span> The judgments came from other models, not from the people who gave the interviews.</p>
+      </section>
+
+      <section id="recognition">
+        <h2>Could it recognize the right reply?</h2>
+        <p>I gave the model a question and a machine-written summary. I tried four possible replies and asked which one made that summary most likely, measured per token. Only one reply came from the original exchange.</p>
+        <!-- matching:begin -->
+        <figure class="comparison" id="matching" aria-labelledby="matching-title">
+          <h3 id="matching-title">Correctly matched replies out of 128</h3>
+          <ul>
+            <li><span>003 language</span><svg aria-hidden="true" viewBox="0 0 128 1" preserveAspectRatio="none"><rect width="72" height="1"/></svg><span>72</span></li>
+            <li><span>005 language</span><svg aria-hidden="true" viewBox="0 0 128 1" preserveAspectRatio="none"><rect width="91" height="1"/></svg><span>91</span></li>
+            <li><span>Midtraining</span><svg aria-hidden="true" viewBox="0 0 128 1" preserveAspectRatio="none"><rect width="127" height="1"/></svg><span>127</span></li>
+            <li><span>Summary SFT</span><svg aria-hidden="true" viewBox="0 0 128 1" preserveAspectRatio="none"><rect width="128" height="1"/></svg><span>128</span></li>
+            <li><span>DPO (base)</span><svg aria-hidden="true" viewBox="0 0 128 1" preserveAspectRatio="none"><rect width="128" height="1"/></svg><span>128</span></li>
+          </ul>
+          <figcaption>By midtraining the model could already pick the right reply in 127 cases. It had the summary in front of it. It didn’t have to write one.</figcaption>
+        </figure>
+        <!-- matching:end -->
+        <p>Copying was a different matter. I asked for a passage of 6 to 18 words, then changed the wording of the request. To count, the model had to stop after an exact excerpt, preserving punctuation and spacing. It could pass by copying the opening words even when they missed the point.</p>
+        <!-- wording:begin -->
+        <figure class="comparison" id="wording" aria-labelledby="wording-title">
+          <h3 id="wording-title">Literal excerpts out of 128</h3>
+          <h4>Midtraining</h4>
+          <ul>
+            <li><span>Ordinary</span><svg aria-hidden="true" viewBox="0 0 128 1" preserveAspectRatio="none"><rect width="81" height="1"/></svg><span>81</span></li>
+            <li><span>Reworded</span><svg aria-hidden="true" viewBox="0 0 128 1" preserveAspectRatio="none"><rect width="75" height="1"/></svg><span>75</span></li>
+          </ul>
+          <h4>Summary SFT</h4>
+          <ul>
+            <li><span>Ordinary</span><svg aria-hidden="true" viewBox="0 0 128 1" preserveAspectRatio="none"><rect width="68" height="1"/></svg><span>68</span></li>
+            <li><span>Reworded</span><svg aria-hidden="true" viewBox="0 0 128 1" preserveAspectRatio="none"><rect width="0" height="1"/></svg><span>0</span></li>
+          </ul>
+          <h4>DPO (base)</h4>
+          <ul>
+            <li><span>Ordinary</span><svg aria-hidden="true" viewBox="0 0 128 1" preserveAspectRatio="none"><rect width="66" height="1"/></svg><span>66</span></li>
+            <li><span>Reworded</span><svg aria-hidden="true" viewBox="0 0 128 1" preserveAspectRatio="none"><rect width="0" height="1"/></svg><span>0</span></li>
+          </ul>
+          <h4>main</h4>
+          <ul>
+            <li><span>Ordinary</span><svg aria-hidden="true" viewBox="0 0 128 1" preserveAspectRatio="none"><rect width="26" height="1"/></svg><span>26</span></li>
+            <li><span>Reworded</span><svg aria-hidden="true" viewBox="0 0 128 1" preserveAspectRatio="none"><rect width="22" height="1"/></svg><span>22</span></li>
+          </ul>
+          <figcaption>On the same replies, <code>base</code> copied 66 excerpts with the ordinary instruction and none with the reworded one. After synthetic training, <code>main</code> recovered some reworded cases but lost many ordinary ones.</figcaption>
+        </figure>
+        <!-- wording:end -->
+      </section>
+
+      <section id="quotation">
+        <h2>Two questions, one passage</h2>
+        <p>Could I teach the model to choose a different sentence when the question changed? Starting from <code>base</code>, I used only fictional examples for the new training. Each passage had two questions with different target sentences. To pass, the model had to return both sentences exactly.</p>
+        <p>I compared a run with varied instructions (<code>tight-kl</code>) to one with a single instruction format (<code>plain-control</code>). They had the same training budget but different random seeds. The second run on the path to <code>main</code> continued from the selected <code>tight-kl</code> checkpoint.</p>
+        <p>I measured how far the model’s predictions moved from <code>base</code> using KL divergence. I ruled out checkpoints above 0.15 for language or 0.30 for plain summaries. Hollow circles failed a limit. Larger dots mark my selections. Both plots use the same 1,024 plain and 1,024 varied development pairs.</p>
+        <!-- development:begin -->
+        <div class="curves development">
+          <figure>
+            <h3>First run · correct pairs out of 2,048</h3>
+            <svg role="img" aria-label="With varied instructions (solid line), the selected checkpoint scored 530 at update 10,000. The plain-only control (dashed line) scored 321 at update 12,000.">
+              <line class="grid" x2="100%" y1="100.0%" y2="100.0%"/>
+              <text x="-10" y="100.0%" dy=".35em" text-anchor="end">0</text>
+              <line class="grid" x2="100%" y1="50.0%" y2="50.0%"/>
+              <text x="-10" y="50.0%" dy=".35em" text-anchor="end">300</text>
+              <line class="grid" x2="100%" y1="0.0%" y2="0.0%"/>
+              <text x="-10" y="0.0%" dy=".35em" text-anchor="end">600</text>
+              <g class="plain-control">
+                <line class="series" x1="0.0000%" y1="100.0000%" x2="8.3333%" y2="85.5000%"/>
+                <line class="series" x1="8.3333%" y1="85.5000%" x2="16.6667%" y2="82.8333%"/>
+                <line class="series" x1="16.6667%" y1="82.8333%" x2="25.0000%" y2="78.0000%"/>
+                <line class="series" x1="25.0000%" y1="78.0000%" x2="33.3333%" y2="74.1667%"/>
+                <line class="series" x1="33.3333%" y1="74.1667%" x2="41.6667%" y2="68.8333%"/>
+                <line class="series" x1="41.6667%" y1="68.8333%" x2="50.0000%" y2="67.3333%"/>
+                <line class="series" x1="50.0000%" y1="67.3333%" x2="58.3333%" y2="63.0000%"/>
+                <line class="series" x1="58.3333%" y1="63.0000%" x2="66.6667%" y2="58.1667%"/>
+                <line class="series" x1="66.6667%" y1="58.1667%" x2="75.0000%" y2="54.6667%"/>
+                <line class="series" x1="75.0000%" y1="54.6667%" x2="83.3333%" y2="49.8333%"/>
+                <line class="series" x1="83.3333%" y1="49.8333%" x2="91.6667%" y2="50.1667%"/>
+                <line class="series" x1="91.6667%" y1="50.1667%" x2="100.0000%" y2="46.5000%"/>
+                <circle class="point" cx="0.0000%" cy="100.0000%" r="3.5"><title>plain-control · update 0 · 0/2,048 · language KL 0.0000 · summary KL 0.0000</title></circle>
+                <circle class="point" cx="8.3333%" cy="85.5000%" r="3.5"><title>plain-control · update 1,000 · 87/2,048 · language KL 0.0688 · summary KL 0.0743</title></circle>
+                <circle class="point" cx="16.6667%" cy="82.8333%" r="3.5"><title>plain-control · update 2,000 · 103/2,048 · language KL 0.0828 · summary KL 0.0825</title></circle>
+                <circle class="point" cx="25.0000%" cy="78.0000%" r="3.5"><title>plain-control · update 3,000 · 132/2,048 · language KL 0.0810 · summary KL 0.0787</title></circle>
+                <circle class="point" cx="33.3333%" cy="74.1667%" r="3.5"><title>plain-control · update 4,000 · 155/2,048 · language KL 0.0760 · summary KL 0.0761</title></circle>
+                <circle class="point" cx="41.6667%" cy="68.8333%" r="3.5"><title>plain-control · update 5,000 · 187/2,048 · language KL 0.0734 · summary KL 0.0698</title></circle>
+                <circle class="point" cx="50.0000%" cy="67.3333%" r="3.5"><title>plain-control · update 6,000 · 196/2,048 · language KL 0.0660 · summary KL 0.0626</title></circle>
+                <circle class="point" cx="58.3333%" cy="63.0000%" r="3.5"><title>plain-control · update 7,000 · 222/2,048 · language KL 0.0588 · summary KL 0.0554</title></circle>
+                <circle class="point" cx="66.6667%" cy="58.1667%" r="3.5"><title>plain-control · update 8,000 · 251/2,048 · language KL 0.0511 · summary KL 0.0491</title></circle>
+                <circle class="point" cx="75.0000%" cy="54.6667%" r="3.5"><title>plain-control · update 9,000 · 272/2,048 · language KL 0.0463 · summary KL 0.0448</title></circle>
+                <circle class="point" cx="83.3333%" cy="49.8333%" r="3.5"><title>plain-control · update 10,000 · 301/2,048 · language KL 0.0415 · summary KL 0.0410</title></circle>
+                <circle class="point" cx="91.6667%" cy="50.1667%" r="3.5"><title>plain-control · update 11,000 · 299/2,048 · language KL 0.0388 · summary KL 0.0387</title></circle>
+                <circle class="winner" cx="100.0000%" cy="46.5000%" r="6"><title>plain-control · update 12,000 · 321/2,048 · language KL 0.0370 · summary KL 0.0363</title></circle>
+              </g>
+              <g class="tight-kl">
+                <line class="series" x1="0.0000%" y1="100.0000%" x2="8.3333%" y2="71.8333%"/>
+                <line class="series" x1="8.3333%" y1="71.8333%" x2="16.6667%" y2="61.1667%"/>
+                <line class="series" x1="16.6667%" y1="61.1667%" x2="25.0000%" y2="64.8333%"/>
+                <line class="series" x1="25.0000%" y1="64.8333%" x2="33.3333%" y2="51.8333%"/>
+                <line class="series" x1="33.3333%" y1="51.8333%" x2="41.6667%" y2="45.6667%"/>
+                <line class="series" x1="41.6667%" y1="45.6667%" x2="50.0000%" y2="43.0000%"/>
+                <line class="series" x1="50.0000%" y1="43.0000%" x2="58.3333%" y2="24.0000%"/>
+                <line class="series" x1="58.3333%" y1="24.0000%" x2="66.6667%" y2="17.8333%"/>
+                <line class="series" x1="66.6667%" y1="17.8333%" x2="75.0000%" y2="8.3333%"/>
+                <line class="series" x1="75.0000%" y1="8.3333%" x2="83.3333%" y2="11.6667%"/>
+                <line class="series" x1="83.3333%" y1="11.6667%" x2="91.6667%" y2="8.3333%"/>
+                <line class="series" x1="91.6667%" y1="8.3333%" x2="100.0000%" y2="10.3333%"/>
+                <circle class="point" cx="0.0000%" cy="100.0000%" r="3.5"><title>tight-kl · update 0 · 0/2,048 · language KL 0.0000 · summary KL 0.0000</title></circle>
+                <circle class="excluded" cx="8.3333%" cy="71.8333%" r="3.5"><title>tight-kl · update 1,000 · 169/2,048 · language KL 0.1575 · summary KL 0.1951</title></circle>
+                <circle class="excluded" cx="16.6667%" cy="61.1667%" r="3.5"><title>tight-kl · update 2,000 · 233/2,048 · language KL 0.2210 · summary KL 0.2590</title></circle>
+                <circle class="excluded" cx="25.0000%" cy="64.8333%" r="3.5"><title>tight-kl · update 3,000 · 211/2,048 · language KL 0.2679 · summary KL 0.3688</title></circle>
+                <circle class="excluded" cx="33.3333%" cy="51.8333%" r="3.5"><title>tight-kl · update 4,000 · 289/2,048 · language KL 0.2583 · summary KL 0.3716</title></circle>
+                <circle class="point" cx="41.6667%" cy="45.6667%" r="3.5"><title>tight-kl · update 5,000 · 326/2,048 · language KL 0.1041 · summary KL 0.0990</title></circle>
+                <circle class="excluded" cx="50.0000%" cy="43.0000%" r="3.5"><title>tight-kl · update 6,000 · 342/2,048 · language KL 0.1523 · summary KL 0.1842</title></circle>
+                <circle class="point" cx="58.3333%" cy="24.0000%" r="3.5"><title>tight-kl · update 7,000 · 456/2,048 · language KL 0.1168 · summary KL 0.1279</title></circle>
+                <circle class="point" cx="66.6667%" cy="17.8333%" r="3.5"><title>tight-kl · update 8,000 · 493/2,048 · language KL 0.1499 · summary KL 0.1950</title></circle>
+                <circle class="excluded" cx="75.0000%" cy="8.3333%" r="3.5"><title>tight-kl · update 9,000 · 550/2,048 · language KL 0.1889 · summary KL 0.2980</title></circle>
+                <circle class="winner" cx="83.3333%" cy="11.6667%" r="6"><title>tight-kl · update 10,000 · 530/2,048 · language KL 0.1234 · summary KL 0.1562</title></circle>
+                <circle class="excluded" cx="91.6667%" cy="8.3333%" r="3.5"><title>tight-kl · update 11,000 · 550/2,048 · language KL 0.1772 · summary KL 0.2864</title></circle>
+                <circle class="excluded" cx="100.0000%" cy="10.3333%" r="3.5"><title>tight-kl · update 12,000 · 538/2,048 · language KL 0.1888 · summary KL 0.3239</title></circle>
+              </g>
+              <text y="100%" dy="1.9em">0</text>
+              <text x="100%" y="100%" dy="1.9em" text-anchor="end">12,000 updates</text>
+            </svg>
+            <figcaption>With varied instructions (solid line), the selected checkpoint scored 530 at update 10,000. The plain-only control (dashed line) scored 321 at update 12,000.</figcaption>
+          </figure>
+          <figure>
+            <h3>Second run · same test, closer scale</h3>
+            <svg role="img" aria-label="The second run started from 530. I selected update 1,500 with 560 correct pairs. Update 2,000 scored 565, but its language KL was 0.160, above the 0.15 limit.">
+              <line class="grid" x2="100%" y1="100.0%" y2="100.0%"/>
+              <text x="-10" y="100.0%" dy=".35em" text-anchor="end">520</text>
+              <line class="grid" x2="100%" y1="50.0%" y2="50.0%"/>
+              <text x="-10" y="50.0%" dy=".35em" text-anchor="end">550</text>
+              <line class="grid" x2="100%" y1="0.0%" y2="0.0%"/>
+              <text x="-10" y="0.0%" dy=".35em" text-anchor="end">580</text>
+              <g class="main">
+                <line class="series" x1="0.0000%" y1="83.3333%" x2="10.0000%" y2="43.3333%"/>
+                <line class="series" x1="10.0000%" y1="43.3333%" x2="20.0000%" y2="45.0000%"/>
+                <line class="series" x1="20.0000%" y1="45.0000%" x2="30.0000%" y2="73.3333%"/>
+                <line class="series" x1="30.0000%" y1="73.3333%" x2="40.0000%" y2="40.0000%"/>
+                <line class="series" x1="40.0000%" y1="40.0000%" x2="50.0000%" y2="55.0000%"/>
+                <line class="series" x1="50.0000%" y1="55.0000%" x2="60.0000%" y2="33.3333%"/>
+                <line class="series" x1="60.0000%" y1="33.3333%" x2="70.0000%" y2="30.0000%"/>
+                <line class="series" x1="70.0000%" y1="30.0000%" x2="80.0000%" y2="25.0000%"/>
+                <line class="series" x1="80.0000%" y1="25.0000%" x2="90.0000%" y2="31.6667%"/>
+                <line class="series" x1="90.0000%" y1="31.6667%" x2="100.0000%" y2="41.6667%"/>
+                <circle class="point" cx="0.0000%" cy="83.3333%" r="3.5"><title>main · update 0 · 530/2,048 · language KL 0.1234 · summary KL 0.1562</title></circle>
+                <circle class="point" cx="10.0000%" cy="43.3333%" r="3.5"><title>main · update 250 · 554/2,048 · language KL 0.1252 · summary KL 0.1647</title></circle>
+                <circle class="point" cx="20.0000%" cy="45.0000%" r="3.5"><title>main · update 500 · 553/2,048 · language KL 0.1356 · summary KL 0.1978</title></circle>
+                <circle class="point" cx="30.0000%" cy="73.3333%" r="3.5"><title>main · update 750 · 536/2,048 · language KL 0.1397 · summary KL 0.2022</title></circle>
+                <circle class="point" cx="40.0000%" cy="40.0000%" r="3.5"><title>main · update 1,000 · 556/2,048 · language KL 0.1459 · summary KL 0.2148</title></circle>
+                <circle class="point" cx="50.0000%" cy="55.0000%" r="3.5"><title>main · update 1,250 · 547/2,048 · language KL 0.1443 · summary KL 0.2124</title></circle>
+                <circle class="winner" cx="60.0000%" cy="33.3333%" r="6"><title>main · update 1,500 · 560/2,048 · language KL 0.1465 · summary KL 0.2253</title></circle>
+                <circle class="excluded" cx="70.0000%" cy="30.0000%" r="3.5"><title>main · update 1,750 · 562/2,048 · language KL 0.1519 · summary KL 0.2385</title></circle>
+                <circle class="excluded" cx="80.0000%" cy="25.0000%" r="3.5"><title>main · update 2,000 · 565/2,048 · language KL 0.1596 · summary KL 0.2541</title></circle>
+                <circle class="excluded" cx="90.0000%" cy="31.6667%" r="3.5"><title>main · update 2,250 · 561/2,048 · language KL 0.1593 · summary KL 0.2540</title></circle>
+                <circle class="excluded" cx="100.0000%" cy="41.6667%" r="3.5"><title>main · update 2,500 · 555/2,048 · language KL 0.1640 · summary KL 0.2674</title></circle>
+              </g>
+              <text y="100%" dy="1.9em">0</text>
+              <text x="100%" y="100%" dy="1.9em" text-anchor="end">2,500 updates</text>
+            </svg>
+            <figcaption>The second run started from 530. I selected update 1,500 with 560 correct pairs. Update 2,000 scored 565, but its language KL was 0.160, above the 0.15 limit.</figcaption>
+          </figure>
+        </div>
+        <!-- development:end -->
+      </section>
+
+      <section id="blind-test">
+        <h2>What happened on unseen questions?</h2>
+        <p>I fixed the selection before opening a separate test of 48 fictional scenarios. Swapping the facts and reversing the sentence order gave 192 passages. I tested four instruction formats per passage. The 768 question pairs are repeated variations, not 768 independent scenarios.</p>
+        <!-- swap:begin -->
+        <figure class="comparison" id="swap" aria-labelledby="swap-title">
+          <h3 id="swap-title">Both questions correct · 576 reworded pairs</h3>
+          <ul>
+            <li><span>base</span><svg aria-hidden="true" viewBox="0 0 576 1" preserveAspectRatio="none"><rect width="0" height="1"/></svg><span>0</span></li>
+            <li><span>plain-control</span><svg aria-hidden="true" viewBox="0 0 576 1" preserveAspectRatio="none"><rect width="0" height="1"/></svg><span>0</span></li>
+            <li><span>tight-kl</span><svg aria-hidden="true" viewBox="0 0 576 1" preserveAspectRatio="none"><rect width="129" height="1"/></svg><span>129</span></li>
+            <li><span>main</span><svg aria-hidden="true" viewBox="0 0 576 1" preserveAspectRatio="none"><rect width="120" height="1"/></svg><span>120</span></li>
+            <li><span>unpinned-rep1</span><svg aria-hidden="true" viewBox="0 0 576 1" preserveAspectRatio="none"><rect width="196" height="1"/></svg><span>196</span></li>
+          </ul>
+          <figcaption>These are the five released checkpoints. The highest score came from <code>unpinned-rep1</code>, which had already failed the development check for changes to the model’s language predictions.</figcaption>
+        </figure>
+        <!-- swap:end -->
+        <p>Across all four formats, <code>main</code> got 717 of the 1,536 individual answers right. But it answered both questions correctly on just 162 pairs. On 440 pairs it gave the same answer twice, even though the question had <span class="cited">changed.<sup class="fn"><a id="cite-10" href="#ref-10" aria-label="[10] Model evaluation">[10]</a></sup></span></p>
+        <p>A simple rule did better. I picked the sentence with the most distinct words in common with the request, taking the first sentence in a tie. That rule got both questions right on 412 of 768 pairs. Always copying the first sentence got zero pairs right.</p>
+        <p>Compared with <code>base</code>, <code>main</code> improved by 21.09 percentage points (95% interval: 14.06 to 28.39). I resampled whole scenarios within each of the three groups, keeping all variations together. This interval describes variation on the fictional test, not performance on real interviews.</p>
+        <p><a href="/training.json">Training runs, selection curves and test counts (JSON)</a></p>
+      </section>
+
+      <section id="weights">
+        <h2>Weights <span class="draft" aria-hidden="true">to be released</span></h2>
+        <p>I released <a href="https://huggingface.co/MercuriusDream/reasoning_extraction">five checkpoints on Hugging Face</a>. The default is <code>main</code>. Choose <code>base</code> to study the model before the synthetic quotation runs.</p>
+        <p>The release contains no raw participant transcripts. In one limited check of <code>base</code>, I supplied the question and the first eight answer tokens. It never reproduced the next eight tokens in a row across 762 training pairs and 762 fresh pairs. This tested one decoding rule, not <code>main</code> or other prefixes. It does not rule out memorization.</p>
+        <p>The model can invent text. Never attribute a generated answer to a participant.</p>
       </section>
 
       <div class="notes">
         <details id="evaluation">
           <summary>Evaluation and limitations</summary>
+          <p>I chose <code>main</code> on development data, then ran the sealed blind panel once.</p>
           <p>On fictional passages, <code>main</code> quoted the correct sentence for both questions in 162/768 pairs (21.09%). It gave identical replies on 440/768 pairs. This test measures quotation, not whether the model represents anyone’s views.</p>
           <p><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/evaluation.json">Evaluation record</a> · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/selection.json">Checkpoint selection</a></p>
         </details>
@@ -93,13 +653,47 @@
         </details>
       </div>
 
-      <p class="credit">Source: Anthropic, <cite>Your thoughts on AI</cite>, public release v1 (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). This is an independent project, not endorsed by Anthropic. <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/NOTICE.md">Attribution and modifications</a></p>
+      <h2 id="references">References</h2>
+      <ol class="refs" aria-labelledby="references">
+        <li id="ref-1"><a class="n" href="#cite-1" aria-label="Back to [1] in the text">[1]</a>
+          <div>Societal Impacts, The Anthropic Institute. (2026). <a href="https://institute.anthropic.com/your-thoughts-on-ai/"><cite>Your thoughts on AI</cite></a>. Study overview, sections 3–4.</div>
+        </li>
+        <li id="ref-2"><a class="n" href="#cite-2" aria-label="Back to [2] in the text">[2]</a>
+          <div>The Anthropic Institute. (2026). <a href="https://institute.anthropic.com/your-thoughts-on-ai/download/"><cite>Your thoughts on AI: Public interviews</cite></a>. Dataset, version 1, December 10. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</div>
+        </li>
+        <li id="ref-3"><a class="n" href="#cite-3" aria-label="Back to [3] in the text">[3]</a>
+          <div>mercuriusdream. (2026). <a href="/supplement.pdf"><cite>Your Thoughts in AI: Methods and Results</cite></a>. Technical supplement (PDF). <a href="/training.json">Measurements</a> · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/NOTICE.md">Attribution and modifications</a>.</div>
+        </li>
+        <li id="ref-4"><a class="n" href="#cite-4" aria-label="Back to [4] in the text">[4]</a>
+          <div>mercuriusdream. (2026). <a href="/losses.json"><cite>Foundation-005: Validation and test losses</cite></a>. Aggregate data, version 1 (JSON).</div>
+        </li>
+        <li id="ref-5"><a class="n" href="#cite-5" aria-label="Back to [5] in the text">[5]</a>
+          <div>Societal Impacts, The Anthropic Institute. (2026). <a href="https://institute.anthropic.com/your-thoughts-on-ai/about/"><cite>About this study</cite></a>. Methods appendix to Handa et al. [6], pp. 22–24. <a href="https://institute.anthropic.com/your-thoughts-on-ai/analysis/what-half-a-million-people-want-from-ai.pdf#page=22">PDF</a>.</div>
+        </li>
+        <li id="ref-6"><a class="n" href="#cite-6" aria-label="Back to [6] in the text">[6]</a>
+          <div>Handa, K., et al. (2026). <a href="https://institute.anthropic.com/your-thoughts-on-ai/analysis/"><cite>What Half a Million People Want from AI</cite></a>. Anthropic, December 10. <a href="https://institute.anthropic.com/your-thoughts-on-ai/analysis/what-half-a-million-people-want-from-ai.pdf">PDF</a>.</div>
+        </li>
+        <li id="ref-7"><a class="n" href="#cite-7" aria-label="Back to [7] in the text">[7]</a>
+          <div>Kimi Team et al. (2026). <a href="https://arxiv.org/abs/2603.15031"><cite>Attention Residuals</cite></a>. arXiv:2603.15031, §3.2. <a href="https://arxiv.org/pdf/2603.15031">PDF</a>.</div>
+        </li>
+        <li id="ref-8"><a class="n" href="#cite-8" aria-label="Back to [8] in the text">[8]</a>
+          <div>Kimi Team et al. (2025). <a href="https://arxiv.org/abs/2507.20534"><cite>Kimi K2: Open Agentic Intelligence</cite></a>. arXiv:2507.20534, §2.1. <a href="https://arxiv.org/pdf/2507.20534">PDF</a>.</div>
+        </li>
+        <li id="ref-9"><a class="n" href="#cite-9" aria-label="Back to [9] in the text">[9]</a>
+          <div>Rafailov, R., et al. (2023). <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html"><cite>Direct Preference Optimization: Your Language Model is Secretly a Reward Model</cite></a>. Advances in Neural Information Processing Systems, 36. <a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/a85b405ed65c6477a4fe8302b5e06ce7-Paper-Conference.pdf">PDF</a>.</div>
+        </li>
+        <li id="ref-10"><a class="n" href="#cite-10" aria-label="Back to [10] in the text">[10]</a>
+          <div>mercuriusdream. (2026). <a href="https://huggingface.co/MercuriusDream/reasoning_extraction"><cite>reasoning_extraction: Model weights and evaluation</cite></a>. Hugging Face. <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/a779fd254c76885e374852915760b19157df1f23/evaluation.json">Evaluation snapshot</a>.</div>
+        </li>
+      </ol>
+      <p class="credit"><a href="/report.pdf">Research report (PDF)</a> · <a href="/supplement.pdf">Supplement (PDF)</a> · <a href="/references.bib">Download BibTeX</a></p>
+      <p class="credit">This is an independent project, not endorsed by Anthropic. <a href="https://github.com/MercuriusDream/extraction">Website source</a></p>
     </main>
 
     <footer class="site-footer">
-      <span>@mercuriusdream</span>
-      <a href="https://github.com/MercuriusDream/extraction">Website source</a>
-      <a href="https://icp.gov.moe/?keyword=20260535" target="_blank" rel="noopener noreferrer" lang="zh-CN">萌ICP备20260535号</a>
+      <span class="chip handle">@mercuriusdream</span>
+      <a class="chip icp" href="https://icp.gov.moe/?keyword=20260535" target="_blank" rel="noopener noreferrer"><span lang="zh-CN">萌ICP备20260535号</span></a>
+      <a class="chip egg" href="https://mizukiakiyama.com" target="_blank" rel="noopener noreferrer" aria-label="Smirnova Oyama is cute"><span class="emoji">🍥</span></a>
     </footer>
   </div>
 

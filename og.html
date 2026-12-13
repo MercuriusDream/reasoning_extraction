@@ -5,27 +5,27 @@
   <title>Your Thoughts in AI</title>
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=1200, initial-scale=1">
+  <link rel="stylesheet" href="/styles.css">
   <style>
-    @font-face{font-family:Zalando;src:url('/fonts/zalando-sans-latin.woff2') format('woff2');font-weight:400 600}
-    @font-face{font-family:Zen;src:url('/fonts/zen-kaku-gothic-new-kirigumo.woff2') format('woff2')}
-    *{box-sizing:border-box;margin:0}
-    body{width:1200px;height:630px;padding:50px 68px 56px;display:flex;flex-direction:column;justify-content:space-between;background:#f2f4f5;color:#252b31;font-family:Zalando,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-    header,footer{display:flex;align-items:center;justify-content:space-between;font-size:23px;color:#535e67}
-    .name{font:34px Zen,sans-serif;color:#252b31}
-    h1{font-size:92px;font-weight:550;line-height:1.12;letter-spacing:-.05em;white-space:nowrap}
-    s{color:#78828b;text-decoration-thickness:.055em}
-    em{font-style:italic;color:#215fb2}
-    p{margin-top:32px;max-width:980px;font-size:38px;line-height:1.25;letter-spacing:-.018em;color:#39434c;text-wrap:balance}
-    footer{border-top:2px solid #c8cdd1;padding-top:26px}
-    cite{font-style:normal;font-weight:550;color:#252b31}
+    :root { color-scheme: light; }
+    body { width: 1200px; height: 630px; display: grid; place-content: center; text-align: center; }
+    h1 { font-size: 96px; letter-spacing: -.03em; line-height: 1.18; font-weight: 500; }
+    h1 em { color: var(--accent); font-style: normal; }
+    p { margin-top: 24px; font-size: 32px; color: var(--muted); letter-spacing: -.01em; }
+    .voices { width: 235px; opacity: .42; }
+    .singular { left: 88px; top: 41px; }
+    .plural { right: 88px; bottom: 41px; }
+    .name { position: absolute; left: 90px; bottom: 61px; font: 400 32px 'Zen Kaku Gothic New', sans-serif; }
   </style>
 </head>
 <body>
-  <header><span class="name" lang="ja">霧雲</span><span>extraction.mercuriusdream.com</span></header>
-  <main>
-    <h1 aria-label="Your Thoughts in AI">Your Thoughts <s aria-hidden="true">on</s> <em>in</em> AI</h1>
-    <p>How people’s answers to questions about AI became pretraining data for a small language model.</p>
-  </main>
-  <footer><span>Source: Anthropic Institute · <cite>Your thoughts on AI</cite></span><span>Public release v1 · CC BY 4.0</span></footer>
+  <h1>Your Thoughts <em>in</em> AI</h1>
+  <p>Training a small language model on interviews about AI</p>
+  <span class="name" lang="ja">霧雲</span>
+  <script type="module">
+    const source = await (await fetch('/')).text();
+    const article = new DOMParser().parseFromString(source, 'text/html');
+    document.body.append(...article.querySelectorAll('.voices'));
+  </script>
 </body>
 </html>

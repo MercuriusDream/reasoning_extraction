@@ -1,0 +1,45 @@
+@page { size: A4; margin: 0; }
+:root { color-scheme: light; --paper: white; background: white; }
+body { font: 400 11pt/1.47 'Zalando Sans', sans-serif; print-color-adjust: exact; }
+.sheet { width: 210mm; height: 296mm; position: relative; padding: 23mm 21mm 22mm; break-after: page; }
+.sheet:last-child { break-after: auto; }
+.running, .folio { position: absolute; left: 21mm; right: 21mm; display: flex; justify-content: space-between; color: var(--muted); font-size: 9pt; }
+.running { top: 11mm; padding-bottom: 2mm; border-bottom: .7pt solid var(--hover); }
+.folio { bottom: 10mm; padding-top: 2mm; border-top: .7pt solid var(--hover); }
+a { color: var(--link); text-decoration: none; }
+h1, h2, h3 { font-weight: 500; text-align: left; text-wrap: balance; }
+h1 { font-size: 35pt; line-height: 1.06; letter-spacing: -.035em; }
+h2 { font-size: 23pt; line-height: 1.12; margin-bottom: 5mm; letter-spacing: -.02em; }
+h3 { font-size: 13pt; line-height: 1.2; margin-block: 6mm 2mm; }
+p { margin: 0; text-wrap: pretty; }
+p + p { margin-top: .72em; }
+.title-line { font-size: 15pt; margin: 3mm 0 4mm; color: var(--muted); }
+.byline { color: var(--muted); font-size: 10pt; margin: 3mm 0 8mm; }
+strong { font-weight: 600; }
+code { background: none; padding: 0; font-size: .9em; }
+figure, .comparison { width: 100%; margin: 6mm 0; }
+.comparison h3, .curves h3 { margin: 0 0 3mm; font-size: 11.5pt; }
+.comparison ul { gap: .4em 1em; }
+.comparison svg { height: 2.6mm; }
+.comparison figcaption, .curves figcaption, #reply-test figcaption, .note { font-size: 9.5pt; line-height: 1.42; color: var(--muted); margin-top: 3mm; }
+#wording { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; }
+#wording h3, #wording figcaption { grid-column: 1/-1; }
+#wording h4 { grid-row: 2; margin: 0; }
+#wording h4:nth-of-type(n+3) { grid-row: 4; margin: 3mm 0 0; }
+#wording ul { grid-template-columns: 5.25rem 1fr 2rem; column-gap: 2mm; font-size: 10pt; }
+#reply-test figure { margin: 0; }
+#reply-test svg { height: 37mm; margin-block: 9mm; }
+#reply-test text { font-size: 10pt; }
+.corpus-stages { font-size: 9pt; }
+.curves { display: block; margin: 5mm 0; }
+.curves figure { margin: 6mm 0; }
+.curves svg { height: 42mm; font-size: 9pt; margin-block: 6mm 10mm; }
+table { width: 100%; margin: 4mm 0 5mm; border-collapse: collapse; font-size: 10pt; text-align: right; }
+th { font-weight: 500; color: var(--muted); }
+th, td { padding: 1.1mm 1.2mm; border-bottom: .6pt solid var(--hover); }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+th:last-child, td:last-child { padding-right: 0; }
+tbody tr:last-child td { border-bottom-color: var(--muted); }
+.refs { font-size: 10.5pt; line-height: 1.38; margin: 0; }
+.refs > li { margin: 0; padding: 2.2mm 0; grid-template-columns: 2.6em 1fr; }
+.refs a, .refs div a { color: var(--link); }

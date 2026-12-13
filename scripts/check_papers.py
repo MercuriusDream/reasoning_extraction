@@ -1,0 +1,51 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["pymupdf>=1.25,<3"]
+# ///
+"""Check publication PDFs. Pass --metadata immediately after printing to set the PDF author."""
+import argparse
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import pymupdf
+
+ROOT = Path(__file__).resolve().parents[1]
+PAPERS = {
+    'report.pdf': (6, 'Your Thoughts in AI', ['143,773', '50,855,936', '412 of 768', '21.09%']),
+    'supplement.pdf': (5, 'Your Thoughts in AI: Methods and Results', ['97,573,632', '14,869', '0.1465', '762']),
+}
+
+
+def check(name, metadata):
+    path = ROOT / name
+    count, title, expected = PAPERS[name]
+    if metadata:
+        with pymupdf.open(path) as doc:
+            doc.set_metadata({**doc.metadata, 'author': 'mercuriusdream',
+                              'subject': 'Independent research on language modeling and question-conditioned quotation',
+                              'keywords': 'English interviews, language modeling, evidence selection, Foundation-005'})
+            raw = doc.tobytes(garbage=3, deflate=True)
+        path.write_bytes(raw)
+    with pymupdf.open(path) as doc:
+        assert (len(doc), doc.metadata['title'], doc.metadata['author']) == (count, title, 'mercuriusdream')
+        assert doc.get_toc() and doc.xref_get_key(doc.pdf_catalog(), 'StructTreeRoot')[0] == 'xref'
+        text = ' '.join(' '.join(p.get_text().split()) for p in doc)
+        for phrase in expected + ['References', 'Handa', 'Kimi Team', 'Rafailov']:
+            assert phrase in text, (name, phrase)
+        for i, page in enumerate(doc, 1):
+            assert f'{i} / {count}' in page.get_text(), (name, i)
+            for link in page.get_links():
+                if 'uri' in link:
+                    url = urlsplit(link['uri'])
+                    assert url.scheme == 'https' and url.hostname not in {'localhost', '127.0.0.1'}, link
+                else:
+                    assert link.get('page') == count - 1, link
+        print(f'{name}: {count} tagged pages, metadata, references, links and key results verified')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--metadata', action='store_true')
+    args = parser.parse_args()
+    for filename in PAPERS:
+        check(filename, args.metadata)

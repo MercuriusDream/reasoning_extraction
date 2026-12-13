@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "source_sha256": {
+    "docs/model/measurements.json": "332631fa2fd99672369b409f2aa3b39933bd8127704dd65ce1d900b83e5341fb",
+    "docs/model/measurements005.json": "20de3993d863de0183ed567e974cbcadbeb8b8817183ff8493633da244833d95",
+    "docs/huggingface/replication.json": "88b89bff92823607c25eca215251804d04445c960edeb01fdc49924c1c6ab80b",
+    "https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/a779fd254c76885e374852915760b19157df1f23/evaluation.json": "0c0d8c65030a24df427dee7009a0cec168b9a57c95edc7bf56fd7f9731b939d7",
+    "blind_protocol.json": "cb3d0f2e9738afd5bbff79ccc976b980048c6aca7e0de367a9a4f9db5fc19251",
+    "v6-plain-rep1-pin-ad2/summary.json": "be2fe4be12f48bc7312a29f271b35789e65113f9bb1ac5b56a8d13c490d319c3",
+    "v6-varied-rep1-pin-ad2/summary.json": "f45db4a34e1e31eb1892d3b487ae1d93e656a3388461eee07a756ceb212e21c9",
+    "v7-varied-rep1-cool-tight/summary.json": "4459186f93e2044c809af821dcea4507521101e6daabb48935fc8cd93443e36b"
+  },
+  "language": {
+    "targets_per_window": 256,
+    "shared_test_targets": 4096,
+    "runs": {
+      "001": {
+        "updates": 160,
+        "batch": 8,
+        "targets": 327680,
+        "inherited": false,
+        "test_nats_per_target": 4.485112905502319
+      },
+      "002": {
+        "updates": 640,
+        "batch": 16,
+        "targets": 2621440,
+        "inherited": true,
+        "test_nats_per_target": 3.428224802017212
+      },
+      "003": {
+        "updates": 2048,
+        "batch": 16,
+        "targets": 8388608,
+        "inherited": true,
+        "test_nats_per_target": 3.015967607498169
+      },
+      "005": {
+        "updates": 9728,
+        "batch": 16,
+        "targets": 39845888,
+        "inherited": true,
+        "test_nats_per_target": 2.7242424488067627
+      }
+    },
+    "note": "001 was a separate pilot. The path to base includes 002 language and SFT, 003 language and the first four 005 stages. Counts exclude replay."
+  },
+  "foundation_005": {
+    "stages": {
+      "pretrain": {
+        "steps": 9728,
+        "best_step": 9728,
+        "seconds": 3251.726
+      },
+      "mid": {
+        "steps": 4602,
+        "best_step": 4602,
+        "seconds": 690.636
+      },
+      "sft": {
+        "steps": 1524,
+        "best_step": 456,
+        "seconds": 248.39
+      },
+      "dpo": {
+        "steps": 83,
+        "best_step": 83,
+        "seconds": 20.881
+      }
+    },
+    "note": "Full local stage seconds, including evaluation and updates after selection. Not total project compute."
+  },
+  "matching": {
+    "cases": 128,
+    "alternatives": 4,
+    "correct": {
+      "init": 72,
+      "pretrain": 91,
+      "mid": 127,
+      "sft": 128,
+      "dpo": 128
+    },
+    "note": "init is 003 language. A supplied summary was scored against each answer."
+  },
+  "literal": {
+    "cases": 128,
+    "successes": {
+      "mid": {
+        "ordinary": 81,
+        "reworded": 75
+      },
+      "sft": {
+        "ordinary": 68,
+        "reworded": 0
+      },
+      "dpo": {
+        "ordinary": 66,
+        "reworded": 0
+      },
+      "main": {
+        "ordinary": 26,
+        "reworded": 22
+      }
+    },
+    "note": "A stopped, exact 6–18 word excerpt, not necessarily relevant. dpo is base."
+  },
+  "development": {
+    "plain_pairs": 1024,
+    "varied_pairs": 1024,
+    "max_language_kl": 0.15,
+    "max_summary_kl": 0.3,
+    "runs": {
+      "plain-control": {
+        "selected": 12000,
+        "points": [
+          {
+            "step": 0,
+            "correct": 0,
+            "varied": 0,
+            "language_kl": 0.0,
+            "summary_kl": 0.0,
+            "eligible": true
+          },
+          {
+            "step": 1000,
+            "correct": 87,
+            "varied": 0,
+            "language_kl": 0.06883980055625659,
+            "summary_kl": 0.07428198564761428,
+            "eligible": true
+          },
+          {
+            "step": 2000,
+            "correct": 103,
+            "varied": 0,
+            "language_kl": 0.08275676612653701,
+            "summary_kl": 0.08254626185832001,
+            "eligible": true
+          },
+          {
+            "step": 3000,
+            "correct": 132,
+            "varied": 0,
+            "language_kl": 0.081026562471361,
+            "summary_kl": 0.07874422100924686,
+            "eligible": true
+          },
+          {
+            "step": 4000,
+            "correct": 155,
+            "varied": 0,
+            "language_kl": 0.07599512508708982,
+            "summary_kl": 0.07610220023426724,
+            "eligible": true
+          },
+          {
+            "step": 5000,
+            "correct": 187,
+            "varied": 0,
+            "language_kl": 0.07336213801536011,
+            "summary_kl": 0.06981051871191757,
+            "eligible": true
+          },
+          {
+            "step": 6000,
+            "correct": 196,
+            "varied": 0,
+            "language_kl": 0.0660448386514404,
+            "summary_kl": 0.06261502954189221,
+            "eligible": true
+          },
+          {
+            "step": 7000,
+            "correct": 222,
+            "varied": 0,
+            "language_kl": 0.05883529415051773,
+            "summary_kl": 0.0553750100700792,
+            "eligible": true
+          },
+          {
+            "step": 8000,
+            "correct": 251,
+            "varied": 0,
+            "language_kl": 0.05111274489103489,
+            "summary_kl": 0.04909829669955399,
+            "eligible": true
+          },
+          {
+            "step": 9000,
+            "correct": 272,
+            "varied": 0,
+            "language_kl": 0.046321308901823774,
+            "summary_kl": 0.0448323431966267,
+            "eligible": true
+          },
+          {
+            "step": 10000,
+            "correct": 301,
+            "varied": 0,
+            "language_kl": 0.04147349095400479,
+            "summary_kl": 0.040984966947209954,
+            "eligible": true
+          },
+          {
+            "step": 11000,
+            "correct": 299,
+            "varied": 0,
+            "language_kl": 0.0388021806860327,
+            "summary_kl": 0.03872160089340631,
+            "eligible": true
+          },
+          {
+            "step": 12000,
+            "correct": 321,
+            "varied": 0,
+            "language_kl": 0.036953705647127306,
+            "summary_kl": 0.03632300367120665,
+            "eligible": true
+          }
+        ]
+      },
+      "tight-kl": {
+        "selected": 10000,
+        "points": [
+          {
+            "step": 0,
+            "correct": 0,
+            "varied": 0,
+            "language_kl": 0.0,
+            "summary_kl": 0.0,
+            "eligible": true
+          },
+          {
+            "step": 1000,
+            "correct": 169,
+            "varied": 82,
+            "language_kl": 0.15748963043311764,
+            "summary_kl": 0.19509561780726956,
+            "eligible": false
+          },
+          {
+            "step": 2000,
+            "correct": 233,
+            "varied": 109,
+            "language_kl": 0.22099648037645062,
+            "summary_kl": 0.25899452231521,
+            "eligible": false
+          },
+          {
+            "step": 3000,
+            "correct": 211,
+            "varied": 107,
+            "language_kl": 0.26789036677171635,
+            "summary_kl": 0.3687518886743551,
+            "eligible": false
+          },
+          {
+            "step": 4000,
+            "correct": 289,
+            "varied": 143,
+            "language_kl": 0.2582716342524142,
+            "summary_kl": 0.37160873513305676,
+            "eligible": false
+          },
+          {
+            "step": 5000,
+            "correct": 326,
+            "varied": 155,
+            "language_kl": 0.10407286954983534,
+            "summary_kl": 0.09896817246171574,
+            "eligible": true
+          },
+          {
+            "step": 6000,
+            "correct": 342,
+            "varied": 161,
+            "language_kl": 0.1522647021083429,
+            "summary_kl": 0.18423174951548166,
+            "eligible": false
+          },
+          {
+            "step": 7000,
+            "correct": 456,
+            "varied": 221,
+            "language_kl": 0.11678483272821406,
+            "summary_kl": 0.12786171179287947,
+            "eligible": true
+          },
+          {
+            "step": 8000,
+            "correct": 493,
+            "varied": 241,
+            "language_kl": 0.14987291718125942,
+            "summary_kl": 0.195034426976361,
+            "eligible": true
+          },
+          {
+            "step": 9000,
+            "correct": 550,
+            "varied": 263,
+            "language_kl": 0.18888338285243095,
+            "summary_kl": 0.29800652893905577,
+            "eligible": false
+          },
+          {
+            "step": 10000,
+            "correct": 530,
+            "varied": 257,
+            "language_kl": 0.12340764282349301,
+            "summary_kl": 0.15616036012634335,
+            "eligible": true
+          },
+          {
+            "step": 11000,
+            "correct": 550,
+            "varied": 272,
+            "language_kl": 0.17720051512826343,
+            "summary_kl": 0.28640340846310836,
+            "eligible": false
+          },
+          {
+            "step": 12000,
+            "correct": 538,
+            "varied": 262,
+            "language_kl": 0.1888375996664348,
+            "summary_kl": 0.3238950295585688,
+            "eligible": false
+          }
+        ]
+      },
+      "main": {
+        "selected": 1500,
+        "points": [
+          {
+            "step": 0,
+            "correct": 530,
+            "varied": 257,
+            "language_kl": 0.12340764282349301,
+            "summary_kl": 0.15616036012634335,
+            "eligible": true
+          },
+          {
+            "step": 250,
+            "correct": 554,
+            "varied": 268,
+            "language_kl": 0.12524833078291706,
+            "summary_kl": 0.16470967496649294,
+            "eligible": true
+          },
+          {
+            "step": 500,
+            "correct": 553,
+            "varied": 268,
+            "language_kl": 0.13559708239952023,
+            "summary_kl": 0.19782494467229098,
+            "eligible": true
+          },
+          {
+            "step": 750,
+            "correct": 536,
+            "varied": 265,
+            "language_kl": 0.1397315779553753,
+            "summary_kl": 0.20215081938908872,
+            "eligible": true
+          },
+          {
+            "step": 1000,
+            "correct": 556,
+            "varied": 269,
+            "language_kl": 0.14586909897912614,
+            "summary_kl": 0.2147824843383543,
+            "eligible": true
+          },
+          {
+            "step": 1250,
+            "correct": 547,
+            "varied": 264,
+            "language_kl": 0.14434567527016665,
+            "summary_kl": 0.21237398690941017,
+            "eligible": true
+          },
+          {
+            "step": 1500,
+            "correct": 560,
+            "varied": 274,
+            "language_kl": 0.14648305257729693,
+            "summary_kl": 0.2253152620292334,
+            "eligible": true
+          },
+          {
+            "step": 1750,
+            "correct": 562,
+            "varied": 266,
+            "language_kl": 0.15188522858801348,
+            "summary_kl": 0.2384676239684476,
+            "eligible": false
+          },
+          {
+            "step": 2000,
+            "correct": 565,
+            "varied": 273,
+            "language_kl": 0.1595736109282155,
+            "summary_kl": 0.2541415151650689,
+            "eligible": false
+          },
+          {
+            "step": 2250,
+            "correct": 561,
+            "varied": 273,
+            "language_kl": 0.1592922839302282,
+            "summary_kl": 0.2540440648332224,
+            "eligible": false
+          },
+          {
+            "step": 2500,
+            "correct": 555,
+            "varied": 267,
+            "language_kl": 0.16400087842620586,
+            "summary_kl": 0.2674328838842472,
+            "eligible": false
+          }
+        ]
+      }
+    },
+    "note": "main starts at the selected tight-kl checkpoint, not its last update. KL is relative to base."
+  },
+  "blind": {
+    "plain_pairs": 192,
+    "reworded_pairs": 576,
+    "released": {
+      "base": {
+        "plain": 0,
+        "reworded": 0,
+        "both_correct": 0,
+        "identical": 332
+      },
+      "plain-control": {
+        "plain": 37,
+        "reworded": 0,
+        "both_correct": 37,
+        "identical": 346
+      },
+      "tight-kl": {
+        "plain": 45,
+        "reworded": 129,
+        "both_correct": 174,
+        "identical": 419
+      },
+      "main": {
+        "plain": 42,
+        "reworded": 120,
+        "both_correct": 162,
+        "identical": 440
+      },
+      "unpinned-rep1": {
+        "plain": 68,
+        "reworded": 196,
+        "both_correct": 264,
+        "identical": 294
+      }
+    },
+    "main_correct_answers": 717,
+    "main_vs_base_paired_rate": {
+      "ci95": [
+        0.140625,
+        0.2838541666666667
+      ],
+      "delta": 0.2109375
+    },
+    "control_correct_pairs": {
+      "first": 0,
+      "last": 0,
+      "word_overlap": 412
+    },
+    "control_method": "Recomputed deterministic rules from the hash-matched protocol. Word overlap counts distinct lowercase ASCII words shared with the full request; ties select the first sentence.",
+    "note": "Both questions must receive their exact target sentence. Same fictional scenarios in different formats. Five released checkpoints of seven evaluated."
+  },
+  "prefix_check": {
+    "checkpoint": "base",
+    "given_reply_tokens": 8,
+    "note": "Consecutive greedy matches starting at the first withheld answer token. Not a privacy guarantee.",
+    "samples": {
+      "fresh": {
+        "pairs": 762,
+        "at_least": {
+          "1": 188,
+          "16": 0,
+          "32": 0,
+          "4": 7,
+          "8": 0
+        }
+      },
+      "train": {
+        "pairs": 762,
+        "at_least": {
+          "1": 191,
+          "16": 0,
+          "32": 0,
+          "4": 3,
+          "8": 0
+        }
+      }
+    }
+  }
+}

@@ -43,7 +43,7 @@ jobs:
         run: |
           {
             printf 'checksums<<EOF\n'
-            sha256sum index.html styles.css site.js veil.js compute.json llms.txt og.png
+            sha256sum index.html styles.css site.js veil.js compute.json corpus.json losses.json training.json huggingface.svg llms.txt og.png report.pdf supplement.pdf references.bib
             printf 'EOF\n'
           } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v4
