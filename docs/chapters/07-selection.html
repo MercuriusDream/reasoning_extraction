@@ -1,0 +1,17 @@
+<h2>Why I chose step 1,500</h2>
+<p>The model’s best score on varied prompts came at step 1,500 of the second stage: 274 of 1,024 development pairs. The overall score peaked 500 steps later, when the model solved six more plain pairs and one fewer varied pair.</p>
+<p>I continued training <code>base</code> on synthetic data alone. I varied the wording of two questions about each fictional passage. Each question called for a different sentence. I counted a pair as correct only if the model copied each requested sentence exactly and stopped.</p>
+<p>I kept token embeddings fixed. I multiplied the cross-entropy losses on the first three answer tokens by 2, 1.5 and 1.2, respectively. Where the answers first differed, I added a margin loss to favor the correct token over the alternative.</p>
+<p>I used KL divergence to measure and penalize changes in next-token probabilities relative to <code>base</code>. I set limits in advance: 0.15 for language and 0.30 for plain summary prompts. I ranked eligible checkpoints by total pairs solved across 1,024 plain and 1,024 varied pairs.</p>
+<p>After 12,000 steps, I went back to step 10,000 and started the second stage with a lower peak learning rate and stronger KL penalties. I chose step 1,500 for <code>main</code> because it scored highest within both limits (language KL 0.1465, summary KL 0.2253). Every later checkpoint exceeded only the language limit.</p>
+<table>
+<caption>Second stage: pairs solved out of 2,048</caption>
+<thead><tr><th scope="col">Step</th><th scope="col">Solved</th><th scope="col">Language KL</th></tr></thead>
+<tbody>
+<tr><th scope="row">0</th><td>530</td><td>0.1234</td></tr>
+<tr><th scope="row">1,500</th><td>560</td><td>0.1465</td></tr>
+<tr><th scope="row">1,750</th><td>562</td><td>0.1519</td></tr>
+<tr><th scope="row">2,000</th><td>565</td><td>0.1596</td></tr>
+<tr><th scope="row">2,500</th><td>555</td><td>0.1640</td></tr>
+</tbody>
+</table>

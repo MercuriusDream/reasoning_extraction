@@ -1,0 +1,16 @@
+<h2>What I carried forward</h2>
+<p>The model I call <code>base</code> inherited its language training from runs 002, 003 and 005. I counted 50,855,936 next-token targets across those three language stages, excluding replay.</p>
+<p>I used 001 to test the pipeline on a CPU. For 002 I kept the tokenizer and test windows, started from random weights and trained on eight times as many targets. I also switched to a GPU and doubled the batch size. The difference between runs reflects all three changes.</p>
+<p>I chose each language checkpoint by validation loss, then tested all four on the same 4,096 targets across questions, replies and markers. Lower loss means the next token came as less of a surprise, on average.</p>
+<table>
+<caption>Language targets per run and test loss</caption>
+<thead><tr><th scope="col">Run</th><th scope="col">Targets</th><th scope="col">Nats/token</th></tr></thead>
+<tbody>
+<tr><th scope="row">001</th><td>327,680</td><td>4.4851</td></tr>
+<tr><th scope="row">002</th><td>2,621,440</td><td>3.4282</td></tr>
+<tr><th scope="row">003</th><td>8,388,608</td><td>3.0160</td></tr>
+<tr><th scope="row">005</th><td>39,845,888</td><td>2.7242</td></tr>
+</tbody>
+</table>
+<p>In 002, preference training shifted the odds toward the preferred answer on only four of 14 test pairs. When I recalculated at higher precision, six pairs changed direction even though the count stayed at four. I therefore started 003 from the supervised 002 checkpoint. I used the 003 ranking checkpoint for the rule experiments in 004. For 005 I returned to the earlier 003 language checkpoint.</p>
+<p>I measured reply loss separately on 143,773 tokens from 256 fresh interviews. Loss fell from 4.415 nats per token at the start of 005 to 3.996 after language training. After supervision and preference training, <code>base</code> scored 4.190, retaining just over half the gain.</p>

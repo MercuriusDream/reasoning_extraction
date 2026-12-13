@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en" data-edition="deep-dive">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Thoughts in AI: Deep dive</title>
+  <meta name="description" content="My model matched 128 summaries to the right replies. When I asked it to copy a few words, it succeeded 66 times. I rephrased the request. It missed all 128.">
+  <meta name="author" content="mercuriusdream">
+  <meta name="citation_title" content="Your Thoughts in AI: Deep dive">
+  <meta name="citation_author" content="mercuriusdream">
+  <meta name="citation_publication_date" content="2026/12/13">
+  <meta name="citation_pdf_url" content="https://extraction.mercuriusdream.com/deep-dive.pdf">
+  <link rel="canonical" href="https://extraction.mercuriusdream.com/deep-dive/">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="Machine-readable project summary">
+  <meta name="theme-color" content="#f2f4f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151618" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="霧雲">
+  <meta property="og:title" content="Your Thoughts in AI: Deep dive">
+  <meta property="og:description" content="My model matched 128 summaries to the right replies. When I asked it to copy a few words, it succeeded 66 times. I rephrased the request. It missed all 128.">
+  <meta property="og:url" content="https://extraction.mercuriusdream.com/deep-dive/">
+  <meta property="og:image" content="https://extraction.mercuriusdream.com/deep-dive/og.png?v=3">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
+  <meta property="og:image:alt" content="Your Thoughts in AI — Deep dive. A teal curve shows validation loss falling from 2.676 to 2.384 over 9,728 updates.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@mercuriusdream">
+  <meta name="twitter:title" content="Your Thoughts in AI: Deep dive">
+  <meta name="twitter:description" content="My model matched 128 summaries to the right replies. When I asked it to copy a few words, it succeeded 66 times. I rephrased the request. It missed all 128.">
+  <meta name="twitter:image" content="https://extraction.mercuriusdream.com/deep-dive/og.png?v=3">
+  <meta name="twitter:image:alt" content="Your Thoughts in AI — Deep dive. A teal curve shows validation loss falling from 2.676 to 2.384 over 9,728 updates.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/fonts/zalando-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@view-transition { navigation: auto; }</style>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="stage">
+    <header class="top">
+      <a class="chip family-link" href="https://mercuriusdream.com/" aria-label="Back to 霧雲"><span lang="ja">霧雲</span></a>
+      <nav class="editions" aria-label="Research pages">
+        <a href="/">Overview</a>
+        <a href="/deep-dive/" aria-current="page">Deep dive</a>
+        <a href="/model-card/">Model card</a>
+      </nav>
+    </header>
+
+<main id="main" tabindex="-1">
+<div class="book">
+  <div class="cover">
+    <a href="/">Your Thoughts in AI</a>
+    <div class="book-title"><h1>Deep dive</h1><svg class="emblem trace" viewBox="-5 -5 130 100" aria-hidden="true">
+    <polyline points="0.00,9.09 6.32,9.59 12.63,2.25 18.95,3.14 25.26,13.95 31.58,18.21 37.89,28.11 44.21,35.10 50.53,40.46 56.84,45.89 63.16,51.78 69.47,60.17 75.79,65.72 82.11,71.09 88.42,73.45 94.74,77.89 101.05,80.81 107.37,82.72 113.68,85.79 120.00,88.11" pathLength="1" stroke="currentColor" stroke-width="1.8" fill="none"/>
+    <circle cx="0.00" cy="9.09" r="1.7" fill="currentColor"/><circle cx="6.32" cy="9.59" r="1.7" fill="currentColor"/><circle cx="12.63" cy="2.25" r="1.7" fill="currentColor"/><circle cx="18.95" cy="3.14" r="1.7" fill="currentColor"/><circle cx="25.26" cy="13.95" r="1.7" fill="currentColor"/><circle cx="31.58" cy="18.21" r="1.7" fill="currentColor"/><circle cx="37.89" cy="28.11" r="1.7" fill="currentColor"/><circle cx="44.21" cy="35.10" r="1.7" fill="currentColor"/><circle cx="50.53" cy="40.46" r="1.7" fill="currentColor"/><circle cx="56.84" cy="45.89" r="1.7" fill="currentColor"/><circle cx="63.16" cy="51.78" r="1.7" fill="currentColor"/><circle cx="69.47" cy="60.17" r="1.7" fill="currentColor"/><circle cx="75.79" cy="65.72" r="1.7" fill="currentColor"/><circle cx="82.11" cy="71.09" r="1.7" fill="currentColor"/><circle cx="88.42" cy="73.45" r="1.7" fill="currentColor"/><circle cx="94.74" cy="77.89" r="1.7" fill="currentColor"/><circle cx="101.05" cy="80.81" r="1.7" fill="currentColor"/><circle cx="107.37" cy="82.72" r="1.7" fill="currentColor"/><circle cx="113.68" cy="85.79" r="1.7" fill="currentColor"/><circle cx="120.00" cy="88.11" r="1.7" fill="currentColor"/>
+  </svg></div>
+    <p class="deck">My model matched 128 summaries to the right replies. When I asked it to copy a few words, it succeeded 66 times. I rephrased the request. It missed all 128.</p>
+    <p class="byline">mercuriusdream · 13 December 2026</p>
+    <div class="resources">
+      <a href="/deep-dive.pdf">Deep dive (PDF)</a>
+      <a href="/references.bib">BibTeX</a>
+      <a href="https://huggingface.co/MercuriusDream/reasoning_extraction"><img src="/huggingface.svg" alt="" width="95" height="88">Weights</a>
+    </div>
+  </div>
+  <details class="contents" open>
+    <summary>Contents</summary>
+    <nav aria-label="Contents"><ol>
+<li><a href="#search">How I indexed participants’ replies</a></li>
+<li><a href="#split">How I split the interviews</a></li>
+<li><a href="#design">Inside the decoder</a></li>
+<li><a href="#path">What I carried forward</a></li>
+<li><a href="#replay">From copying to preferences</a></li>
+<li><a href="#fidelity">Recognition and exact copying</a></li>
+<li><a href="#selection">Why I chose step 1,500</a></li>
+<li><a href="#controls">A blind test of sentence choice</a></li>
+<li><a href="#uncertainty">What counts as an independent observation?</a></li>
+<li><a href="#compute">Where time and compute went</a></li>
+<li><a href="#privacy">How I checked for copying</a></li>
+<li><a href="#references">References</a></li>
+    </ol></nav>
+  </details>
+<section id="search">
+<h2><span class="chapter-number" aria-hidden="true">01 / 11</span>How I indexed participants’ replies</h2>
+<p>I built a local search index separate from the interview model I trained. The public release contains 187,098 interviews across 82 language codes. The vector file alone holds 3,023,595 passages. I calculated that count from the file size: each vector takes 1,536 bytes, two per dimension.</p>
+<p>I indexed only nonempty participant replies, so the interviewer’s questions couldn’t produce matches on their own. I split long replies every 480 tokens and kept shorter replies intact. I saved each passage’s original text, turn number and starting character offset so I could locate a match within a reply.</p>
+<p>I used EmbeddingGemma to encode each passage and query as a vector of 768 numbers. To find similar passages even when the wording differed, I searched the first 256 dimensions, then rescored the candidates using all 768. Separately, I used SQLite’s BM25 to rank passages matching any query term.</p>
+<table>
+  <caption>Passage limits per query</caption>
+  <thead>
+    <tr><th scope="col">Search stage</th><th scope="col">Maximum</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">First vector search</th><td>200</td></tr>
+    <tr><th scope="row">Full vector ranking</th><td>100</td></tr>
+    <tr><th scope="row">Keyword ranking</th><td>100</td></tr>
+    <tr><th scope="row">Combined results</th><td>20</td></tr>
+  </tbody>
+</table>
+<p>I combined the vector and keyword rankings by reciprocal rank fusion. I added <code>1 / (60 + rank)</code> for each list a passage appeared in. A passage ranked tenth on both lists therefore outranks one ranked first on one list and absent from the other. One interview can supply several results. A high rank tells me where to look for a passage; it says little about how many people shared that view.</p>
+<p class="sources">Sources · <a href="/corpus.json">Interview inventory</a> · <a href="#ref-2">[2]</a> · <a href="#ref-5">[5]</a> · <a href="#ref-6">[6]</a></p>
+</section>
+
+<section id="split">
+<h2><span class="chapter-number" aria-hidden="true">02 / 11</span>How I split the interviews</h2>
+<p>Across five Foundation runs, I selected 72,384 distinct English interviews, including 48,160 for pretraining. I counted each interview once, regardless of how many question–answer pairs or exercises it supplied.</p>
+<p>I hashed each interview ID with <code>SHA-256</code> to assign it to one of 100 buckets: 80 for training, 10 for validation and 10 for testing. I then filled task quotas from those buckets. Each interview stayed in the same split across runs. Someone who gave two interviews could still appear in two splits.</p>
+<table>
+<caption>New interviews by run</caption>
+<thead><tr><th scope="col">Runs</th><th scope="col">All tasks</th><th scope="col">Pretraining</th></tr></thead>
+<tbody>
+<tr><th scope="row">001–002</th><td>7,712</td><td>7,200</td></tr>
+<tr><th scope="row">003–004</th><td>21,888</td><td>8,192</td></tr>
+<tr><th scope="row">005</th><td>42,784</td><td>32,768</td></tr>
+<tr><th scope="row">Total</th><td>72,384</td><td>48,160</td></tr>
+</tbody>
+</table>
+<p>Runs 001 and 002 shared the same interviews: 7,200 for pretraining and 128 each for language validation, language testing, summaries and feedback. In 003 I added 8,192 for pretraining, 128 for language testing, 1,152 for summaries, 128 for feedback and 12,288 for practice. Run 004 reused those exercises.</p>
+<p>For 005, I excluded 30,628 interviews: 29,600 from earlier runs and 1,028 from preliminary work. I also filtered out exact repeats of earlier question–answer pairs. I reserved 9,760 interviews for specific tasks, then drew 32,768 for pretraining and 256 for a fresh language test. In total, I allocated 41,344 to training, 416 to validation and 1,024 to testing.</p>
+<p>In a separate online experiment after <code>base</code>, I split quotation training evenly: 2,048 prompts asked for supporting evidence and 2,048 specified where to start and how many words to copy. I used those same 4,096 interviews to train the model to locate words.</p>
+<p class="sources">Sources · <a href="/supplement.pdf#page=1">Allocation table</a> · <a href="#ref-2">[2]</a> · <a href="#ref-3">[3]</a></p>
+</section>
+
+<section id="design">
+<h2><span class="chapter-number" aria-hidden="true">03 / 11</span>Inside the decoder</h2>
+<p>I counted 97,573,632 trainable parameters in the decoder. The feed-forward projections use 58% of them, exactly twice as many as the self-attention projections. The depth mixers that route information across layers use 0.038%.</p>
+<p>I use the same 16,384-row table to turn tokens into 768-dimensional vectors and to score possible next tokens. Sharing those weights saves 12,582,912 parameters. The context window holds 256 tokens.</p>
+<p>Each of the 12 layers has 12 attention heads with 64 dimensions each. I encode position by rotating queries and keys. Each head divides their dot products by eight and masks future positions before applying softmax. The resulting weights combine values from the current and earlier tokens.</p>
+<p>For SwiGLU, I split one projection into two 2,048-dimensional vectors. I apply SiLU to the first, multiply the two element by element and project the result back to 768 dimensions.</p>
+<p>For the residual path, I use Block AttnRes with four blocks of three layers. Each block sums three attention outputs and three feed-forward outputs. At each of 24 mixing points, a learned query scores normalized copies of the embedding, completed block sums and any partial sum. A softmax over these sources determines how much of each original vector to use for each token. The final mixer can draw directly on the embedding and all four block sums.</p>
+<table>
+<caption>Trainable parameters by component</caption>
+<thead><tr><th scope="col">Component</th><th scope="col">Parameters</th></tr></thead>
+<tbody>
+<tr><th scope="row">SwiGLU</th><td>56,623,104</td></tr>
+<tr><th scope="row">Self-attention</th><td>28,311,552</td></tr>
+<tr><th scope="row">Shared table</th><td>12,582,912</td></tr>
+<tr><th scope="row">Depth mixers</th><td>36,864</td></tr>
+<tr><th scope="row">Other RMSNorm gains</th><td>19,200</td></tr>
+</tbody>
+</table>
+<p class="sources">Sources · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/config.json">Configuration</a> · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/modeling_foundation005.py">Decoder</a> · <a href="#ref-7">[7]</a></p>
+</section>
+
+<section id="path">
+<h2><span class="chapter-number" aria-hidden="true">04 / 11</span>What I carried forward</h2>
+<p>The model I call <code>base</code> inherited its language training from runs 002, 003 and 005. I counted 50,855,936 next-token targets across those three language stages, excluding replay.</p>
+<p>I used 001 to test the pipeline on a CPU. For 002 I kept the tokenizer and test windows, started from random weights and trained on eight times as many targets. I also switched to a GPU and doubled the batch size. The difference between runs reflects all three changes.</p>
+<p>I chose each language checkpoint by validation loss, then tested all four on the same 4,096 targets across questions, replies and markers. Lower loss means the next token came as less of a surprise, on average.</p>
+<table>
+<caption>Language targets per run and test loss</caption>
+<thead><tr><th scope="col">Run</th><th scope="col">Targets</th><th scope="col">Nats/token</th></tr></thead>
+<tbody>
+<tr><th scope="row">001</th><td>327,680</td><td>4.4851</td></tr>
+<tr><th scope="row">002</th><td>2,621,440</td><td>3.4282</td></tr>
+<tr><th scope="row">003</th><td>8,388,608</td><td>3.0160</td></tr>
+<tr><th scope="row">005</th><td>39,845,888</td><td>2.7242</td></tr>
+</tbody>
+</table>
+<p>In 002, preference training shifted the odds toward the preferred answer on only four of 14 test pairs. When I recalculated at higher precision, six pairs changed direction even though the count stayed at four. I therefore started 003 from the supervised 002 checkpoint. I used the 003 ranking checkpoint for the rule experiments in 004. For 005 I returned to the earlier 003 language checkpoint.</p>
+<p>I measured reply loss separately on 143,773 tokens from 256 fresh interviews. Loss fell from 4.415 nats per token at the start of 005 to 3.996 after language training. After supervision and preference training, <code>base</code> scored 4.190, retaining just over half the gain.</p>
+<p class="sources">Sources · <a href="/training.json">Language runs</a> · <a href="/corpus.json">Reply losses</a> · <a href="#ref-3">[3]</a></p>
+</section>
+
+<section id="replay">
+<h2><span class="chapter-number" aria-hidden="true">05 / 11</span>From copying to preferences</h2>
+<p>After language modeling, I trained Foundation-005 to copy whole replies, extract passages starting at a cue and select one speaker’s words. Over two midtraining passes, loss on held-out quotations fell from 4.502 to 0.620 nats per token. Summary loss rose from 4.767 to 6.075.</p>
+<p>Two models, <code>deepseek-v4.1-flash</code> and <code>inkling-2-small</code>, selected excerpts of 6 to 18 words and wrote summaries. I used 4,045 excerpts in midtraining after my parser matched them to the original replies. For supervised fine-tuning (SFT), I mixed summaries, quotations and two-line responses combining both.</p>
+<p>In both stages, I weighted mean response loss at 82% and replay loss at 18%. At each update, I calculated replay loss by averaging next-token loss over two 128-target segments from earlier language training.</p>
+<table>
+<caption>MuonClip settings on the AMD Radeon AI PRO R9700</caption>
+<thead><tr><th scope="col">Stage</th><th scope="col">Batch</th><th scope="col">Peak learning rate</th></tr></thead>
+<tbody>
+<tr><th scope="row">Midtraining</th><td>16</td><td>0.000100</td></tr>
+<tr><th scope="row">SFT</th><td>16</td><td>0.000075</td></tr>
+<tr><th scope="row">DPO</th><td>4 pairs</td><td>0.000020</td></tr>
+</tbody>
+</table>
+<p>I kept SFT update 456 of 1,524 because it had the lowest measured validation loss on summaries. That checkpoint preceded the second pass, when I reworded the instructions. On the same test summaries, loss fell to 2.845 nats per token.</p>
+<p>The two teachers judged competing summaries in opposite orders. I used 331 unanimous choices for direct preference optimization (DPO, β = 0.1). In 288 pairs, both favored a teacher’s summary over the student’s. DPO rewarded increases in the odds of the preferred summary over its rival relative to the frozen SFT model. Those odds rose in 22 of 27 test pairs. The model ranked the preferred summary first in only five.</p>
+<p class="sources">Sources · <a href="/losses.json">Validation records</a> · <a href="#ref-8">[8]</a> · <a href="#ref-9">[9]</a></p>
+</section>
+
+<section id="fidelity">
+<h2><span class="chapter-number" aria-hidden="true">06 / 11</span>Recognition and exact copying</h2>
+<p>After direct preference optimization (DPO), Foundation-005 matched all 128 supplied summaries to their source answers. I also asked it to copy an excerpt from each answer. It succeeded 66 times with the original request and never when I reworded it. On the reworded request, the count had already fallen from 75 after midtraining to zero after supervised fine-tuning.</p>
+<p>I scored each prediction by taking the negative natural logarithm of the probability the model assigned to the actual next token. I averaged those scores to get loss in nats per token. Lower is better.</p>
+<p>I selected the 005 language checkpoint at update 9,728, when loss on 4,096 validation tokens reached its minimum of 2.384. Validation covered both speakers. Separately, I scored 143,773 reply tokens from 256 fresh interviews. Reply loss fell from 4.415 at the 003 language checkpoint to 3.996 at 005. By the end of DPO it was 4.190.</p>
+<p>To test recognition, I held the question and a teacher’s summary fixed. I tried four answers of similar length and picked the one that gave the summary the lowest loss.</p>
+<table>
+<caption>Foundation-005 successes out of 128</caption>
+<thead><tr><th scope="col">Test</th><th scope="col">Midtraining</th><th scope="col">DPO</th></tr></thead>
+<tbody>
+<tr><th scope="row">Match</th><td>127</td><td>128</td></tr>
+<tr><th scope="row">Quote</th><td>81</td><td>66</td></tr>
+<tr><th scope="row">Reworded request</th><td>75</td><td>0</td></tr>
+</tbody>
+</table>
+<p>For copying, I supplied only the question, answer and request. I counted a pass if the model stopped after copying 6 to 18 consecutive whole words, preserving case, punctuation and internal spacing. A rule that copied the first eight words passed all 128 cases without using the question. An exact quote alone tells me little about relevance.</p>
+<p class="sources">Sources · <a href="/training.json">Recognition and copying</a> · <a href="#ref-3">[3]</a> · <a href="#ref-4">[4]</a></p>
+</section>
+
+<section id="selection">
+<h2><span class="chapter-number" aria-hidden="true">07 / 11</span>Why I chose step 1,500</h2>
+<p>The model’s best score on varied prompts came at step 1,500 of the second stage: 274 of 1,024 development pairs. The overall score peaked 500 steps later, when the model solved six more plain pairs and one fewer varied pair.</p>
+<p>I continued training <code>base</code> on synthetic data alone. I varied the wording of two questions about each fictional passage. Each question called for a different sentence. I counted a pair as correct only if the model copied each requested sentence exactly and stopped.</p>
+<p>I kept token embeddings fixed. I multiplied the cross-entropy losses on the first three answer tokens by 2, 1.5 and 1.2, respectively. Where the answers first differed, I added a margin loss to favor the correct token over the alternative.</p>
+<p>I used KL divergence to measure and penalize changes in next-token probabilities relative to <code>base</code>. I set limits in advance: 0.15 for language and 0.30 for plain summary prompts. I ranked eligible checkpoints by total pairs solved across 1,024 plain and 1,024 varied pairs.</p>
+<p>After 12,000 steps, I went back to step 10,000 and started the second stage with a lower peak learning rate and stronger KL penalties. I chose step 1,500 for <code>main</code> because it scored highest within both limits (language KL 0.1465, summary KL 0.2253). Every later checkpoint exceeded only the language limit.</p>
+<table>
+<caption>Second stage: pairs solved out of 2,048</caption>
+<thead><tr><th scope="col">Step</th><th scope="col">Solved</th><th scope="col">Language KL</th></tr></thead>
+<tbody>
+<tr><th scope="row">0</th><td>530</td><td>0.1234</td></tr>
+<tr><th scope="row">1,500</th><td>560</td><td>0.1465</td></tr>
+<tr><th scope="row">1,750</th><td>562</td><td>0.1519</td></tr>
+<tr><th scope="row">2,000</th><td>565</td><td>0.1596</td></tr>
+<tr><th scope="row">2,500</th><td>555</td><td>0.1640</td></tr>
+</tbody>
+</table>
+<p class="sources">Sources · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/selection.json">Selection record</a> · <a href="/#quotation">Development curves</a></p>
+</section>
+
+<section id="controls">
+<h2><span class="chapter-number" aria-hidden="true">08 / 11</span>A blind test of sentence choice</h2>
+<p>A word-overlap rule solved 412 of 768 question pairs on my blind test. My model, <code>main</code>, solved 162. I chose the model using separate development data, then ran the blind test once.</p>
+<p>I built 16 pairs for each of 48 fictional scenarios by combining two ways of assigning the facts, two sentence orders and four instruction formats. Within each pair I kept the passage fixed and changed only the question. Each question required a different sentence. I counted a pair as correct only if both replies matched their target sentences exactly.</p>
+<p>Always choosing the first sentence solved zero pairs, as did always choosing the last. To measure word overlap, I counted the distinct lowercase ASCII words each sentence shared with the full request. I chose the sentence with the most matches, taking the first in a tie.</p>
+<p><em>Invented example:</em> “A kiln heats clay. A kettle heats water.” For “What heats water?” the second sentence wins by two matches to one. For “What heats the liquid?” the only match in either sentence is “heats”. The tie goes to the kiln.</p>
+<table>
+<caption>Pairs solved by <code>main</code> out of 256 per group</caption>
+<thead><tr><th scope="col">Group</th><th scope="col">Passage</th><th scope="col">Solved</th></tr></thead>
+<tbody>
+<tr><th scope="row">Direct</th><td>2 sentences</td><td>110</td></tr>
+<tr><th scope="row">Near</th><td>2 sentences</td><td>40</td></tr>
+<tr><th scope="row">Extra</th><td>2 plus a distractor</td><td>12</td></tr>
+</tbody>
+</table>
+<p>I counted 717 correct replies from <code>main</code> across 1,536 questions. Scoring pairs exposed a recurring error: on 440 pairs the model gave the same reply twice, so at least one answer had to be wrong.</p>
+<p class="sources">Sources · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/evaluation.json">Evaluation</a> · <a href="/training.json">Group totals</a> · <a href="#ref-10">[10]</a></p>
+<figure class="panel" aria-labelledby="panel-title">
+          <h3 id="panel-title">Both sentences correct</h3>
+          <div hidden role="group" aria-label="Scenario group">
+            <button type="button" aria-pressed="true">All</button>
+            <button type="button" aria-pressed="false">Direct</button>
+            <button type="button" aria-pressed="false">Similar</button>
+            <button type="button" aria-pressed="false">Three sentences</button>
+          </div>
+          <ul aria-live="polite" aria-atomic="true">
+            <li data-counts="0,0,0,0"><span>base</span><span aria-hidden="true"><i style="width:0.0000%"></i></span><span>0 / 768</span></li>
+            <li data-counts="37,28,8,1"><span>plain-control</span><span aria-hidden="true"><i style="width:4.8177%"></i></span><span>37 / 768</span></li>
+            <li data-counts="174,109,52,13"><span>tight-kl</span><span aria-hidden="true"><i style="width:22.6562%"></i></span><span>174 / 768</span></li>
+            <li data-counts="162,110,40,12"><span>main</span><span aria-hidden="true"><i style="width:21.0938%"></i></span><span>162 / 768</span></li>
+            <li data-counts="264,139,125,0"><span>unpinned-rep1</span><span aria-hidden="true"><i style="width:34.3750%"></i></span><span>264 / 768</span></li>
+            <li data-counts="412,174,238,0"><span>Word overlap</span><span aria-hidden="true"><i style="width:53.6458%"></i></span><span>412 / 768</span></li>
+          </ul>
+          <figcaption>Each group contributes 256 pairs. The word-overlap rule wins overall. All five checkpoints and the rule solve fewer than 6% of the three-sentence pairs.</figcaption>
+        </figure>
+</section>
+
+<section id="uncertainty">
+<h2><span class="chapter-number" aria-hidden="true">09 / 11</span>What counts as an independent observation?</h2>
+<p>I treated each of 48 fictional scenarios as one independent observation because its prompts shared the same facts. Two sentence orders, two fact assignments and four request formats gave me 16 question pairs per scenario: 768 pairs, or 1,536 prompts. Both answers had to reproduce the requested sentences exactly.</p>
+<p><code>main</code> passed 162/768 pairs against 0/768 for <code>base</code>, a gain of 21.09 percentage points. I counted 26 gains and 22 ties. The two-sided sign test excluded ties (p = 2.98 × 10⁻⁸). With a zero baseline, declines were impossible.</p>
+<p>For each of 10,000 bootstrap draws, I sampled 16 scenarios with replacement from each of three categories. I kept both models’ scores together across all 16 pairs per scenario, then averaged the 48 differences in pass rates.</p>
+<p>The middle 95% of those averages spanned 14.06 to 28.39 percentage points. This interval measures how sensitive the gain is to scenario selection within categories. Repeating the training run asks a different question: how much does the score move when I train a new model?</p>
+<table>
+<caption>Six experiments, including two unreleased runs · 768 pairs, 576 reworded</caption>
+<thead><tr><th scope="col">Run</th><th scope="col">All</th><th scope="col">Reworded</th></tr></thead>
+<tbody>
+<tr><th scope="row">Plain control</th><td>37</td><td>0</td></tr>
+<tr><th scope="row">Tight KL</th><td>174</td><td>129</td></tr>
+<tr><th scope="row">Main</th><td>162</td><td>120</td></tr>
+<tr><th scope="row">Pinned 2 (unreleased)</th><td>146</td><td>102</td></tr>
+<tr><th scope="row">Unpinned 1</th><td>264</td><td>196</td></tr>
+<tr><th scope="row">Unpinned 2 (unreleased)</th><td>245</td><td>186</td></tr>
+</tbody>
+</table>
+<p>I trained <code>tight-kl</code> on varied wording. It passed 129 reworded pairs; the plain control passed none. Different seeds and checkpoint steps prevent me from isolating the effect of wording. I changed the training split and schedule for pinned run 2. Development language KL exceeded my 0.15 limit for that run (0.328) and both unpinned runs (0.193, 0.231).</p>
+<p class="sources">Sources · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/evaluation.json">Scenario statistics</a> · <a href="#ref-10">[10]</a></p>
+</section>
+
+<section id="compute">
+<h2><span class="chapter-number" aria-hidden="true">10 / 11</span>Where time and compute went</h2>
+<p>I recorded 101.51 minutes across six stages. The four Foundation-005 stages through <code>base</code> took 70.19 minutes. Language training accounted for 54.20 minutes, or 77% of that time.</p>
+<p>I ran each synthetic stage leading to <code>main</code> on one NVIDIA H200. The two training loops took 29.42 minutes, plus 1.90 minutes to precompute reference summaries. I included periodic evaluation and updates beyond the selected checkpoints. I excluded the initial synthetic evaluations, earlier runs, setup, teacher calls, independent verification and other experiments.</p>
+<p>For the compute estimate, I counted only language training across 002, 003 and 005: 50,855,936 next-token targets excluding replay. The <code>6ND</code> approximation assigns six floating-point operations (FLOPs) per parameter per target. With 97,573,632 parameters, that gives 29.77 quadrillion FLOPs.</p>
+<p>I also counted the main matrix products directly. I omitted 56,064 normalization and routing parameters and included two dense attention products per layer: scoring token pairs and combining their values. I counted two FLOPs per multiply-add and two backward products per forward product. At 256 tokens per window, that gives 613.4 million FLOPs per target, or 31.20 quadrillion overall (4.8% more).</p>
+<table>
+  <caption>Language throughput and estimated FLOP rates</caption>
+  <thead><tr><th scope="col">Run</th><th scope="col">Targets/s</th><th scope="col">TFLOP/s</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">002</th><td>23,121</td><td>14.18</td></tr>
+    <tr><th scope="row">003</th><td>23,755</td><td>14.57</td></tr>
+    <tr><th scope="row">005</th><td>12,254</td><td>7.52</td></tr>
+  </tbody>
+</table>
+<p>I ran 002 and 003 on an AMD Radeon AI PRO R9700. In 005, I switched from a CPU to the Radeon after 325 updates. Across both devices, 39,845,888 targets in 3,251.73 seconds imply 7.52 trillion FLOPs per second. The timers include optimizer updates, evaluation and checkpoint saves, which the matrix estimates exclude.</p>
+<p class="sources">Sources · <a href="/training.json">Foundation stages</a> · <a href="/compute.json">Synthetic runs</a></p>
+</section>
+
+<section id="privacy">
+<h2><span class="chapter-number" aria-hidden="true">11 / 11</span>How I checked for copying</h2>
+<p>I gave <code>base</code> the question and the first eight tokens of each answer. The longest exact continuation was six tokens for training answers and five for held-out answers.</p>
+<p>I required the full question and first 40 answer tokens to fit in one 256-token prediction window. For training pairs, I verified that the model had trained on that window. I kept only 40-token answer openings unique across both groups. I shuffled each group with seed 20261213 and took the first 762 pairs from each.</p>
+<p>I scored the next 32 positions in parallel using token IDs. At each position, I compared the most likely allowed token with the actual token, given the correct text so far. I stopped counting at the first mismatch, which gives the same initial run as greedy decoding. I exported only aggregate results.</p>
+<table>
+  <caption>Answers matching from the first withheld token</caption>
+  <thead>
+    <tr><th scope="col">At least</th><th scope="col">Training</th><th scope="col">Held out</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">1 token</th><td>191</td><td>188</td></tr>
+    <tr><th scope="row">4 tokens</th><td>3</td><td>7</td></tr>
+    <tr><th scope="row">8 tokens</th><td>0</td><td>0</td></tr>
+  </tbody>
+</table>
+<p>The two groups looked much alike on the first token. By four tokens, only ten matches remained across both groups. This check covers one prefix length and one decoding rule on <code>base</code>. Memorization under other prompts and in <code>main</code> remains an open question. Treat the weights as potentially sensitive.</p>
+<p>I recommend testing prompt sensitivity with invented examples. Keep sensitive details out of prompts. Never attribute generated words to participants, try to identify them or use model output to make decisions about people.</p>
+<p class="sources">Sources · <a href="/training.json">Prefix counts</a> · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/NOTICE.md">Data attribution</a> · <a href="#ref-2">[2]</a></p>
+</section>
+<h2 id="references">References</h2>
+      <ol class="refs" aria-labelledby="references">
+        <li id="ref-1"><a class="n" href="/#cite-1" aria-label="Back to [1] in the text">[1]</a>
+          <div>Societal Impacts, The Anthropic Institute. (2026). <a href="https://institute.anthropic.com/your-thoughts-on-ai/"><cite>Your thoughts on AI</cite></a>. Study overview, sections 3–4.</div>
+        </li>
+        <li id="ref-2"><a class="n" href="/#cite-2" aria-label="Back to [2] in the text">[2]</a>
+          <div>The Anthropic Institute. (2026). <a href="https://institute.anthropic.com/your-thoughts-on-ai/download/"><cite>Your thoughts on AI: Public interviews</cite></a>. Dataset, version 1, December 10. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</div>
+        </li>
+        <li id="ref-3"><a class="n" href="/#cite-3" aria-label="Back to [3] in the text">[3]</a>
+          <div>mercuriusdream. (2026). <a href="/supplement.pdf"><cite>Your Thoughts in AI: Methods and Results</cite></a>. Technical supplement (PDF). <a href="/training.json">Measurements</a> · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/NOTICE.md">Attribution and modifications</a>.</div>
+        </li>
+        <li id="ref-4"><a class="n" href="/#cite-4" aria-label="Back to [4] in the text">[4]</a>
+          <div>mercuriusdream. (2026). <a href="/losses.json"><cite>Foundation-005: Validation and test losses</cite></a>. Aggregate data, version 1 (JSON).</div>
+        </li>
+        <li id="ref-5"><a class="n" href="/#cite-5" aria-label="Back to [5] in the text">[5]</a>
+          <div>Societal Impacts, The Anthropic Institute. (2026). <a href="https://institute.anthropic.com/your-thoughts-on-ai/about/"><cite>About this study</cite></a>. Methods appendix to Handa et al. [6], pp. 22–24. <a href="https://institute.anthropic.com/your-thoughts-on-ai/analysis/what-half-a-million-people-want-from-ai.pdf#page=22">PDF</a>.</div>
+        </li>
+        <li id="ref-6"><a class="n" href="/#cite-6" aria-label="Back to [6] in the text">[6]</a>
+          <div>Handa, K., et al. (2026). <a href="https://institute.anthropic.com/your-thoughts-on-ai/analysis/"><cite>What Half a Million People Want from AI</cite></a>. Anthropic, December 10. <a href="https://institute.anthropic.com/your-thoughts-on-ai/analysis/what-half-a-million-people-want-from-ai.pdf">PDF</a>.</div>
+        </li>
+        <li id="ref-7"><a class="n" href="/#cite-7" aria-label="Back to [7] in the text">[7]</a>
+          <div>Kimi Team et al. (2026). <a href="https://arxiv.org/abs/2603.15031"><cite>Attention Residuals</cite></a>. arXiv:2603.15031, §3.2. <a href="https://arxiv.org/pdf/2603.15031">PDF</a>.</div>
+        </li>
+        <li id="ref-8"><a class="n" href="/#cite-8" aria-label="Back to [8] in the text">[8]</a>
+          <div>Kimi Team et al. (2025). <a href="https://arxiv.org/abs/2507.20534"><cite>Kimi K2: Open Agentic Intelligence</cite></a>. arXiv:2507.20534, §2.1. <a href="https://arxiv.org/pdf/2507.20534">PDF</a>.</div>
+        </li>
+        <li id="ref-9"><a class="n" href="/#cite-9" aria-label="Back to [9] in the text">[9]</a>
+          <div>Rafailov, R., et al. (2023). <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html"><cite>Direct Preference Optimization: Your Language Model is Secretly a Reward Model</cite></a>. Advances in Neural Information Processing Systems, 36. <a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/a85b405ed65c6477a4fe8302b5e06ce7-Paper-Conference.pdf">PDF</a>.</div>
+        </li>
+        <li id="ref-10"><a class="n" href="/#cite-10" aria-label="Back to [10] in the text">[10]</a>
+          <div>mercuriusdream. (2026). <a href="https://huggingface.co/MercuriusDream/reasoning_extraction"><cite>reasoning_extraction: Model weights and evaluation</cite></a>. Hugging Face. <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/a779fd254c76885e374852915760b19157df1f23/evaluation.json">Evaluation snapshot</a>.</div>
+        </li>
+      </ol>
+  <p class="credit"><a href="/">Overview</a> · <a href="/model-card/">Model card</a> · <a href="/report.pdf">Report</a> · <a href="/supplement.pdf">Supplement</a> · <a href="/references.bib">BibTeX</a></p>
+</div>
+</main>
+<footer class="site-footer">
+      <span class="chip handle">@mercuriusdream</span>
+      <a class="chip icp" href="https://icp.gov.moe/?keyword=20260535" target="_blank" rel="noopener noreferrer"><span lang="zh-CN">萌ICP备20260535号</span></a>
+      <a class="chip egg" href="https://mizukiakiyama.com" target="_blank" rel="noopener noreferrer" aria-label="Smirnova Oyama is cute"><span class="emoji">🍥</span></a>
+    </footer>
+  </div>
+
+  <script type="module" src="/site.js"></script>
+</body>
+</html>

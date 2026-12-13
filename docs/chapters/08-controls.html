@@ -1,0 +1,15 @@
+<h2>A blind test of sentence choice</h2>
+<p>A word-overlap rule solved 412 of 768 question pairs on my blind test. My model, <code>main</code>, solved 162. I chose the model using separate development data, then ran the blind test once.</p>
+<p>I built 16 pairs for each of 48 fictional scenarios by combining two ways of assigning the facts, two sentence orders and four instruction formats. Within each pair I kept the passage fixed and changed only the question. Each question required a different sentence. I counted a pair as correct only if both replies matched their target sentences exactly.</p>
+<p>Always choosing the first sentence solved zero pairs, as did always choosing the last. To measure word overlap, I counted the distinct lowercase ASCII words each sentence shared with the full request. I chose the sentence with the most matches, taking the first in a tie.</p>
+<p><em>Invented example:</em> “A kiln heats clay. A kettle heats water.” For “What heats water?” the second sentence wins by two matches to one. For “What heats the liquid?” the only match in either sentence is “heats”. The tie goes to the kiln.</p>
+<table>
+<caption>Pairs solved by <code>main</code> out of 256 per group</caption>
+<thead><tr><th scope="col">Group</th><th scope="col">Passage</th><th scope="col">Solved</th></tr></thead>
+<tbody>
+<tr><th scope="row">Direct</th><td>2 sentences</td><td>110</td></tr>
+<tr><th scope="row">Near</th><td>2 sentences</td><td>40</td></tr>
+<tr><th scope="row">Extra</th><td>2 plus a distractor</td><td>12</td></tr>
+</tbody>
+</table>
+<p>I counted 717 correct replies from <code>main</code> across 1,536 questions. Scoring pairs exposed a recurring error: on 440 pairs the model gave the same reply twice, so at least one answer had to be wrong.</p>

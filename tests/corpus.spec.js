@@ -9,7 +9,8 @@ async function expectHeader(page) {
   await expect(heading).toHaveAccessibleName(title);
   await expect(heading).toHaveText(title); // Decorative wordplay must not leak into copied text.
   await expect(heading.locator('em')).toHaveCSS('font-style', 'normal');
-  await expect(page.locator('header a')).toHaveCount(1);
+  await expect(page.locator('header a')).toHaveCount(4);
+  await expect(page.locator('.editions [aria-current="page"]')).toHaveText('Overview');
   await expect(page.locator('.home-link')).toHaveText('霧雲');
   await expect(page.locator('.voices[aria-hidden="true"]')).toHaveCount(2);
   await expect(page.locator('body')).toHaveCSS('background-image', 'none');
@@ -70,7 +71,7 @@ test('the page presents aggregate facts without loading interviews or a benchmar
   await expect(main.locator('.score-table, .chart, .pareto-chart, .task-panel, .metric-tabs, .benchmark-card, [role="tablist"]')).toHaveCount(0);
   await expect(main.getByRole('table')).toHaveCount(0);
   const visible = await main.innerText();
-  expect(visible).not.toMatch(/sealed blind results|paired exact|162\s*\/\s*768|participant loss|Pareto frontier|I excluded interviews|I paired each question/i);
+  expect(visible).not.toMatch(/sealed blind results|paired exact|participant loss|Pareto frontier|I excluded interviews|I paired each question/i);
   await expect(main.locator('#weights h2')).toHaveAccessibleName('Weights');
   await expect(main.locator('#weights .draft')).toHaveText('to be released');
   await expect(page.locator('footer .chip')).toHaveText(['@mercuriusdream', '萌ICP备20260535号', '🍥']);

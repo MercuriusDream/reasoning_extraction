@@ -1,0 +1,15 @@
+<h2>Recognition and exact copying</h2>
+<p>After direct preference optimization (DPO), Foundation-005 matched all 128 supplied summaries to their source answers. I also asked it to copy an excerpt from each answer. It succeeded 66 times with the original request and never when I reworded it. On the reworded request, the count had already fallen from 75 after midtraining to zero after supervised fine-tuning.</p>
+<p>I scored each prediction by taking the negative natural logarithm of the probability the model assigned to the actual next token. I averaged those scores to get loss in nats per token. Lower is better.</p>
+<p>I selected the 005 language checkpoint at update 9,728, when loss on 4,096 validation tokens reached its minimum of 2.384. Validation covered both speakers. Separately, I scored 143,773 reply tokens from 256 fresh interviews. Reply loss fell from 4.415 at the 003 language checkpoint to 3.996 at 005. By the end of DPO it was 4.190.</p>
+<p>To test recognition, I held the question and a teacher’s summary fixed. I tried four answers of similar length and picked the one that gave the summary the lowest loss.</p>
+<table>
+<caption>Foundation-005 successes out of 128</caption>
+<thead><tr><th scope="col">Test</th><th scope="col">Midtraining</th><th scope="col">DPO</th></tr></thead>
+<tbody>
+<tr><th scope="row">Match</th><td>127</td><td>128</td></tr>
+<tr><th scope="row">Quote</th><td>81</td><td>66</td></tr>
+<tr><th scope="row">Reworded request</th><td>75</td><td>0</td></tr>
+</tbody>
+</table>
+<p>For copying, I supplied only the question, answer and request. I counted a pass if the model stopped after copying 6 to 18 consecutive whole words, preserving case, punctuation and internal spacing. A rule that copied the first eight words passed all 128 cases without using the question. An exact quote alone tells me little about relevance.</p>

@@ -83,7 +83,7 @@ def figure(chart):
         'pretrain': 'The model briefly got worse on the validation text before it improved. Its lowest loss came at the last update.',
         'mid': 'Most of the drop came early. By update 1,380 the loss had fallen from 4.372 to 1.034.',
         'sft': 'Training continued to update 1,524, but the validation loss was already at its lowest by update 456. I kept that earlier checkpoint.',
-        'dpo': 'Here the model learned to favor one answer over another. The loss measures that preference, not next-token prediction.',
+        'dpo': 'I compared two candidate answers at a time. Lower loss means the model shifted probability toward the preferred answer relative to the frozen reference.',
     }
     return '\n'.join([
         '<figure>',

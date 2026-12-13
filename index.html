@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your Thoughts in AI</title>
-  <meta name="description" content="What did a 97.6M-parameter language model learn from English interviews about AI? Training curves, held-out tests, open weights and a research report.">
+  <meta name="description" content="I trained a 97.6M-parameter model on English interviews about AI. Follow the training runs, explore the results and compare five open checkpoints.">
   <meta name="author" content="mercuriusdream">
   <meta name="citation_title" content="Your Thoughts in AI">
   <meta name="citation_author" content="mercuriusdream">
@@ -18,21 +18,22 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="霧雲">
   <meta property="og:title" content="Your Thoughts in AI">
-  <meta property="og:description" content="What did a 97.6M-parameter language model learn from interviews about AI? Explore the training curves, held-out tests and open weights.">
+  <meta property="og:description" content="I trained a model on English interviews about AI. Then I asked it two questions about the same passage. On 440 of 768 pairs, it gave me the same answer twice.">
   <meta property="og:url" content="https://extraction.mercuriusdream.com/">
-  <meta property="og:image" content="https://extraction.mercuriusdream.com/og.png?v=2">
+  <meta property="og:image" content="https://extraction.mercuriusdream.com/og.png?v=3">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="2400">
   <meta property="og:image:height" content="1260">
-  <meta property="og:image:alt" content="Your Thoughts in AI. The word on is crossed out and replaced with in, between quotation marks made of multilingual pronouns.">
+  <meta property="og:image:alt" content="Your Thoughts in AI. Blue “in” replaces a crossed-out “on” beside quotation marks formed from “I” and “we” in many languages.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@mercuriusdream">
   <meta name="twitter:title" content="Your Thoughts in AI">
-  <meta name="twitter:description" content="What did a 97.6M-parameter language model learn from interviews about AI? Explore the training curves, held-out tests and open weights.">
-  <meta name="twitter:image" content="https://extraction.mercuriusdream.com/og.png?v=2">
-  <meta name="twitter:image:alt" content="Your Thoughts in AI. The word on is crossed out and replaced with in, between quotation marks made of multilingual pronouns.">
+  <meta name="twitter:description" content="I trained a model on English interviews about AI. Then I asked it two questions about the same passage. On 440 of 768 pairs, it gave me the same answer twice.">
+  <meta name="twitter:image" content="https://extraction.mercuriusdream.com/og.png?v=3">
+  <meta name="twitter:image:alt" content="Your Thoughts in AI. Blue “in” replaces a crossed-out “on” beside quotation marks formed from “I” and “we” in many languages.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preload" href="/fonts/zalando-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@view-transition { navigation: auto; }</style>
   <link rel="stylesheet" href="/styles.css">
   <link rel="preload" href="/veil.js" as="script" crossorigin>
   <script>
@@ -63,6 +64,11 @@
   <div class="stage">
     <header class="top">
       <a class="chip home-link" href="https://mercuriusdream.com/" aria-label="Back to 霧雲"><span lang="ja">霧雲</span></a>
+      <nav class="editions" aria-label="Research pages">
+        <a href="/" aria-current="page">Overview</a>
+        <a href="/deep-dive/">Deep dive</a>
+        <a href="/model-card/">Model card</a>
+      </nav>
     </header>
 
     <main id="main" tabindex="-1">
@@ -111,9 +117,9 @@
         <a href="/references.bib">BibTeX</a>
       </nav>
 
-      <section>
+      <section id="interviews">
         <h2>The interviews <span class="draft" aria-hidden="true">about AI</span></h2>
-        <p>People on Claude spoke with Anthropic Interviewer, a tool that asks questions and follows up on the answers. They discussed how they used AI, when it helped and when it made things harder. Taking part was voluntary, as was making the conversation public. The interviews aren’t a representative opinion poll.</p>
+        <p>People on Claude spoke with Anthropic Interviewer, a tool that asks questions and follows up on the answers. They discussed how they used AI, when it helped and when it made things harder. People chose whether to take part and whether to share the conversation. That makes this a self-selected group of Claude users.</p>
         <p>In its overview of the wider study, Anthropic describes a tension around <span class="cited">work.<sup class="fn"><a id="cite-1" href="#ref-1" aria-label="[1] Study overview">[1]</a></sup></span> People wanted AI to take on routine tasks and worried it might take their jobs. They also wanted to protect friendships and the arts.</p>
         <p>I counted 187,098 interviews and 82 language codes in the Anthropic Institute’s first public release of <cite>Your thoughts on AI</cite>. The records list <span class="cited">154 countries.<sup class="fn"><a id="cite-2" href="#ref-2" aria-label="[2] Interview corpus">[2]</a></sup></span></p>
       </section>
@@ -122,7 +128,7 @@
         <h2>Searching the interviews</h2>
         <p>I built a local search index of participants’ replies. I left out the interviewer’s questions and split long replies into shorter passages.</p>
         <p>I used EmbeddingGemma to turn each passage into a text embedding, a vector of 768 numbers. I combined a search for similar vectors with a keyword search. That let me find related passages even when people used different words.</p>
-        <p>Several matches can come from the same conversation. The results are passages, not distinct interviews.</p>
+        <p>I counted each matching passage separately. One conversation could fill several places in the results.</p>
       </section>
 
       <section id="subset">
@@ -174,9 +180,9 @@
         <h2>Pretraining <span class="draft" aria-hidden="true">on interviews</span></h2>
         <p>Unlike the search index, the training text included both sides of the conversation.</p>
         <p>I started with 97,573,632 randomly initialized parameters. The model learned to predict the next token in the interviewer’s questions, the participants’ replies and the markers separating them.</p>
-        <p>The run numbers aren’t a sequence of upgrades. Foundation-001 was a pilot. I started again for 002, trained on the original language pool and then taught the model to write summaries. For 003 I took that checkpoint and continued language training on 8,192 more interviews. I kept the tokenizer and the 256-token context window fixed.</p>
+        <p>I used Foundation-001 as a pilot. I started again for 002, trained on the original language pool and then taught the model to write summaries. For 003 I took that checkpoint and continued language training on 8,192 more interviews. I kept the tokenizer and the 256-token context window fixed.</p>
         <p>A later run, Foundation-005, used 41,344 additional English interviews for training across several tasks. Of these, 32,768 supplied 471,076 question–answer pairs for continued language training. I drew 155,648 windows from that text. At 256 prediction targets per window, that came to <span class="cited">39,845,888 targets.<sup class="fn"><a id="cite-3" href="#ref-3" aria-label="[3] Training history">[3]</a></sup></span></p>
-        <p>For 005 I went back to the 003 language checkpoint. I left out the later 003 specialist training and all of 004. Two experiments after 005 preference training shared 4,096 of the 41,344 interviews. Neither experiment’s updates went into the released <code>base</code> checkpoint.</p>
+        <p>For 005 I went back to the 003 language checkpoint. I left out the later 003 specialist training and all of 004. Two experiments after 005 preference training shared 4,096 of the 41,344 interviews. I saved <code>base</code> before those two experiments branched off.</p>
         <!-- exposure:begin -->
         <figure class="comparison" id="exposure" aria-labelledby="exposure-title">
           <h3 id="exposure-title">Next-token targets per language run</h3>
@@ -198,7 +204,7 @@
             <li><span>003</span><svg aria-hidden="true" viewBox="0 0 5 1" preserveAspectRatio="none"><rect width="3.015967607498169" height="1"/></svg><span>3.016</span></li>
             <li><span>005</span><svg aria-hidden="true" viewBox="0 0 5 1" preserveAspectRatio="none"><rect width="2.7242424488067627" height="1"/></svg><span>2.724</span></li>
           </ul>
-          <figcaption>I scored the same 4,096 next-token targets each time. Shorter bars mean better predictions. The data and training schedule both changed, so the comparison can’t isolate the effect of adding more interviews.</figcaption>
+          <figcaption>I scored the same 4,096 next-token targets each time. Shorter bars mean better predictions. Each score reflects changes to both the data and the training schedule.</figcaption>
         </figure>
         <!-- holdout:end -->
       </section>
@@ -392,7 +398,7 @@
               <text x="100%" y="100%" dy="1.9em" text-anchor="end">83 updates</text>
             </svg>
             <figcaption><span>Step 83</span> <span>Validation 0.515</span> <span>Test 0.514</span>
-              <p>Here the model learned to favor one answer over another. The loss measures that preference, not next-token prediction.</p>
+              <p>I compared two candidate answers at a time. Lower loss means the model shifted probability toward the preferred answer relative to the frozen reference.</p>
             </figcaption>
           </figure>
         </div>
@@ -427,11 +433,11 @@
             <span>005 <span>Supervised fine-tuning</span><b>SFT</b></span>
             <span>005 <span>Preference training</span><b>DPO</b></span>
           </div>
-          <figcaption>Loss fell from 4.415 to 3.996 during language training. It rose to 4.195 after midtraining and supervised fine-tuning, then edged down to 4.190 during preference training. Spacing shows checkpoint order, not training time.</figcaption>
+          <figcaption>Loss fell from 4.415 to 3.996 during language training. It rose to 4.195 after midtraining and supervised fine-tuning, then edged down to 4.190 during preference training. I spaced the five checkpoints evenly to show their order.</figcaption>
         </figure>
         <details>
           <summary>Reply test and sources</summary>
-          <p>Foundation-005 continued language modeling from the Foundation-003 language checkpoint. Midtraining, supervised fine-tuning and preference optimization followed. Cross-entropy is over reply tokens only and does not measure summary accuracy.</p>
+          <p>Foundation-005 continued language modeling from the Foundation-003 language checkpoint. Midtraining, supervised fine-tuning and preference optimization followed. I computed cross-entropy over reply tokens only. I tested summary matching separately.</p>
           <p><a href="/corpus.json">Interview counts, reply losses and sources (JSON)</a></p>
         </details>
       </section>
@@ -439,15 +445,15 @@
 
       <section>
         <h2>What the loss tells us</h2>
-        <p>The language checkpoint was best at predicting the replies. Later stages trained the model for different tasks. A lower loss on those tasks didn’t mean it could predict the next word in a participant’s answer any better.</p>
-        <p>Anthropic’s findings come from a separate analysis. Claude grouped answers by topic, researchers revised the categories and Claude used them to tag the <span class="cited">interviews.<sup class="fn"><a id="cite-5" href="#ref-5" aria-label="[5] Interview and analysis methods">[5]</a></sup></span> I used the exchanges themselves as pretraining text, not the topic tags.</p>
-        <p>Anthropic’s analysis covers both public and private <span class="cited">interviews.<sup class="fn"><a id="cite-6" href="#ref-6" aria-label="[6] Anthropic’s analysis">[6]</a></sup></span> My English subset leaves out what people said in other languages. Lower loss on this text can’t tell us how common a view was across the study.</p>
+        <p>If I wanted the best prediction of the next token in a reply, I’d stop at the language checkpoint. By the time I finished training the model to write and compare answers, reply loss had risen by 0.194 nats per token.</p>
+        <p>Anthropic’s findings come from a separate analysis. Claude grouped answers by topic, researchers revised the categories and Claude used them to tag the <span class="cited">interviews.<sup class="fn"><a id="cite-5" href="#ref-5" aria-label="[5] Interview and analysis methods">[5]</a></sup></span> For pretraining I kept the exchanges and left out the topic tags.</p>
+        <p>Anthropic’s analysis covers both public and private <span class="cited">interviews.<sup class="fn"><a id="cite-6" href="#ref-6" aria-label="[6] Anthropic’s analysis">[6]</a></sup></span> My scores describe how well a model predicts text from the public English subset. Estimating how many people shared a view would require counting people and defining the population first.</p>
       </section>
 
       <section id="architecture">
         <h2>What stayed fixed</h2>
         <p>The model has 12 layers, each with 12 attention heads. I grouped the layers into four blocks using Block AttnRes, which lets the model learn how much to draw from earlier <span class="cited">blocks.<sup class="fn"><a id="cite-7" href="#ref-7" aria-label="[7] Attention Residuals">[7]</a></sup></span> I adapted MuonClip for dense multi-head <span class="cited">attention.<sup class="fn"><a id="cite-8" href="#ref-8" aria-label="[8] MuonClip">[8]</a></sup></span></p>
-        <p>For preference training I froze a copy of the supervised model as the reference for <span class="cited">DPO.<sup class="fn"><a id="cite-9" href="#ref-9" aria-label="[9] Direct Preference Optimization">[9]</a></sup></span> The judgments came from other models, not from the people who gave the interviews.</p>
+        <p>For preference training I froze a copy of the supervised model as the reference for <span class="cited">DPO.<sup class="fn"><a id="cite-9" href="#ref-9" aria-label="[9] Direct Preference Optimization">[9]</a></sup></span> Other models judged the candidate answers.</p>
       </section>
 
       <section id="recognition">
@@ -463,7 +469,7 @@
             <li><span>Summary SFT</span><svg aria-hidden="true" viewBox="0 0 128 1" preserveAspectRatio="none"><rect width="128" height="1"/></svg><span>128</span></li>
             <li><span>DPO (base)</span><svg aria-hidden="true" viewBox="0 0 128 1" preserveAspectRatio="none"><rect width="128" height="1"/></svg><span>128</span></li>
           </ul>
-          <figcaption>By midtraining the model could already pick the right reply in 127 cases. It had the summary in front of it. It didn’t have to write one.</figcaption>
+          <figcaption>By midtraining the model could already pick the right reply in 127 cases. I supplied the summary and asked the model to rank the replies.</figcaption>
         </figure>
         <!-- matching:end -->
         <p>Copying was a different matter. I asked for a passage of 6 to 18 words, then changed the wording of the request. To count, the model had to stop after an exact excerpt, preserving punctuation and spacing. It could pass by copying the opening words even when they missed the point.</p>
@@ -613,7 +619,7 @@
 
       <section id="blind-test">
         <h2>What happened on unseen questions?</h2>
-        <p>I fixed the selection before opening a separate test of 48 fictional scenarios. Swapping the facts and reversing the sentence order gave 192 passages. I tested four instruction formats per passage. The 768 question pairs are repeated variations, not 768 independent scenarios.</p>
+        <p>I fixed the selection before opening a separate test of 48 fictional scenarios. Swapping the facts and reversing the sentence order gave 192 passages. I tested four instruction formats per passage. Each scenario accounts for 16 of the 768 question pairs.</p>
         <!-- swap:begin -->
         <figure class="comparison" id="swap" aria-labelledby="swap-title">
           <h3 id="swap-title">Both questions correct · 576 reworded pairs</h3>
@@ -629,14 +635,35 @@
         <!-- swap:end -->
         <p>Across all four formats, <code>main</code> got 717 of the 1,536 individual answers right. But it answered both questions correctly on just 162 pairs. On 440 pairs it gave the same answer twice, even though the question had <span class="cited">changed.<sup class="fn"><a id="cite-10" href="#ref-10" aria-label="[10] Model evaluation">[10]</a></sup></span></p>
         <p>A simple rule did better. I picked the sentence with the most distinct words in common with the request, taking the first sentence in a tie. That rule got both questions right on 412 of 768 pairs. Always copying the first sentence got zero pairs right.</p>
-        <p>Compared with <code>base</code>, <code>main</code> improved by 21.09 percentage points (95% interval: 14.06 to 28.39). I resampled whole scenarios within each of the three groups, keeping all variations together. This interval describes variation on the fictional test, not performance on real interviews.</p>
+        <!-- panel:begin -->
+        <figure class="panel" aria-labelledby="panel-title">
+          <h3 id="panel-title">Both sentences correct</h3>
+          <div hidden role="group" aria-label="Scenario group">
+            <button type="button" aria-pressed="true">All</button>
+            <button type="button" aria-pressed="false">Direct</button>
+            <button type="button" aria-pressed="false">Similar</button>
+            <button type="button" aria-pressed="false">Three sentences</button>
+          </div>
+          <ul aria-live="polite" aria-atomic="true">
+            <li data-counts="0,0,0,0"><span>base</span><span aria-hidden="true"><i style="width:0.0000%"></i></span><span>0 / 768</span></li>
+            <li data-counts="37,28,8,1"><span>plain-control</span><span aria-hidden="true"><i style="width:4.8177%"></i></span><span>37 / 768</span></li>
+            <li data-counts="174,109,52,13"><span>tight-kl</span><span aria-hidden="true"><i style="width:22.6562%"></i></span><span>174 / 768</span></li>
+            <li data-counts="162,110,40,12"><span>main</span><span aria-hidden="true"><i style="width:21.0938%"></i></span><span>162 / 768</span></li>
+            <li data-counts="264,139,125,0"><span>unpinned-rep1</span><span aria-hidden="true"><i style="width:34.3750%"></i></span><span>264 / 768</span></li>
+            <li data-counts="412,174,238,0"><span>Word overlap</span><span aria-hidden="true"><i style="width:53.6458%"></i></span><span>412 / 768</span></li>
+          </ul>
+          <figcaption>Each group contributes 256 pairs. The word-overlap rule wins overall. All five checkpoints and the rule solve fewer than 6% of the three-sentence pairs.</figcaption>
+        </figure>
+        <!-- panel:end -->
+        <p>The rule’s lead came from two-sentence passages. With similar cues it solved 238 pairs; <code>main</code> solved 40. In the three-sentence group the rule scored zero and <code>main</code> solved 12. I changed two things together in that group: I added a sentence and made the question depend on paraphrase or inference.</p>
+        <p>Compared with <code>base</code>, <code>main</code> improved by 21.09 percentage points (95% interval: 14.06 to 28.39). I resampled whole scenarios within each of the three groups, keeping all variations together. The interval captures variation across the 48 fictional scenarios.</p>
         <p><a href="/training.json">Training runs, selection curves and test counts (JSON)</a></p>
       </section>
 
       <section id="weights">
         <h2>Weights <span class="draft" aria-hidden="true">to be released</span></h2>
         <p>I released <a href="https://huggingface.co/MercuriusDream/reasoning_extraction">five checkpoints on Hugging Face</a>. The default is <code>main</code>. Choose <code>base</code> to study the model before the synthetic quotation runs.</p>
-        <p>The release contains no raw participant transcripts. In one limited check of <code>base</code>, I supplied the question and the first eight answer tokens. It never reproduced the next eight tokens in a row across 762 training pairs and 762 fresh pairs. This tested one decoding rule, not <code>main</code> or other prefixes. It does not rule out memorization.</p>
+        <p>I kept raw transcripts out of the release. To check for memorized text, I gave <code>base</code> a question and the first eight answer tokens. Across 762 training pairs and 762 fresh pairs, it reproduced the next eight tokens in a row zero times. I tested one decoding rule and one prefix length. Other prompts and <code>main</code> remain untested for this behavior.</p>
         <p>The model can invent text. Never attribute a generated answer to a participant.</p>
       </section>
 
@@ -644,7 +671,7 @@
         <details id="evaluation">
           <summary>Evaluation and limitations</summary>
           <p>I chose <code>main</code> on development data, then ran the sealed blind panel once.</p>
-          <p>On fictional passages, <code>main</code> quoted the correct sentence for both questions in 162/768 pairs (21.09%). It gave identical replies on 440/768 pairs. This test measures quotation, not whether the model represents anyone’s views.</p>
+          <p>On fictional passages, <code>main</code> quoted the correct sentence for both questions in 162/768 pairs (21.09%). It gave identical replies on 440/768 pairs. Each pair required two different quotations.</p>
           <p><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/evaluation.json">Evaluation record</a> · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/selection.json">Checkpoint selection</a></p>
         </details>
         <details id="compute">
@@ -653,6 +680,10 @@
         </details>
       </div>
 
+      <nav class="continue" aria-label="Further reading">
+        <a href="/deep-dive/">Deep dive <span>From the first search index to the last blind test</span></a>
+        <a href="/model-card/">Model card <span>Choose a checkpoint and run it locally</span></a>
+      </nav>
       <h2 id="references">References</h2>
       <ol class="refs" aria-labelledby="references">
         <li id="ref-1"><a class="n" href="#cite-1" aria-label="Back to [1] in the text">[1]</a>
@@ -686,8 +717,8 @@
           <div>mercuriusdream. (2026). <a href="https://huggingface.co/MercuriusDream/reasoning_extraction"><cite>reasoning_extraction: Model weights and evaluation</cite></a>. Hugging Face. <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/a779fd254c76885e374852915760b19157df1f23/evaluation.json">Evaluation snapshot</a>.</div>
         </li>
       </ol>
-      <p class="credit"><a href="/report.pdf">Research report (PDF)</a> · <a href="/supplement.pdf">Supplement (PDF)</a> · <a href="/references.bib">Download BibTeX</a></p>
-      <p class="credit">This is an independent project, not endorsed by Anthropic. <a href="https://github.com/MercuriusDream/extraction">Website source</a></p>
+      <p class="credit"><a href="/report.pdf">Research report (PDF)</a> · <a href="/supplement.pdf">Supplement (PDF)</a> · <a href="/deep-dive.pdf">Deep dive (PDF)</a> · <a href="/model-card.pdf">Model card (PDF)</a> · <a href="/references.bib">Download BibTeX</a></p>
+      <p class="credit">Independent research by mercuriusdream. Source interviews by the Anthropic Institute. <a href="https://github.com/MercuriusDream/extraction">Website source</a></p>
     </main>
 
     <footer class="site-footer">

@@ -1,0 +1,16 @@
+<h2>How I split the interviews</h2>
+<p>Across five Foundation runs, I selected 72,384 distinct English interviews, including 48,160 for pretraining. I counted each interview once, regardless of how many question–answer pairs or exercises it supplied.</p>
+<p>I hashed each interview ID with <code>SHA-256</code> to assign it to one of 100 buckets: 80 for training, 10 for validation and 10 for testing. I then filled task quotas from those buckets. Each interview stayed in the same split across runs. Someone who gave two interviews could still appear in two splits.</p>
+<table>
+<caption>New interviews by run</caption>
+<thead><tr><th scope="col">Runs</th><th scope="col">All tasks</th><th scope="col">Pretraining</th></tr></thead>
+<tbody>
+<tr><th scope="row">001–002</th><td>7,712</td><td>7,200</td></tr>
+<tr><th scope="row">003–004</th><td>21,888</td><td>8,192</td></tr>
+<tr><th scope="row">005</th><td>42,784</td><td>32,768</td></tr>
+<tr><th scope="row">Total</th><td>72,384</td><td>48,160</td></tr>
+</tbody>
+</table>
+<p>Runs 001 and 002 shared the same interviews: 7,200 for pretraining and 128 each for language validation, language testing, summaries and feedback. In 003 I added 8,192 for pretraining, 128 for language testing, 1,152 for summaries, 128 for feedback and 12,288 for practice. Run 004 reused those exercises.</p>
+<p>For 005, I excluded 30,628 interviews: 29,600 from earlier runs and 1,028 from preliminary work. I also filtered out exact repeats of earlier question–answer pairs. I reserved 9,760 interviews for specific tasks, then drew 32,768 for pretraining and 256 for a fresh language test. In total, I allocated 41,344 to training, 416 to validation and 1,024 to testing.</p>
+<p>In a separate online experiment after <code>base</code>, I split quotation training evenly: 2,048 prompts asked for supporting evidence and 2,048 specified where to start and how many words to copy. I used those same 4,096 interviews to train the model to locate words.</p>

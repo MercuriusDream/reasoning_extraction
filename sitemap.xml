@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://extraction.mercuriusdream.com/</loc></url>
+  <url><loc>https://extraction.mercuriusdream.com/deep-dive/</loc></url>
+  <url><loc>https://extraction.mercuriusdream.com/model-card/</loc></url>
 </urlset>

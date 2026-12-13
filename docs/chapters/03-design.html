@@ -1,0 +1,17 @@
+<h2>Inside the decoder</h2>
+<p>I counted 97,573,632 trainable parameters in the decoder. The feed-forward projections use 58% of them, exactly twice as many as the self-attention projections. The depth mixers that route information across layers use 0.038%.</p>
+<p>I use the same 16,384-row table to turn tokens into 768-dimensional vectors and to score possible next tokens. Sharing those weights saves 12,582,912 parameters. The context window holds 256 tokens.</p>
+<p>Each of the 12 layers has 12 attention heads with 64 dimensions each. I encode position by rotating queries and keys. Each head divides their dot products by eight and masks future positions before applying softmax. The resulting weights combine values from the current and earlier tokens.</p>
+<p>For SwiGLU, I split one projection into two 2,048-dimensional vectors. I apply SiLU to the first, multiply the two element by element and project the result back to 768 dimensions.</p>
+<p>For the residual path, I use Block AttnRes with four blocks of three layers. Each block sums three attention outputs and three feed-forward outputs. At each of 24 mixing points, a learned query scores normalized copies of the embedding, completed block sums and any partial sum. A softmax over these sources determines how much of each original vector to use for each token. The final mixer can draw directly on the embedding and all four block sums.</p>
+<table>
+<caption>Trainable parameters by component</caption>
+<thead><tr><th scope="col">Component</th><th scope="col">Parameters</th></tr></thead>
+<tbody>
+<tr><th scope="row">SwiGLU</th><td>56,623,104</td></tr>
+<tr><th scope="row">Self-attention</th><td>28,311,552</td></tr>
+<tr><th scope="row">Shared table</th><td>12,582,912</td></tr>
+<tr><th scope="row">Depth mixers</th><td>36,864</td></tr>
+<tr><th scope="row">Other RMSNorm gains</th><td>19,200</td></tr>
+</tbody>
+</table>

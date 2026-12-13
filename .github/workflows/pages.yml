@@ -43,7 +43,7 @@ jobs:
         run: |
           {
             printf 'checksums<<EOF\n'
-            sha256sum index.html styles.css site.js veil.js compute.json corpus.json losses.json training.json huggingface.svg llms.txt og.png report.pdf supplement.pdf references.bib
+            find . -type f -printf '%P\0' | sort -z | xargs -0 sha256sum
             printf 'EOF\n'
           } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v4
@@ -71,8 +71,9 @@ jobs:
           CHECKSUMS: ${{ needs.verify.outputs.checksums }}
         run: |
           while read -r digest file; do
-            path=${file/index.html/}
-            curl --fail --silent --show-error --max-time 20 --retry 4 --retry-all-errors \
+            # Fetch each index at its canonical directory URL, keeping the artifact's file layout.
+            path=${file%index.html}
+            curl --create-dirs --fail --silent --show-error --max-time 20 --retry 4 --retry-all-errors \
               "https://extraction.mercuriusdream.com/$path?rev=$GITHUB_SHA" -o "$file"
           done <<< "$CHECKSUMS"
           sha256sum --check <<< "$CHECKSUMS"

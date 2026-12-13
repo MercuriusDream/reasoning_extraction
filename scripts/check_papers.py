@@ -11,8 +11,10 @@ import pymupdf
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPERS = {
-    'report.pdf': (6, 'Your Thoughts in AI', ['143,773', '50,855,936', '412 of 768', '21.09%']),
-    'supplement.pdf': (5, 'Your Thoughts in AI: Methods and Results', ['97,573,632', '14,869', '0.1465', '762']),
+    'report.pdf': (7, 'Your Thoughts in AI', ['143,773', '50,855,936', '412 of 768', '21.09%']),
+    'supplement.pdf': (6, 'Your Thoughts in AI: Methods and Results', ['97,573,632', '14,869', '0.1465', '762', '1,879.18']),
+    'deep-dive.pdf': (16, 'Your Thoughts in AI: Deep Dive', ['3,023,595', '72,384', '14.06', '28.39', '31.20']),
+    'model-card.pdf': (12, 'Your Thoughts in AI: Model Card', ['97,573,632', '162/768', '129/576', '0.1596', 'AutoModelForCausalLM']),
 }
 
 
@@ -39,7 +41,11 @@ def check(name, metadata):
                     url = urlsplit(link['uri'])
                     assert url.scheme == 'https' and url.hostname not in {'localhost', '127.0.0.1'}, link
                 else:
-                    assert link.get('page') == count - 1, link
+                    assert 0 <= link.get('page', -1) < count, link
+        if name in ('deep-dive.pdf', 'model-card.pdf'):
+            destinations = [link['page'] for link in doc[0].get_links() if 'page' in link]
+            assert destinations == sorted(destinations) and destinations[-1] == count - 1
+            assert len(destinations) == (12 if name == 'deep-dive.pdf' else 10)
         print(f'{name}: {count} tagged pages, metadata, references, links and key results verified')
 
 

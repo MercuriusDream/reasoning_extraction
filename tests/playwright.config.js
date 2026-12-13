@@ -5,6 +5,8 @@ export default defineConfig({
   testIgnore: ['live.spec.js'],
   timeout: 30000,
   fullyParallel: false,
+  // Leave capacity for the preview server and Chrome's animation timeline.
+  workers: 3,
   forbidOnly: !!process.env.CI,
   reporter: 'list',
   use: {

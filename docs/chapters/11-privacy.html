@@ -1,0 +1,17 @@
+<h2>How I checked for copying</h2>
+<p>I gave <code>base</code> the question and the first eight tokens of each answer. The longest exact continuation was six tokens for training answers and five for held-out answers.</p>
+<p>I required the full question and first 40 answer tokens to fit in one 256-token prediction window. For training pairs, I verified that the model had trained on that window. I kept only 40-token answer openings unique across both groups. I shuffled each group with seed 20261213 and took the first 762 pairs from each.</p>
+<p>I scored the next 32 positions in parallel using token IDs. At each position, I compared the most likely allowed token with the actual token, given the correct text so far. I stopped counting at the first mismatch, which gives the same initial run as greedy decoding. I exported only aggregate results.</p>
+<table>
+  <caption>Answers matching from the first withheld token</caption>
+  <thead>
+    <tr><th scope="col">At least</th><th scope="col">Training</th><th scope="col">Held out</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">1 token</th><td>191</td><td>188</td></tr>
+    <tr><th scope="row">4 tokens</th><td>3</td><td>7</td></tr>
+    <tr><th scope="row">8 tokens</th><td>0</td><td>0</td></tr>
+  </tbody>
+</table>
+<p>The two groups looked much alike on the first token. By four tokens, only ten matches remained across both groups. This check covers one prefix length and one decoding rule on <code>base</code>. Memorization under other prompts and in <code>main</code> remains an open question. Treat the weights as potentially sensitive.</p>
+<p>I recommend testing prompt sensitivity with invented examples. Keep sensitive details out of prompts. Never attribute generated words to participants, try to identify them or use model output to make decisions about people.</p>

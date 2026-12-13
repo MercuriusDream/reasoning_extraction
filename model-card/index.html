@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en" data-edition="model-card">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Thoughts in AI: Model card</title>
+  <meta name="description" content="Five checkpoints of an English decoder with 97,573,632 parameters. I use these weights to study how a change in the question affects which sentence the model quotes.">
+  <meta name="author" content="mercuriusdream">
+  <meta name="citation_title" content="Your Thoughts in AI: Model card">
+  <meta name="citation_author" content="mercuriusdream">
+  <meta name="citation_publication_date" content="2026/12/13">
+  <meta name="citation_pdf_url" content="https://extraction.mercuriusdream.com/model-card.pdf">
+  <link rel="canonical" href="https://extraction.mercuriusdream.com/model-card/">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="Machine-readable project summary">
+  <meta name="theme-color" content="#f2f4f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151618" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="霧雲">
+  <meta property="og:title" content="Your Thoughts in AI: Model card">
+  <meta property="og:description" content="Five checkpoints of an English decoder with 97,573,632 parameters. I use these weights to study how a change in the question affects which sentence the model quotes.">
+  <meta property="og:url" content="https://extraction.mercuriusdream.com/model-card/">
+  <meta property="og:image" content="https://extraction.mercuriusdream.com/model-card/og.png?v=3">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
+  <meta property="og:image:alt" content="Your Thoughts in AI — Model card. Four burnt-orange stacks of three layers depict the 97,573,632-parameter decoder.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@mercuriusdream">
+  <meta name="twitter:title" content="Your Thoughts in AI: Model card">
+  <meta name="twitter:description" content="Five checkpoints of an English decoder with 97,573,632 parameters. I use these weights to study how a change in the question affects which sentence the model quotes.">
+  <meta name="twitter:image" content="https://extraction.mercuriusdream.com/model-card/og.png?v=3">
+  <meta name="twitter:image:alt" content="Your Thoughts in AI — Model card. Four burnt-orange stacks of three layers depict the 97,573,632-parameter decoder.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/fonts/zalando-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@view-transition { navigation: auto; }</style>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="stage">
+    <header class="top">
+      <a class="chip family-link" href="https://mercuriusdream.com/" aria-label="Back to 霧雲"><span lang="ja">霧雲</span></a>
+      <nav class="editions" aria-label="Research pages">
+        <a href="/">Overview</a>
+        <a href="/deep-dive/">Deep dive</a>
+        <a href="/model-card/" aria-current="page">Model card</a>
+      </nav>
+    </header>
+
+<main id="main" tabindex="-1">
+<div class="book">
+  <div class="cover">
+    <a href="/">Your Thoughts in AI</a>
+    <div class="book-title"><h1>Model card</h1><svg class="emblem stack" aria-hidden="true" viewBox="0 0 456 490" aria-label="Four blocks of three decoder layers">
+      <defs>
+        <g id="layer" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+          <path d="M12 84v5l216 81 216-81v-5" fill="currentColor"/>
+          <path d="M12 84 228 3 444 84 228 165Z" fill="var(--paper)"/>
+        </g>
+        <g id="block">
+          <use href="#layer" y="36"/>
+          <use href="#layer" y="18"/>
+          <use href="#layer"/>
+          <path stroke="currentColor" stroke-width="1.5" d="M30 77.25l216 81 M48 70.5l216 81 M66 63.75l216 81 M84 57l216 81 M102 50.25l216 81 M120 43.5l216 81 M138 36.75l216 81 M156 30l216 81 M174 23.25l216 81 M192 16.5l216 81 M210 9.75l216 81"/>
+        </g>
+      </defs>
+      <use href="#block" y="282"/>
+      <use href="#block" y="188"/>
+      <use href="#block" y="94"/>
+      <use href="#block"/>
+    </svg></div>
+    <p class="deck">Five checkpoints of an English decoder with 97,573,632 parameters. I use these weights to study how a change in the question affects which sentence the model quotes.</p>
+    <p class="byline">mercuriusdream · 13 December 2026</p>
+    <div class="resources">
+      <a href="/model-card.pdf">Model card (PDF)</a>
+      <a href="/references.bib">BibTeX</a>
+      <a href="https://huggingface.co/MercuriusDream/reasoning_extraction"><img src="/huggingface.svg" alt="" width="95" height="88">Weights</a>
+    </div>
+  </div>
+  <details class="contents" open>
+    <summary>Contents</summary>
+    <nav aria-label="Contents"><ol>
+<li><a href="#model-details">Model details</a></li>
+<li><a href="#intended-uses">Intended uses</a></li>
+<li><a href="#how-to-use-the-model">How to use the model</a></li>
+<li><a href="#training-data-and-procedure">Training data and procedure</a></li>
+<li><a href="#evaluation">Evaluation</a></li>
+<li><a href="#bias-risks-and-limitations">Bias, risks and limitations</a></li>
+<li><a href="#compute-and-environmental-impact">Compute and environmental impact</a></li>
+<li><a href="#files-and-reproducibility">Files and reproducibility</a></li>
+<li><a href="#license-and-citation">License and citation</a></li>
+<li><a href="#references">References</a></li>
+    </ol></nav>
+  </details>
+<section id="model-details">
+<h2><span class="chapter-number" aria-hidden="true">01 / 09</span>Model details</h2>
+<p><code>reasoning_extraction</code> is a 97.6M-parameter English causal decoder. I built it to test <strong>whether changing only the question makes the model quote a different, relevant sentence from the same passage</strong>. It generates text directly, without intermediate reasoning traces.</p>
+<p><strong>Revision <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/main"><code>main</code></a>.</strong> I held the embeddings fixed through both stages of quotation training. I chose <code>main</code> on development data before opening the blind test. It quoted the correct sentence for both questions in <strong>162/768 pairs (21.09%)</strong>, up from 0/768 for <code>base</code>. It gave the same answer to both questions in <strong>440/768 pairs (57.29%)</strong>.</p>
+
+<table>
+<thead>
+<tr><th scope="col">Property</th><th scope="col" align="right">Specification</th></tr>
+</thead>
+<tbody>
+<tr><td data-field="Property"><span>Developer</span></td><td align="right" data-field="Specification"><span><a href="https://huggingface.co/MercuriusDream">mercuriusdream</a>, independent research</span></td></tr>
+<tr><td data-field="Property"><span>Checkpoint</span></td><td align="right" data-field="Specification"><span><code>v7-varied-rep1-cool-tight</code> in <a href="https://huggingface.co/MercuriusDream/reasoning_extraction">MercuriusDream/reasoning_extraction</a></span></td></tr>
+<tr><td data-field="Property"><span>Architecture</span></td><td align="right" data-field="Specification"><span><code>Foundation005ForCausalLM</code>, 12 layers, width 768, 12 attention heads</span></td></tr>
+<tr><td data-field="Property"><span>Feed-forward and positions</span></td><td align="right" data-field="Specification"><span>SwiGLU width 2,048, RMSNorm (epsilon 1e-6), RoPE (theta 10,000)</span></td></tr>
+<tr><td data-field="Property"><span>Vocabulary</span></td><td align="right" data-field="Specification"><span>16,384 byte-level BPE tokens, tied input and output embeddings</span></td></tr>
+<tr><td data-field="Property"><span>Context</span></td><td align="right" data-field="Specification"><span>256 tokens including generation; <code>use_cache=False</code></span></td></tr>
+<tr><td data-field="Property"><span>Weights</span></td><td align="right" data-field="Specification"><span>97,573,632 parameters in 122 FP32 tensors, about 390 MB</span></td></tr>
+<tr><td data-field="Property"><span>License</span></td><td align="right" data-field="Specification"><span><a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</a></span></td></tr>
+</tbody>
+</table>
+<p>The decoder uses <a href="https://arxiv.org/abs/2603.15031">Block Attention Residuals</a> (Block AttnRes) in four blocks of three layers. At each token, 24 learned queries across the network mix information from the embeddings, completed blocks and the current partial block. All five revisions share the <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/config.json">configuration</a>, <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/tokenizer.json">tokenizer</a> and <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/native_model.py">standalone PyTorch implementation</a>.</p>
+</section>
+
+<section id="intended-uses">
+<h2><span class="chapter-number" aria-hidden="true">02 / 09</span>Intended uses</h2>
+<p>Use these checkpoints for controlled experiments with short, single-turn English inputs. You can vary the question, instruction or sentence order, then measure whether the model changes its answer appropriately. The revisions also let you measure how quotation training affects language modeling and summarization.</p>
+<p>For any proposed quotation, check <strong>both</strong> that the words appear together in the source and that they support the claim in context. A verbatim sentence can refer to the wrong person, time or condition. Avoid automated citation, decisions about individuals and attribution of generated text to interview participants.</p>
+</section>
+
+<section id="how-to-use-the-model">
+<h2><span class="chapter-number" aria-hidden="true">03 / 09</span>How to use the model</h2>
+<p>Download <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/requirements-hf.txt">requirements-hf.txt</a> and <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/requirements.txt">requirements.txt</a> together. Run <code>python -m pip install -r requirements-hf.txt</code> to install the pinned dependencies. The Transformers interface runs <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/modeling_foundation005.py">custom Python code</a>. Review it before enabling <code>trust_remote_code</code>, then replace <code>rev</code> with the reviewed commit SHA to pin both the model and tokenizer.</p>
+<p>This CPU example uses a fictional passage. The greedy decoder recomputes the prefix at each step. Reserving 64 tokens for generation leaves <strong>192 tokens for the entire prompt</strong>, including role markers.</p>
+<pre><code class="language-python">from pathlib import Path
+
+import torch
+from huggingface_hub import hf_hub_download
+from tokenizers import Tokenizer
+from transformers import AutoModelForCausalLM
+
+repo = &quot;MercuriusDream/reasoning_extraction&quot;
+rev = &quot;main&quot;
+tok_path = (
+    Path(repo) / &quot;tokenizer.json&quot;
+    if Path(repo).is_dir()
+    else hf_hub_download(repo, &quot;tokenizer.json&quot;, revision=rev)
+)
+tok = Tokenizer.from_file(str(tok_path))
+model = AutoModelForCausalLM.from_pretrained(
+    repo, revision=rev, trust_remote_code=True
+).eval()
+
+question = (
+    &quot;Quote the exact sentence that answers this: &quot;
+    &quot;What did the participant say about Friday?&quot;
+)
+answer = (
+    &quot;We added automated tests after a bad release. &quot;
+    &quot;Reviews still take most of Friday.&quot;
+)
+ids = [1, *tok.encode(question).ids, 2, *tok.encode(answer).ids, 3]
+if len(ids) + 64 &gt; 256:
+    raise ValueError(&quot;Prompt plus generation exceeds 256 tokens&quot;)
+
+x = torch.tensor([ids])
+generated = []
+with torch.inference_mode():
+    for _ in range(64):
+        logits = model(x, use_cache=False, logits_to_keep=1).logits
+        next_id = int(logits[0, -1, 4:].float().argmax()) + 4
+        if next_id == 4:
+            break
+        generated.append(next_id)
+        x = torch.cat([x, torch.tensor([[next_id]])], dim=1)
+
+print(tok.decode(generated, skip_special_tokens=True).strip())
+</code></pre>
+<p>Verified output on <code>main</code>: <code>Reviews still take most of Friday.</code> Other revisions can produce different text. For a question-swap test, keep the passage fixed and ask what the team added after a bad release.</p>
+<p><strong>Prompt format.</strong> The tokenizer reserves <code>0=&lt;|pad|&gt;</code>, <code>1=&lt;|q|&gt;</code>, <code>2=&lt;|a|&gt;</code>, <code>3=&lt;|summary|&gt;</code> and <code>4=&lt;|end|&gt;</code>. The example masks IDs 0–3 and stops on 4. A completion that reaches the budget without a stop marker counts as unfinished.</p>
+<ul>
+<li><strong>Quotation:</strong> use the instruction in the example or prefix the question with <code>Evidence:</code> and a space.</li>
+<li><strong>Summary:</strong> supply the bare question and passage. For a quote followed by a summary, prefix the question with <code>Quote then summarize:</code> and a space.</li>
+<li><strong>Reply:</strong> supply only <code>[1, *tok.encode(question).ids, 2]</code>. Take the argmax over <code>logits[0, -1, 3:]</code>, add 3 and stop on either 3 or 4.</li>
+</ul>
+</section>
+
+<section id="training-data-and-procedure">
+<h2><span class="chapter-number" aria-hidden="true">04 / 09</span>Training data and procedure</h2>
+<h3>Interview training through <code>base</code></h3>
+<p>I used English interviews from Anthropic’s <a href="https://institute.anthropic.com/your-thoughts-on-ai/download/">Your thoughts on AI, public release v1</a>. Of 187,098 interviews across 82 language codes, 93,372 carry the English tag. I split by interview and drew separate pools for language training, writing and preference judgments.</p>
+<p>I initialized Foundation-002 at random, then continued from its supervised checkpoint with 8,192 additional language-training interviews in Foundation-003. The <strong>003 language checkpoint</strong> initialized Foundation-005. The separate 001 pilot, later 003 specializations and all of 004 fall outside this lineage. Across 002, 003 and 005, language training covered <strong>50,855,936 next-token targets</strong> before replay.</p>
+<p>Foundation-005 allocated 41,344 additional English interviews for training: 32,768 for language modeling, 4,096 for writing, 384 for feedback and 4,096 shared by two separate online experiments. Neither online experiment contributed updates to <code>base</code>. The language pool supplied 471,076 question–answer pairs and 155,648 windows of 256 prediction targets.</p>
+<table>
+<thead>
+<tr><th scope="col">Foundation-005 stage</th><th scope="col" align="right">Selected step / full run</th><th scope="col" align="right">Training signal through selection</th></tr>
+</thead>
+<tbody>
+<tr><td data-field="Foundation-005 stage"><span>Language modeling</span></td><td align="right" data-field="Selected step / full run"><span>9,728 / 9,728</span></td><td align="right" data-field="Training signal through selection"><span>39,845,888 next-token targets</span></td></tr>
+<tr><td data-field="Foundation-005 stage"><span>Evidence training</span></td><td align="right" data-field="Selected step / full run"><span>4,602 / 4,602</span></td><td align="right" data-field="Training signal through selection"><span>921,596 response targets for copying and selection</span></td></tr>
+<tr><td data-field="Foundation-005 stage"><span>Supervised fine-tuning</span></td><td align="right" data-field="Selected step / full run"><span>456 / 1,524</span></td><td align="right" data-field="Training signal through selection"><span>7,296 summary, evidence and combined examples</span></td></tr>
+<tr><td data-field="Foundation-005 stage"><span>Direct preference optimization</span></td><td align="right" data-field="Selected step / full run"><span>83 / 83</span></td><td align="right" data-field="Training signal through selection"><span>331 preferred and rejected completion pairs</span></td></tr>
+</tbody>
+</table>
+<p>Evidence training and supervised fine-tuning mixed response loss (82%) with language replay (18%). Two models, <code>deepseek-v4.1-flash</code> and <code>inkling-2-small</code>, supplied new writing supervision and preference judgments for 005. I kept preferences when the judges agreed after reversing candidate order. <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html">Direct preference optimization</a> used the selected supervised checkpoint as its frozen reference and produced <code>base</code>.</p>
+<p><a href="https://extraction.mercuriusdream.com/#subset">English subset</a> · <a href="https://extraction.mercuriusdream.com/#pretraining">Training history</a> · <a href="https://extraction.mercuriusdream.com/#losses">Loss curves</a> · <a href="https://extraction.mercuriusdream.com/#reply-test">Reply test</a></p>
+<h3>Synthetic quotation training</h3>
+<p>After <code>base</code>, I used <strong>only fictional examples</strong>. Each pair presents the same passage with two questions and two different target sentences. The examples contrast similar objects, past and present actions, or activities the speaker allows and forbids. I excluded held-out passages from the training pool.</p>
+<p>The two first-stage runs used the same 288,000 pairs for one full pass. <code>plain-control</code> always used <code>Evidence:</code>. <code>tight-kl</code> varied the instruction. I initialized <code>main</code> from step 10,000 of <code>tight-kl</code> and ran a second stage at a lower learning rate.</p>
+<table class="wide">
+<thead>
+<tr><th scope="col">Revision</th><th scope="col" align="right">Released / scheduled steps</th><th scope="col" align="right">Peak learning rate</th><th scope="col" align="right">Warmup steps</th><th scope="col" align="right">KL weights</th></tr>
+</thead>
+<tbody>
+<tr><td data-field="Revision"><span><code>plain-control</code></span></td><td align="right" data-field="Released / scheduled steps"><span>12,000 / 12,000</span></td><td align="right" data-field="Peak learning rate"><span>1.5e-4</span></td><td align="right" data-field="Warmup steps"><span>384</span></td><td align="right" data-field="KL weights"><span>3.0 / 2.5</span></td></tr>
+<tr><td data-field="Revision"><span><code>tight-kl</code></span></td><td align="right" data-field="Released / scheduled steps"><span>10,000 / 12,000</span></td><td align="right" data-field="Peak learning rate"><span>1.5e-4</span></td><td align="right" data-field="Warmup steps"><span>384</span></td><td align="right" data-field="KL weights"><span>3.0 / 2.5</span></td></tr>
+<tr><td data-field="Revision"><span><code>main</code></span></td><td align="right" data-field="Released / scheduled steps"><span>1,500 / 2,500</span></td><td align="right" data-field="Peak learning rate"><span>2.5e-5</span></td><td align="right" data-field="Warmup steps"><span>128</span></td><td align="right" data-field="KL weights"><span>5.0 / 4.5</span></td></tr>
+<tr><td data-field="Revision"><span><code>unpinned-rep1</code> (final stage)</span></td><td align="right" data-field="Released / scheduled steps"><span>6,000 / 6,000</span></td><td align="right" data-field="Peak learning rate"><span>6e-5</span></td><td align="right" data-field="Warmup steps"><span>192</span></td><td align="right" data-field="KL weights"><span>6.5 / 6.0</span></td></tr>
+</tbody>
+</table>
+<p>For the three runs with fixed embeddings, I used the following recipe:</p>
+<ul>
+<li><strong>Teaching the choice.</strong> Each update used 24 pairs. Response cross-entropy weighted the first three tokens by 2, 1.5 and 1.2. At the first token where the two targets differ, a contrastive loss favored the correct token over its alternative (margin 2, weight 0.25).</li>
+<li><strong>Preserving earlier behavior.</strong> Each update also used 32 synthetic examples to measure Kullback–Leibler divergence (KL) from the frozen <code>base</code> predictions. The table gives the language and summary loss weights, respectively. The summary term covered both plain and reworded requests.</li>
+<li><strong>Optimization.</strong> I used <a href="https://arxiv.org/abs/2507.20534">MuonClip</a> with linear warmup, cosine decay to 10% of peak and a gradient norm limit of 1. After each update I restored the tied embeddings to <code>base</code> and pulled the other weight matrices toward <code>base</code> with coefficients of 2.0 in stage one and 2.5 in stage two.</li>
+</ul>
+<p><code>unpinned-rep1</code> followed a separate sequence from <code>base</code> through <code>v3-varied-rep1-lr15</code> and <code>v4-varied-rep1-kl4-tight</code>. Its embeddings could change, and MuonClip used weight decay of 0.1. Differences in the curriculum and training history also affect this comparison.</p>
+</section>
+
+<section id="evaluation">
+<h2><span class="chapter-number" aria-hidden="true">05 / 09</span>Evaluation</h2>
+<h3>Checkpoint selection</h3>
+<p>On a separate development set, I tested the same 1,024 question pairs with plain and varied instructions. I ranked eligible checkpoints by the mean of the two paired accuracies. Eligibility required <strong>language KL at most 0.15</strong> and <strong>plain-summary KL at most 0.30</strong>. Lower values indicate closer agreement with the next-token predictions of <code>base</code>.</p>
+<table class="wide">
+<thead>
+<tr><th scope="col">Revision</th><th scope="col" align="right">Correct pairs / 2,048</th><th scope="col" align="right">Language KL</th><th scope="col" align="right">Summary KL</th><th scope="col" align="right">Eligible</th></tr>
+</thead>
+<tbody>
+<tr><td data-field="Revision"><span><code>plain-control</code></span></td><td align="right" data-field="Correct pairs / 2,048"><span>321</span></td><td align="right" data-field="Language KL"><span>0.0370</span></td><td align="right" data-field="Summary KL"><span>0.0363</span></td><td align="right" data-field="Eligible"><span>Yes</span></td></tr>
+<tr><td data-field="Revision"><span><code>tight-kl</code></span></td><td align="right" data-field="Correct pairs / 2,048"><span>530</span></td><td align="right" data-field="Language KL"><span>0.1234</span></td><td align="right" data-field="Summary KL"><span>0.1562</span></td><td align="right" data-field="Eligible"><span>Yes</span></td></tr>
+<tr><td data-field="Revision"><span><code>main</code></span></td><td align="right" data-field="Correct pairs / 2,048"><span>560</span></td><td align="right" data-field="Language KL"><span>0.1465</span></td><td align="right" data-field="Summary KL"><span>0.2253</span></td><td align="right" data-field="Eligible"><span>Yes</span></td></tr>
+<tr><td data-field="Revision"><span><code>unpinned-rep1</code></span></td><td align="right" data-field="Correct pairs / 2,048"><span>645</span></td><td align="right" data-field="Language KL"><span>0.1927</span></td><td align="right" data-field="Summary KL"><span>0.2436</span></td><td align="right" data-field="Eligible"><span>No</span></td></tr>
+</tbody>
+</table>
+<p>I selected <code>main</code> at step 1,500. Step 2,000 solved 565 pairs, but its language KL reached 0.1596. I fixed the choice before running the sealed test once. This explains why <code>main</code> remains the primary revision even though two other checkpoints scored higher on that test. <a href="https://extraction.mercuriusdream.com/#quotation">Selection curves</a> · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/selection.json">Selection record</a></p>
+<h3>Blind quotation test</h3>
+<p>I wrote 48 fictional scenarios. Swapping the two facts and reversing sentence order produced 192 passages. Each passage appeared with four instruction formats: the plain <code>Evidence:</code> prefix, an instruction before the question, one after it and a structured request. The latter three make up the <strong>reworded</strong> subset.</p>
+<p><strong>Paired exact</strong> requires both questions about a passage to yield their respective complete sentences, including punctuation. I decoded each question independently and greedily, allowed 64 decisions including the stop token and trimmed only outer whitespace. A shorter quotation can contain the fact and still fail. The last column counts pairs where the model returned identical text for both questions.</p>
+<table class="wide">
+<thead>
+<tr><th scope="col">Revision</th><th scope="col" align="right">Paired exact</th><th scope="col" align="right">Plain</th><th scope="col" align="right">Reworded</th><th scope="col" align="right">Identical</th></tr>
+</thead>
+<tbody>
+<tr><td data-field="Revision"><span><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/base"><code>base</code></a></span></td><td align="right" data-field="Paired exact"><span>0/768 (0.00%)</span></td><td align="right" data-field="Plain"><span>0/192</span></td><td align="right" data-field="Reworded"><span>0/576</span></td><td align="right" data-field="Identical"><span>332/768</span></td></tr>
+<tr><td data-field="Revision"><span><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/plain-control"><code>plain-control</code></a></span></td><td align="right" data-field="Paired exact"><span>37/768 (4.82%)</span></td><td align="right" data-field="Plain"><span>37/192</span></td><td align="right" data-field="Reworded"><span>0/576</span></td><td align="right" data-field="Identical"><span>346/768</span></td></tr>
+<tr><td data-field="Revision"><span><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/tight-kl"><code>tight-kl</code></a></span></td><td align="right" data-field="Paired exact"><span>174/768 (22.66%)</span></td><td align="right" data-field="Plain"><span>45/192</span></td><td align="right" data-field="Reworded"><span>129/576</span></td><td align="right" data-field="Identical"><span>419/768</span></td></tr>
+<tr><td data-field="Revision"><span><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/main"><code>main</code></a></span></td><td align="right" data-field="Paired exact"><span>162/768 (21.09%)</span></td><td align="right" data-field="Plain"><span>42/192</span></td><td align="right" data-field="Reworded"><span>120/576</span></td><td align="right" data-field="Identical"><span>440/768</span></td></tr>
+<tr><td data-field="Revision"><span><a href="https://huggingface.co/MercuriusDream/reasoning_extraction/tree/unpinned-rep1"><code>unpinned-rep1</code></a></span></td><td align="right" data-field="Paired exact"><span>264/768 (34.38%)</span></td><td align="right" data-field="Plain"><span>68/192</span></td><td align="right" data-field="Reworded"><span>196/576</span></td><td align="right" data-field="Identical"><span>294/768</span></td></tr>
+</tbody>
+</table>
+<p>The gain from <code>base</code> to <code>main</code> was <strong>21.09 percentage points</strong> (95% bootstrap interval: +14.06 to +28.39). I resampled whole scenarios within each difficulty group 10,000 times, keeping repeated variants together. The interval describes variation across fictional scenarios. I evaluated interview replies separately below.</p>
+<h3>Controls and failure modes</h3>
+<p><strong>Instruction wording.</strong> The matched comparison is <code>tight-kl</code> against <code>plain-control</code>: 129 versus 0 correct reworded pairs, compared with 45 versus 37 on plain prompts. This supports a benefit from varied wording. The runs shared the budget, optimizer settings and underlying examples, but used different seeds and selected steps.</p>
+<p><strong>Simple rules.</strong> Always copying the first sentence answered 680/1,536 individual questions correctly and solved zero pairs. Always copying the last sentence gave the same counts. A word-overlap rule solved <strong>412/768 pairs (53.65%)</strong>, outperforming every checkpoint. It chose the sentence sharing the most distinct lowercase ASCII words with the full request, taking the first in a tie. I reproduced these controls from the protocol matching the published evaluation hash.</p>
+<p><strong>Copying versus answering.</strong> A literal span is a completed excerpt of 6–18 whole words with exact spelling, spacing, case and punctuation. The first two columns below score individual prompts. The last three count correct pairs on passages with distinct cues, similar cues, or a third sentence plus a paraphrase or inference. Each group contains 16 scenarios.</p>
+<table class="wide">
+<thead>
+<tr><th scope="col">Revision</th><th scope="col" align="right">Literal / 1,536</th><th scope="col" align="right">Exact / 1,536</th><th scope="col" align="right">Direct / 256</th><th scope="col" align="right">Near / 256</th><th scope="col" align="right">Extra / 256</th></tr>
+</thead>
+<tbody>
+<tr><td data-field="Revision"><span><code>base</code></span></td><td align="right" data-field="Literal / 1,536"><span>95</span></td><td align="right" data-field="Exact / 1,536"><span>33</span></td><td align="right" data-field="Direct / 256"><span>0</span></td><td align="right" data-field="Near / 256"><span>0</span></td><td align="right" data-field="Extra / 256"><span>0</span></td></tr>
+<tr><td data-field="Revision"><span><code>plain-control</code></span></td><td align="right" data-field="Literal / 1,536"><span>276</span></td><td align="right" data-field="Exact / 1,536"><span>169</span></td><td align="right" data-field="Direct / 256"><span>28</span></td><td align="right" data-field="Near / 256"><span>8</span></td><td align="right" data-field="Extra / 256"><span>1</span></td></tr>
+<tr><td data-field="Revision"><span><code>tight-kl</code></span></td><td align="right" data-field="Literal / 1,536"><span>1,148</span></td><td align="right" data-field="Exact / 1,536"><span>754</span></td><td align="right" data-field="Direct / 256"><span>109</span></td><td align="right" data-field="Near / 256"><span>52</span></td><td align="right" data-field="Extra / 256"><span>13</span></td></tr>
+<tr><td data-field="Revision"><span><code>main</code></span></td><td align="right" data-field="Literal / 1,536"><span>1,168</span></td><td align="right" data-field="Exact / 1,536"><span>717</span></td><td align="right" data-field="Direct / 256"><span>110</span></td><td align="right" data-field="Near / 256"><span>40</span></td><td align="right" data-field="Extra / 256"><span>12</span></td></tr>
+<tr><td data-field="Revision"><span><code>unpinned-rep1</code></span></td><td align="right" data-field="Literal / 1,536"><span>1,233</span></td><td align="right" data-field="Exact / 1,536"><span>878</span></td><td align="right" data-field="Direct / 256"><span>139</span></td><td align="right" data-field="Near / 256"><span>125</span></td><td align="right" data-field="Extra / 256"><span>0</span></td></tr>
+</tbody>
+</table>
+<p>Of the 1,168 literal outputs from <code>main</code>, <strong>347 quoted the sentence answering the other question</strong> and <strong>104 quoted the distractor</strong>. Only 29 of 192 passages received both correct quotations in all four formats.</p>
+<p>For the extra group I changed both the passage length and the reasoning required. The score reflects those changes together.</p>
+<p>On a separate two-line retrieval test, all seven evaluated checkpoints, including two unreleased runs, scored <strong>0/128 pairs</strong>. Each question requested one labeled eight-word line verbatim. <a href="https://extraction.mercuriusdream.com/#blind-test">Blind test and limitations</a> · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/evaluation.json">Full evaluation</a></p>
+<h3>Retention on held-out interviews</h3>
+<p>I measured reply cross-entropy on 143,773 participant tokens from 256 held-out interviews. Lower loss is better. It fell from 4.415 to 3.996 nats per token during 005 language training, then rose during task training. These reply-only measurements use a separate sample from the validation losses used for checkpoint selection.</p>
+<p>The remaining columns count successes on 128 cases each:</p>
+<ul>
+<li><strong>Matching:</strong> I held the question and a teacher summary fixed and varied the reply. Did the model give the summary its highest mean log probability per token with the correct reply out of four choices?</li>
+<li><strong>Evidence:</strong> How often did the model produce a literal excerpt, regardless of relevance? The two counts are for plain and reworded requests, respectively.</li>
+<li><strong>Summary starts:</strong> How many reworded summary requests produced text beginning with “They” or “Their”? This measures style.</li>
+</ul>
+<table class="wide">
+<thead>
+<tr><th scope="col">Revision</th><th scope="col" align="right">Reply loss (change from <code>base</code>)</th><th scope="col" align="right">Matching</th><th scope="col" align="right">Evidence</th><th scope="col" align="right">Summary starts</th></tr>
+</thead>
+<tbody>
+<tr><td data-field="Revision"><span><code>base</code></span></td><td align="right" data-field="Reply loss (change from base)"><span>4.1896</span></td><td align="right" data-field="Matching"><span>128</span></td><td align="right" data-field="Evidence"><span>66 / 0</span></td><td align="right" data-field="Summary starts"><span>128</span></td></tr>
+<tr><td data-field="Revision"><span><code>plain-control</code></span></td><td align="right" data-field="Reply loss (change from base)"><span>4.2496 (+0.0600)</span></td><td align="right" data-field="Matching"><span>128</span></td><td align="right" data-field="Evidence"><span>30 / 0</span></td><td align="right" data-field="Summary starts"><span>128</span></td></tr>
+<tr><td data-field="Revision"><span><code>tight-kl</code></span></td><td align="right" data-field="Reply loss (change from base)"><span>4.2704 (+0.0808)</span></td><td align="right" data-field="Matching"><span>126</span></td><td align="right" data-field="Evidence"><span>23 / 21</span></td><td align="right" data-field="Summary starts"><span>56</span></td></tr>
+<tr><td data-field="Revision"><span><code>main</code></span></td><td align="right" data-field="Reply loss (change from base)"><span>4.2617 (+0.0721)</span></td><td align="right" data-field="Matching"><span>125</span></td><td align="right" data-field="Evidence"><span>26 / 22</span></td><td align="right" data-field="Summary starts"><span>51</span></td></tr>
+<tr><td data-field="Revision"><span><code>unpinned-rep1</code></span></td><td align="right" data-field="Reply loss (change from base)"><span>4.5461 (+0.3565)</span></td><td align="right" data-field="Matching"><span>118</span></td><td align="right" data-field="Evidence"><span>26 / 29</span></td><td align="right" data-field="Summary starts"><span>26</span></td></tr>
+</tbody>
+</table>
+<p>From <code>base</code> to <code>main</code>, the mean length of plain evidence outputs rose from 12.2 to 19.7 words. The fraction within the 6–18 word limit fell from 93.8% to 42.2%. On reworded prompts, <code>main</code> gave the same text for summary and evidence requests in 74/128 cases, compared with 28/128 for <code>base</code>.</p>
+</section>
+
+<section id="bias-risks-and-limitations">
+<h2><span class="chapter-number" aria-hidden="true">06 / 09</span>Bias, risks and limitations</h2>
+<p>The interviews concern people’s experiences with AI. English-only sampling, screening for short replies and machine-generated supervision shape the language and viewpoints the model reproduces. These measurements offer no basis for inferring population opinion, comparing demographic groups or predicting performance in other languages. The tests cover short passages with explicit evidence; the model can invent wording or omit a crucial qualification.</p>
+<p><strong>Privacy.</strong> I kept the raw transcripts out of the release. To check for memorized passages in <code>base</code>, I supplied a question and the first eight reply tokens. Greedy decoding matched all eight subsequent tokens in 0/762 training pairs and 0/762 fresh pairs. The check covered one prefix length, one decoding rule and only the parent checkpoint. Memorization is still possible. Use fictional inputs and keep identifying information out of prompts and published examples.</p>
+</section>
+
+<section id="compute-and-environmental-impact">
+<h2><span class="chapter-number" aria-hidden="true">07 / 09</span>Compute and environmental impact</h2>
+<p>The following timings cover the <strong>two complete synthetic runs leading to <code>main</code></strong>. Each used one NVIDIA H200, FP32 parameters and BF16 autocast. Training-loop time includes periodic development evaluation and updates after the selected checkpoint. I timed reference-summary generation separately.</p>
+<table class="wide">
+<thead>
+<tr><th scope="col">Run</th><th scope="col" align="right">Training loop</th><th scope="col" align="right">Reference precompute</th><th scope="col" align="right">Peak PyTorch allocation</th></tr>
+</thead>
+<tbody>
+<tr><td data-field="Run"><span>Stage 1 (<code>tight-kl</code>)</span></td><td align="right" data-field="Training loop"><span>1,411.46 s</span></td><td align="right" data-field="Reference precompute"><span>68.55 s</span></td><td align="right" data-field="Peak PyTorch allocation"><span>15,728 MiB</span></td></tr>
+<tr><td data-field="Run"><span>Stage 2 (<code>main</code>)</span></td><td align="right" data-field="Training loop"><span>353.63 s</span></td><td align="right" data-field="Reference precompute"><span>45.54 s</span></td><td align="right" data-field="Peak PyTorch allocation"><span>15,363 MiB</span></td></tr>
+</tbody>
+</table>
+<p>Together these runs took <strong>29.4 minutes</strong> in the training loop plus <strong>1.9 minutes</strong> of precomputation. The figures exclude parent training, other experiments, setup, step-zero evaluation, export and offline testing. Estimating energy, emissions or cost from these timings would require separate power, grid and billing records. The <a href="https://extraction.mercuriusdream.com/deep-dive/#compute">language-stage FLOP estimates</a> cover earlier runs. <a href="https://extraction.mercuriusdream.com/#compute">Compute methodology</a> · <a href="https://extraction.mercuriusdream.com/compute.json">Compute record</a></p>
+</section>
+
+<section id="files-and-reproducibility">
+<h2><span class="chapter-number" aria-hidden="true">08 / 09</span>Files and reproducibility</h2>
+<p>Each revision has its own <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/resolve/main/model.safetensors">weights</a>, <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/SHA256SUMS">integrity manifest</a> and <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/NOTICE.md">attribution and modification history</a>. Packaging adds only <code>format=&quot;pt&quot;</code> to the safetensors metadata. The tensor bytes are unchanged. Use the following SHA-256 digests to distinguish the Hub files from the original training artifacts recorded in the evaluation.</p>
+<ul>
+<li><code>main</code> release: <code>60ee746396572ef9f962ef571546e677c6473a6ebf060f1f038efb28b66d0a6c</code></li>
+<li><code>main</code> training artifact: <code>5df9baf66e8261b43f2dcb2d2281261f5bc7c7c8718677cb00a309306494784d</code></li>
+<li><code>base</code> release: <code>f849535a2d3828a81b649a2e554ab939f13dcd2d2b57acc3a700c27703cc7333</code></li>
+<li><code>base</code> training artifact: <code>34f4ffb43efbf817c712a8f8a82198a74d7e03c7eeb7fd883f049c5bc1aaf41c</code></li>
+</ul>
+<p><a href="https://extraction.mercuriusdream.com/corpus.json">Interview counts</a> · <a href="https://extraction.mercuriusdream.com/losses.json">Validation measurements</a> · <a href="https://extraction.mercuriusdream.com/training.json">Training and evaluation aggregates</a> · <a href="https://extraction.mercuriusdream.com/#evaluation">Evaluation notes</a></p>
+</section>
+
+<section id="license-and-citation">
+<h2><span class="chapter-number" aria-hidden="true">09 / 09</span>License and citation</h2>
+<p>I release the weights, model code and documentation in this Hugging Face repository under <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/LICENSE.txt">CC BY 4.0</a>. The parent weights derive from Anthropic’s <em>Your thoughts on AI</em>, public release v1, under the same license. When sharing a derivative, credit the source and this release, link the license and describe your changes. I carried out the model research independently of Anthropic.</p>
+<ul>
+<li>Handa, K., et al. (2026). <a href="https://institute.anthropic.com/your-thoughts-on-ai/analysis/what-half-a-million-people-want-from-ai.pdf">What Half a Million People Want from AI</a>. Anthropic. <a href="https://institute.anthropic.com/your-thoughts-on-ai/download/">Public dataset, v1</a>.</li>
+<li>mercuriusdream. (2026). <a href="https://extraction.mercuriusdream.com/report.pdf">Your Thoughts in AI</a>. Independent technical report, 13 December. <a href="https://extraction.mercuriusdream.com/supplement.pdf">Methods and results</a> · <a href="https://extraction.mercuriusdream.com/references.bib">References and citation metadata</a>.</li>
+</ul>
+</section>
+<h2 id="references">References</h2>
+      <ol class="refs" aria-labelledby="references">
+        <li id="ref-1"><a class="n" href="/#cite-1" aria-label="Back to [1] in the text">[1]</a>
+          <div>Societal Impacts, The Anthropic Institute. (2026). <a href="https://institute.anthropic.com/your-thoughts-on-ai/"><cite>Your thoughts on AI</cite></a>. Study overview, sections 3–4.</div>
+        </li>
+        <li id="ref-2"><a class="n" href="/#cite-2" aria-label="Back to [2] in the text">[2]</a>
+          <div>The Anthropic Institute. (2026). <a href="https://institute.anthropic.com/your-thoughts-on-ai/download/"><cite>Your thoughts on AI: Public interviews</cite></a>. Dataset, version 1, December 10. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</div>
+        </li>
+        <li id="ref-3"><a class="n" href="/#cite-3" aria-label="Back to [3] in the text">[3]</a>
+          <div>mercuriusdream. (2026). <a href="/supplement.pdf"><cite>Your Thoughts in AI: Methods and Results</cite></a>. Technical supplement (PDF). <a href="/training.json">Measurements</a> · <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/main/NOTICE.md">Attribution and modifications</a>.</div>
+        </li>
+        <li id="ref-4"><a class="n" href="/#cite-4" aria-label="Back to [4] in the text">[4]</a>
+          <div>mercuriusdream. (2026). <a href="/losses.json"><cite>Foundation-005: Validation and test losses</cite></a>. Aggregate data, version 1 (JSON).</div>
+        </li>
+        <li id="ref-5"><a class="n" href="/#cite-5" aria-label="Back to [5] in the text">[5]</a>
+          <div>Societal Impacts, The Anthropic Institute. (2026). <a href="https://institute.anthropic.com/your-thoughts-on-ai/about/"><cite>About this study</cite></a>. Methods appendix to Handa et al. [6], pp. 22–24. <a href="https://institute.anthropic.com/your-thoughts-on-ai/analysis/what-half-a-million-people-want-from-ai.pdf#page=22">PDF</a>.</div>
+        </li>
+        <li id="ref-6"><a class="n" href="/#cite-6" aria-label="Back to [6] in the text">[6]</a>
+          <div>Handa, K., et al. (2026). <a href="https://institute.anthropic.com/your-thoughts-on-ai/analysis/"><cite>What Half a Million People Want from AI</cite></a>. Anthropic, December 10. <a href="https://institute.anthropic.com/your-thoughts-on-ai/analysis/what-half-a-million-people-want-from-ai.pdf">PDF</a>.</div>
+        </li>
+        <li id="ref-7"><a class="n" href="/#cite-7" aria-label="Back to [7] in the text">[7]</a>
+          <div>Kimi Team et al. (2026). <a href="https://arxiv.org/abs/2603.15031"><cite>Attention Residuals</cite></a>. arXiv:2603.15031, §3.2. <a href="https://arxiv.org/pdf/2603.15031">PDF</a>.</div>
+        </li>
+        <li id="ref-8"><a class="n" href="/#cite-8" aria-label="Back to [8] in the text">[8]</a>
+          <div>Kimi Team et al. (2025). <a href="https://arxiv.org/abs/2507.20534"><cite>Kimi K2: Open Agentic Intelligence</cite></a>. arXiv:2507.20534, §2.1. <a href="https://arxiv.org/pdf/2507.20534">PDF</a>.</div>
+        </li>
+        <li id="ref-9"><a class="n" href="/#cite-9" aria-label="Back to [9] in the text">[9]</a>
+          <div>Rafailov, R., et al. (2023). <a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/a85b405ed65c6477a4fe8302b5e06ce7-Abstract-Conference.html"><cite>Direct Preference Optimization: Your Language Model is Secretly a Reward Model</cite></a>. Advances in Neural Information Processing Systems, 36. <a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/a85b405ed65c6477a4fe8302b5e06ce7-Paper-Conference.pdf">PDF</a>.</div>
+        </li>
+        <li id="ref-10"><a class="n" href="/#cite-10" aria-label="Back to [10] in the text">[10]</a>
+          <div>mercuriusdream. (2026). <a href="https://huggingface.co/MercuriusDream/reasoning_extraction"><cite>reasoning_extraction: Model weights and evaluation</cite></a>. Hugging Face. <a href="https://huggingface.co/MercuriusDream/reasoning_extraction/blob/a779fd254c76885e374852915760b19157df1f23/evaluation.json">Evaluation snapshot</a>.</div>
+        </li>
+      </ol>
+  <p class="credit"><a href="/">Overview</a> · <a href="/deep-dive/">Deep dive</a> · <a href="/report.pdf">Report</a> · <a href="/supplement.pdf">Supplement</a> · <a href="/references.bib">BibTeX</a></p>
+</div>
+</main>
+<footer class="site-footer">
+      <span class="chip handle">@mercuriusdream</span>
+      <a class="chip icp" href="https://icp.gov.moe/?keyword=20260535" target="_blank" rel="noopener noreferrer"><span lang="zh-CN">萌ICP备20260535号</span></a>
+      <a class="chip egg" href="https://mizukiakiyama.com" target="_blank" rel="noopener noreferrer" aria-label="Smirnova Oyama is cute"><span class="emoji">🍥</span></a>
+    </footer>
+  </div>
+
+  <script type="module" src="/site.js"></script>
+</body>
+</html>

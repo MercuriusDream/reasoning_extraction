@@ -1,0 +1,15 @@
+<h2>Where time and compute went</h2>
+<p>I recorded 101.51 minutes across six stages. The four Foundation-005 stages through <code>base</code> took 70.19 minutes. Language training accounted for 54.20 minutes, or 77% of that time.</p>
+<p>I ran each synthetic stage leading to <code>main</code> on one NVIDIA H200. The two training loops took 29.42 minutes, plus 1.90 minutes to precompute reference summaries. I included periodic evaluation and updates beyond the selected checkpoints. I excluded the initial synthetic evaluations, earlier runs, setup, teacher calls, independent verification and other experiments.</p>
+<p>For the compute estimate, I counted only language training across 002, 003 and 005: 50,855,936 next-token targets excluding replay. The <code>6ND</code> approximation assigns six floating-point operations (FLOPs) per parameter per target. With 97,573,632 parameters, that gives 29.77 quadrillion FLOPs.</p>
+<p>I also counted the main matrix products directly. I omitted 56,064 normalization and routing parameters and included two dense attention products per layer: scoring token pairs and combining their values. I counted two FLOPs per multiply-add and two backward products per forward product. At 256 tokens per window, that gives 613.4 million FLOPs per target, or 31.20 quadrillion overall (4.8% more).</p>
+<table>
+  <caption>Language throughput and estimated FLOP rates</caption>
+  <thead><tr><th scope="col">Run</th><th scope="col">Targets/s</th><th scope="col">TFLOP/s</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">002</th><td>23,121</td><td>14.18</td></tr>
+    <tr><th scope="row">003</th><td>23,755</td><td>14.57</td></tr>
+    <tr><th scope="row">005</th><td>12,254</td><td>7.52</td></tr>
+  </tbody>
+</table>
+<p>I ran 002 and 003 on an AMD Radeon AI PRO R9700. In 005, I switched from a CPU to the Radeon after 325 updates. Across both devices, 39,845,888 targets in 3,251.73 seconds imply 7.52 trillion FLOPs per second. The timers include optimizer updates, evaluation and checkpoint saves, which the matrix estimates exclude.</p>

@@ -2,30 +2,130 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Your Thoughts in AI</title>
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=1200, initial-scale=1">
-  <link rel="stylesheet" href="/styles.css">
+  <title>Your Thoughts in AI</title>
   <style>
-    :root { color-scheme: light; }
-    body { width: 1200px; height: 630px; display: grid; place-content: center; text-align: center; }
-    h1 { font-size: 96px; letter-spacing: -.03em; line-height: 1.18; font-weight: 500; }
-    h1 em { color: var(--accent); font-style: normal; }
-    p { margin-top: 24px; font-size: 32px; color: var(--muted); letter-spacing: -.01em; }
-    .voices { width: 235px; opacity: .42; }
-    .singular { left: 88px; top: 41px; }
-    .plural { right: 88px; bottom: 41px; }
-    .name { position: absolute; left: 90px; bottom: 61px; font: 400 32px 'Zen Kaku Gothic New', sans-serif; }
+    @font-face {
+      font-family: 'Zalando Sans';
+      font-weight: 400 600;
+      src: url('fonts/zalando-sans-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Zen Kaku Gothic New';
+      src: url('fonts/zen-kaku-gothic-new-kirigumo.woff2') format('woff2');
+    }
+    :root {
+      --paper: #f7f7f5;
+      --ink: #191b1e;
+      --secondary: #45484d;
+      --accent: #294cc0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 1em/1 'Zalando Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    * { margin: 0; }
+    body { width: 1200px; height: 630px; position: relative; }
+    body.deep-dive { --accent: #006b62; }
+    body.model-card { --accent: #a63e1e; }
+    header {
+      position: absolute; top: 58px; left: 72px;
+      display: flex; align-items: center; gap: 26px;
+      font-size: 29px; font-weight: 500; letter-spacing: -.03em;
+    }
+    .name { font: 400 34px/1 'Zen Kaku Gothic New', sans-serif; }
+    .home header p { display: none; }
+    em { font-style: normal; color: var(--accent); }
+    h1 {
+      position: absolute; top: 215px; left: 66px;
+      font-size: 116px; font-weight: 500; line-height: 1.02; letter-spacing: -.045em;
+    }
+    .home h1 { top: 155px; left: 72px; font-size: 100px; line-height: 1.05; }
+    s { color: #72757a; text-decoration-thickness: .06em; }
+    .deck {
+      position: absolute; left: 73px; top: 378px;
+      font-size: 36px; line-height: 1.23; letter-spacing: -.02em; color: var(--secondary);
+    }
+    .home .deck { top: 414px; }
+    svg { position: absolute; overflow: visible; color: var(--accent); }
+    .voices { width: 318px; fill: currentColor; text-anchor: middle; font-size: 12px; word-spacing: 1.5px; font-weight: 500; }
+    .singular { left: 760px; top: 65px; }
+    .plural { right: 74px; bottom: 65px; }
+    .plot { top: 99px; right: 66px; width: 474px; fill: var(--secondary); font-size: 22px; }
+    .metric { font-size: 26px; font-weight: 500; fill: var(--ink); letter-spacing: -.02em; }
+    .stack { top: 70px; right: 66px; width: 456px; }
   </style>
 </head>
 <body>
-  <h1>Your Thoughts <em>in</em> AI</h1>
-  <p>Training a small language model on interviews about AI</p>
-  <span class="name" lang="ja">霧雲</span>
+  <header><span class="name" lang="ja">霧雲</span><p>Your Thoughts <em>in</em> AI</p></header>
+
+  <template id="home">
+    <h1 aria-label="Your Thoughts in AI">Your Thoughts<br><s aria-hidden="true">on</s> <em>in</em> AI</h1>
+    <p class="deck">Training a small language model<br>on interviews about AI</p>
+  </template>
+
+  <template id="deep-dive">
+    <h1>Deep dive</h1>
+    <p class="deck">Training curves and tests<br>on held-out replies</p>
+    <svg class="plot" viewBox="0 0 474 432" aria-label="Language modeling validation loss by update">
+      <text x="0" y="24" class="metric">Validation loss</text>
+      <g class="observations"></g>
+      <text x="50" y="419" text-anchor="middle">0</text>
+      <text x="462" y="419" text-anchor="end" class="updates"></text>
+    </svg>
+  </template>
+
+  <template id="model-card">
+    <h1>Model card</h1>
+    <p class="deck">A 12-layer decoder with<br>97,573,632 parameters</p>
+    <svg class="stack" viewBox="0 0 456 490" aria-label="Four blocks of three decoder layers">
+      <defs>
+        <g id="layer" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+          <path d="M12 84v5l216 81 216-81v-5" fill="currentColor"/>
+          <path d="M12 84 228 3 444 84 228 165Z" fill="var(--paper)"/>
+        </g>
+        <g id="block">
+          <use href="#layer" y="36"/>
+          <use href="#layer" y="18"/>
+          <use href="#layer"/>
+          <path stroke="currentColor" stroke-width="1.5" d="M30 77.25l216 81 M48 70.5l216 81 M66 63.75l216 81 M84 57l216 81 M102 50.25l216 81 M120 43.5l216 81 M138 36.75l216 81 M156 30l216 81 M174 23.25l216 81 M192 16.5l216 81 M210 9.75l216 81"/>
+        </g>
+      </defs>
+      <use href="#block" y="282"/>
+      <use href="#block" y="188"/>
+      <use href="#block" y="94"/>
+      <use href="#block"/>
+    </svg>
+  </template>
+
   <script type="module">
-    const source = await (await fetch('/')).text();
-    const article = new DOMParser().parseFromString(source, 'text/html');
-    document.body.append(...article.querySelectorAll('.voices'));
+    const card = new URLSearchParams(location.search).get('card') || 'home';
+    document.body.className = card;
+    document.body.append(document.getElementById(card).content.cloneNode(true));
+    if (card === 'home') {
+      // Use the essay’s opening “I” and closing “we” verbatim.
+      const html = await (await fetch('index.html')).text();
+      const essay = new DOMParser().parseFromString(html, 'text/html');
+      const marks = essay.querySelectorAll('svg.voices');
+      if (marks.length !== 2) throw new Error('Missing quotation marks');
+      document.body.append(...marks);
+    } else if (card === 'deep-dive') {
+      const { charts } = await (await fetch('losses.json')).json();
+      const { points } = charts.find(chart => chart.id === 'pretrain');
+      const updates = points.at(-1)[0];
+      const y = loss => 80 + (2.7 - loss) * 900;
+      const coords = points.map(([step, loss]) => [50 + 412 * step / updates, y(loss)]);
+      document.querySelector('.observations').innerHTML = `
+        ${[2.7, 2.6, 2.5, 2.4].map(tick => `
+          <path stroke="#c4c9c8" stroke-width="1.5" d="M50 ${y(tick)}H462"/>
+          <text x="34" y="${y(tick)}" dy=".35em" text-anchor="end">${tick}</text>`).join('')}
+        <polyline fill="none" stroke="currentColor" stroke-width="4.5" points="${coords.join(' ')}"/>
+        ${coords.map(([x, y], i) => `<circle fill="currentColor" cx="${x}" cy="${y}" r="${i === coords.length - 1 ? 9 : 6}"/>`).join('')}`;
+      document.querySelector('.updates').textContent = `${updates.toLocaleString('en-US')} updates`;
+    }
+    await document.fonts.ready;
+    document.body.dataset.ready = '';
   </script>
 </body>
 </html>

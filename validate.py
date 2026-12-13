@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import shutil
 import struct
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 from scripts.render_figures import render
@@ -17,10 +17,13 @@ ROOT = Path(__file__).resolve().parent
 HOST = 'extraction.mercuriusdream.com'
 ORIGIN = f'https://{HOST}/'
 TITLE = 'Your Thoughts in AI'
+PAGES = {'': 'report.pdf', 'deep-dive/': 'deep-dive.pdf', 'model-card/': 'model-card.pdf'}
+SCRIPTS = ('site.js', 'veil.js')
 PUBLIC = (
-    'CNAME', 'LICENSE', 'index.html', 'favicon.svg', 'huggingface.svg', 'og.png', 'losses.json', 'corpus.json',
-    'robots.txt', 'sitemap.xml', 'llms.txt', 'compute.json', 'training.json', 'styles.css', 'site.js', 'veil.js',
-    'report.pdf', 'supplement.pdf', 'references.bib',
+    'CNAME', 'LICENSE', 'favicon.svg', 'huggingface.svg', 'losses.json', 'corpus.json',
+    'robots.txt', 'sitemap.xml', 'llms.txt', 'compute.json', 'training.json', 'styles.css', *SCRIPTS,
+    *(directory + name for directory in PAGES for name in ('index.html', 'og.png')),
+    *PAGES.values(), 'supplement.pdf', 'references.bib',
     'fonts/zalando-sans-latin.woff2', 'fonts/zen-kaku-gothic-new-kirigumo.woff2',
     'fonts/OFL-ZalandoSans.txt', 'fonts/OFL-ZenKakuGothicNew.txt',
 )
@@ -32,9 +35,11 @@ def require(condition, message):
 
 
 class Page(HTMLParser):
-    def __init__(self):
+    def __init__(self, essay):
         super().__init__()
+        self.essay = essay
         self.ids = set()
+        self.anchors = set()
         self.targets = set()
         self.references = []
         self.canonicals = []
@@ -43,26 +48,39 @@ class Page(HTMLParser):
         self.in_heading = False
         self.heading_label = None
         self.disclosures = 0
+        self.code_depth = 0
         self.text = []
+        self.prose = []
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
         if 'id' in values:
             key = values['id']
-            require(key and key not in self.ids, f'empty or duplicate HTML ID: {key}')
+            require(key and key not in self.anchors, f'empty or duplicate HTML ID: {key}')
             self.ids.add(key)
+            self.anchors.add(key)
+        if tag == 'a' and 'name' in values and values['name'] != values.get('id'):
+            key = values['name']
+            require(key and key not in self.anchors, f'empty or duplicate anchor name: {key}')
+            self.anchors.add(key)
         for attr in ('aria-controls', 'aria-labelledby', 'aria-describedby', 'for'):
             if attr in values:
                 require(values[attr] and values[attr].strip(), f'empty {attr} on <{tag}>')
                 self.targets.update(values[attr].split())
         if tag == 'details':
             self.disclosures += 1
-        if not self.disclosures:
+        if self.essay and not self.disclosures:
             obsolete = {'metric-tabs', 'bar-row', 'pareto-chart', 'score-table', 'task-panel', 'benchmark-card'}
             require(tag != 'table' and not obsolete.intersection(values.get('class', '').split()),
                     'benchmark UI must not appear in the main narrative')
-        require(tag not in ('blockquote', 'q') and 'data-transcript' not in values,
+        require(tag not in ('blockquote', 'q', 'iframe', 'textarea') and
+                not {'data-transcript', 'data-excerpt'}.intersection(values),
                 'only aggregate corpus information belongs on this site')
+        if tag in ('br', 'div', 'li', 'p', 'pre', 'td', 'th'):
+            self.handle_data('\n')
+        if tag in ('pre', 'code', 'script'):
+            self.code_depth += 1
+            self.prose.append(' ')
         if tag == 'h1':
             self.in_heading = True
             self.headings.append('')
@@ -83,78 +101,131 @@ class Page(HTMLParser):
             self.in_heading = False
         if tag == 'details':
             self.disclosures -= 1
+        if tag in ('pre', 'code', 'script'):
+            self.code_depth -= 1
 
     def handle_data(self, data):
         self.text.append(data)
+        if not self.code_depth:
+            self.prose.append(data)
         if self.in_heading:
             self.headings[-1] += data
 
 
-def check_aggregate_text(text, name):
-    # Guard against accidental transcript formatting/quotes without needing any source records.
-    require(not re.search(r'(?im)^\s*(participant|interviewer|respondent)(?:\s+#?\d+)?\s*:', text),
+def check_aggregate_text(text, name, prose=None):
+    # Speaker labels and typographic quotations are suspect even in preformatted text.
+    # Only the straight-quote heuristic would mistake code string literals for prose.
+    require(not re.search(r'\b(?:participant|interviewer|respondent)(?:\s+#?\d+)?\s*:', text, re.I),
             f'possible transcript speaker in {name}')
-    require(not re.search(r'[“"][^”"\n]{80,}[”"]', text), f'review long quotation in {name}')
+    require(not re.search(r'“[^“”]{80,}”', text) and
+            not re.search(r'"[^"\n]{80,}"', text if prose is None else prose),
+            f'review long quotation in {name}')
 
 
-def validate_page(root):
-    markup = (root / 'index.html').read_text(encoding='utf-8')
-    losses = json.loads((root / 'losses.json').read_text(encoding='utf-8'))
-    require(render_section(losses) in markup, 'stale loss charts: run python3 scripts/render_losses.py')
-    require(render(markup, root) == markup, 'stale comparison figures: run python3 scripts/render_figures.py')
-    page = Page()
+def read_aggregate(root, name, **options):
+    # Check nested records, not just the totals used by the figures.
+    raw_fields = {'transcript', 'transcripts', 'excerpt', 'excerpts', 'messages', 'turns', 'text',
+                  'interview_id', 'participant_id', 'participant', 'interviewer', 'respondent',
+                  'question', 'answer', 'reply', 'response', 'prompt'}
+
+    def check_record(record):
+        for key, value in record.items():
+            require(key.lower() not in raw_fields, f'non-aggregate field in {name}: {key}')
+            if isinstance(value, str):
+                check_aggregate_text(value, name)
+        return record
+
+    return json.loads((root / name).read_text(encoding='utf-8'), object_hook=check_record, **options)
+
+
+def validate_page(root, directory):
+    name = directory + 'index.html'
+    canonical = ORIGIN + directory
+    markup = (root / name).read_text(encoding='utf-8')
+    page = Page(essay=not directory)
     page.feed(markup)
     page.close()
-    require(page.headings == [TITLE], 'the sibling morph requires one h1 with the exact English title')
-    require(page.heading_label in (None, TITLE), 'incorrect accessible h1 name')
-    require(page.disclosures == 0, 'unbalanced disclosure tags')
-    require({'main', 'losses', 'reply-test', 'search', 'subset', 'compute', 'evaluation'} <= page.ids,
-            'missing public fragment target')
-    require(page.meta.get('og:title') == TITLE, 'incorrect social title')
-    check_aggregate_text(''.join(page.text), 'index.html')
-    require(page.canonicals == [ORIGIN] and page.meta.get('og:url') == ORIGIN, 'incorrect canonical or og:url')
-    require(page.meta.get('og:image') == ORIGIN + 'og.png?v=2', 'incorrect og:image')
+    require(page.disclosures == page.code_depth == 0, f'unbalanced disclosure or code tags in {name}')
+    require(len(page.headings) == 1 and page.headings[0].strip(), f'expected one nonempty h1 in {name}')
+    if not directory:
+        losses = json.loads((root / 'losses.json').read_text(encoding='utf-8'))
+        require(render_section(losses) in markup, 'stale loss charts: run python3 scripts/render_losses.py')
+        require(render(markup, root) == markup, 'stale comparison figures: run python3 scripts/render_figures.py')
+        require(page.headings == [TITLE], 'the sibling morph requires one h1 with the exact English title')
+        require(page.heading_label in (None, TITLE), 'incorrect accessible h1 name')
+        require({'main', 'losses', 'reply-test', 'search', 'subset', 'compute', 'evaluation'} <= page.ids,
+                'missing public fragment target')
+        require(page.meta.get('og:title') == TITLE, 'incorrect social title')
+    check_aggregate_text(''.join(page.text), name, ''.join(page.prose))
+    require(page.canonicals == [canonical] and page.meta.get('og:url') == canonical,
+            f'incorrect canonical or og:url in {name}')
+    require(page.meta.get('og:image') == canonical + 'og.png?v=3', f'incorrect og:image in {name}')
     for field in ('title', 'description', 'image', 'image:alt'):
         require(page.meta.get('og:' + field) and page.meta.get('twitter:' + field) == page.meta['og:' + field],
-                f'inconsistent social metadata: {field}')
-    require(page.meta.get('citation_pdf_url') == ORIGIN + 'report.pdf', 'incorrect academic metadata')
-    require(all(f'ref-{n}' in page.ids and f'cite-{n}' in page.ids for n in range(1, 11)), 'incomplete references')
-    for pdf in ('report.pdf', 'supplement.pdf'):
+                f'inconsistent social metadata in {name}: {field}')
+    require(page.meta.get('citation_pdf_url') == ORIGIN + PAGES[directory], f'incorrect citation_pdf_url in {name}')
+    image = (root / directory / 'og.png').read_bytes()
+    require(image.startswith(b'\x89PNG\r\n\x1a\n') and len(image) > 24 and
+            struct.unpack('>II', image[16:24]) == (2400, 1260), f'expected a 2400x1260 PNG: {directory}og.png')
+    require([page.meta.get('og:image:' + key) for key in ('width', 'height')] == ['2400', '1260'],
+            f'incorrect og:image dimensions in {name}')
+    require({key for key in page.anchors if re.fullmatch(r'ref-\d+', key)} == {f'ref-{n}' for n in range(1, 11)},
+            f'expected ten numbered references in {name}')
+    require(page.targets <= page.ids, f'missing ARIA or label targets in {name}: {sorted(page.targets - page.ids)}')
+    return page
+
+
+def validate_links(pages):
+    # Resolve links after parsing every document; a fragment belongs to the destination, not the source.
+    for name, page in pages.items():
+        links = set()
+        for tag, field, reference in page.references:
+            require(reference and reference.strip(), f'empty {field} on <{tag}> in {name}')
+            url = urlsplit(urljoin(ORIGIN + name, reference))
+            if url.scheme != 'https' or url.netloc.lower() != HOST:
+                require(tag == 'a' and urlsplit(reference).scheme in ('https', 'mailto'),
+                        f'unexpected external {field} in {name}: {reference}')
+                continue
+            path = unquote(url.path).removeprefix('/')
+            if path in PAGES:
+                path += 'index.html'
+            require(path in PUBLIC, f'unpublished local {field} on <{tag}> in {name}: {reference}')
+            if tag == 'script':
+                require(path in SCRIPTS, f'unexpected script in {name}: {reference}')
+            fragment = unquote(url.fragment)
+            if path in pages and fragment:
+                require(fragment in pages[path].anchors, f'missing fragment target in {name}: {reference}')
+            if tag == 'a' and field == 'href':
+                links.add((path, fragment))
+        require(all(('index.html', f'cite-{n}') in links for n in range(1, 11)),
+                f'missing citation backlinks to the essay in {name}')
+        if name == 'index.html':
+            require(set(pages) - {name} <= {path for path, _ in links}, 'missing links to the companion pages')
+
+
+def validate_assets(root):
+    for pdf in (*PAGES.values(), 'supplement.pdf'):
         raw = (root / pdf).read_bytes()
         require(raw.startswith(b'%PDF-') and raw.rstrip().endswith(b'%%EOF') and b'/StructTreeRoot' in raw,
                 f'expected a complete tagged document: {pdf}')
     bib = (root / 'references.bib').read_text()
-    require(len(set(re.findall(r'^@\w+\{([^,]+),', bib, re.M))) == 11, 'expected report and ten bibliography entries')
-    image = (root / 'og.png').read_bytes()
-    require(image.startswith(b'\x89PNG\r\n\x1a\n') and len(image) > 24, 'invalid og.png')
-    width, height = struct.unpack('>II', image[16:24])
-    require([page.meta.get('og:image:' + key) for key in ('width', 'height')] == [str(width), str(height)],
-            'og:image dimensions do not match og.png')
-    for tag, field, reference in page.references:
-        require(reference, f'empty {field} on <{tag}>')
-        url = urlsplit(reference)
-        if url.scheme or url.netloc:
-            require(tag == 'a' and url.scheme in ('https', 'mailto'), f'unexpected external {field}: {reference}')
-            continue
-        path = unquote(url.path).lstrip('/') or 'index.html'
-        require(path in PUBLIC, f'unpublished local {field} on <{tag}>: {reference}')
-        if path == 'index.html' and url.fragment:
-            page.targets.add(unquote(url.fragment))
-    require(page.targets <= page.ids, f'missing anchor or ARIA targets: {sorted(page.targets - page.ids)}')
+    keys = re.findall(r'^@\w+\{([^,]+),', bib, re.M)
+    require(len(keys) == len(set(keys)) == 13, 'expected 13 distinct bibliography entries')
+    for directory, pdf in PAGES.items():
+        require(ORIGIN + directory in bib and ORIGIN + pdf in bib, f'missing bibliography links for {pdf}')
     css = (root / 'styles.css').read_text(encoding='utf-8')
     require(not re.search(r'@import\b', css, re.I), 'stylesheet imports are not bundled')
     for asset in re.findall(r'''url\(\s*['"]?([^'"\s)]+)''', css, re.I):
         url = urlsplit(asset)
         require(not url.scheme and not url.netloc and url.path.lstrip('/') in PUBLIC,
                 f'unpublished CSS asset: {asset}')
-    for name in ('site.js', 'veil.js'):
+    for name in SCRIPTS:
         source = (root / name).read_text(encoding='utf-8')
         require(not re.search(r'https?://', source.replace('https://mercuriusdream.com/', '')),
                 f'unexpected external dependency in {name}')
         for module in re.findall(r'''\b(?:from\s+|import\s*\(?\s*)['"]([^'"]+)['"]''', source):
-            require(module.startswith(('./', '/')) and module.removeprefix('./').lstrip('/') in PUBLIC,
+            require(module.startswith(('./', '/')) and module.removeprefix('./').lstrip('/') in SCRIPTS,
                     f'unpublished module in {name}: {module}')
-    return page
 
 
 def validate(root):
@@ -168,8 +239,9 @@ def validate(root):
     require('Sitemap: ' + ORIGIN + 'sitemap.xml' in (root / 'robots.txt').read_text().splitlines(),
             'incorrect robots.txt sitemap')
     locations = ET.parse(root / 'sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')
-    require([loc.text for loc in locations] == [ORIGIN], 'incorrect sitemap URL')
-    corpus = json.loads((root / 'corpus.json').read_text(encoding='utf-8'))
+    require(sorted(loc.text or '' for loc in locations) == sorted(ORIGIN + directory for directory in PAGES),
+            'expected exactly the three canonical URLs in sitemap.xml')
+    corpus = read_aggregate(root, 'corpus.json')
     require(corpus['release']['interviews'] == 187098 and corpus['release']['languages'] == 82,
             'incorrect public corpus totals')
     require(corpus['foundation_005_language']['interviews'] == 32768
@@ -196,10 +268,12 @@ def validate(root):
     summary = (root / 'llms.txt').read_text(encoding='utf-8')
     require(ORIGIN in summary and summary.startswith('# ' + TITLE), 'incorrect title or canonical URL in llms.txt')
     check_aggregate_text(summary, 'llms.txt')
-    page = validate_page(root)
-    training = json.loads((root / 'training.json').read_text())
+    pages = {directory + 'index.html': validate_page(root, directory) for directory in PAGES}
+    validate_links(pages)
+    validate_assets(root)
+    training = read_aggregate(root, 'training.json')
     require(training['source_sha256']['docs/model/measurements005.json'] ==
-            json.loads((root / 'losses.json').read_text())['source_sha256'], 'different sources for training and losses')
+            read_aggregate(root, 'losses.json')['source_sha256'], 'different sources for training and losses')
     runs = training['language']['runs']
     require(all(r['targets'] == r['batch'] * r['updates'] * 256 for r in runs.values()), 'incorrect training volume')
     require(sum(r['targets'] for r in runs.values() if r['inherited']) == 50855936, 'incorrect inherited targets')
@@ -217,7 +291,7 @@ def validate(root):
             'inconsistent blind pair counts')
     require(panel['released']['main']['both_correct'] == 162 and panel['control_correct_pairs']['word_overlap'] == 412,
             'blind outcome changed')
-    compute = json.loads((root / 'compute.json').read_text(), parse_float=Decimal)
+    compute = read_aggregate(root, 'compute.json', parse_float=Decimal)
     stages = compute['stages']
     require([s['revision'] for s in stages] == ['tight-kl', 'main'], 'incorrect compute stages')
     for stage in stages:
@@ -225,7 +299,8 @@ def validate(root):
     for metric in ('training_loop_seconds', 'reference_precompute_seconds'):
         require(all(s[metric] > 0 for s in stages) and sum(s[metric] for s in stages) == compute['combined'][metric],
                 f'incorrect compute total: {metric}')
-    print(f'OK: {len(page.ids)} unique IDs, {len(page.references)} references, {len(PUBLIC)} public files, matching charts, exact compute totals')
+    print(f'OK: {len(pages)} pages, {sum(len(page.references) for page in pages.values())} references, '
+          f'{len(PUBLIC)} public files, matching charts, exact compute totals')
 
 
 def main():

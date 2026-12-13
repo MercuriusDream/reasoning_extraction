@@ -4,7 +4,11 @@ body { font: 400 11pt/1.47 'Zalando Sans', sans-serif; print-color-adjust: exact
 .sheet { width: 210mm; height: 296mm; position: relative; padding: 23mm 21mm 22mm; break-after: page; }
 .sheet:last-child { break-after: auto; }
 .running, .folio { position: absolute; left: 21mm; right: 21mm; display: flex; justify-content: space-between; color: var(--muted); font-size: 9pt; }
-.running { top: 11mm; padding-bottom: 2mm; border-bottom: .7pt solid var(--hover); }
+.running { top: 11mm; padding-bottom: 2mm; border-bottom: 1pt solid var(--accent); }
+.running span:last-child, .folio span, .content > h3 { color: var(--accent); }
+.running span:first-child { color: var(--ink); font-weight: 500; }
+.sheet:first-child h1 { color: var(--accent); }
+.sheet:has(h1):first-child .running { border-width: 2pt; }
 .folio { bottom: 10mm; padding-top: 2mm; border-top: .7pt solid var(--hover); }
 a { color: var(--link); text-decoration: none; }
 h1, h2, h3 { font-weight: 500; text-align: left; text-wrap: balance; }
@@ -36,10 +40,39 @@ figure, .comparison { width: 100%; margin: 6mm 0; }
 .curves svg { height: 42mm; font-size: 9pt; margin-block: 6mm 10mm; }
 table { width: 100%; margin: 4mm 0 5mm; border-collapse: collapse; font-size: 10pt; text-align: right; }
 th { font-weight: 500; color: var(--muted); }
+thead th { background: color-mix(in srgb, var(--accent) 6%, white); color: var(--accent); }
+caption { margin-bottom: 2mm; text-align: left; font-weight: 500; color: var(--accent); }
 th, td { padding: 1.1mm 1.2mm; border-bottom: .6pt solid var(--hover); }
 th:first-child, td:first-child { text-align: left; padding-left: 0; }
 th:last-child, td:last-child { padding-right: 0; }
 tbody tr:last-child td { border-bottom-color: var(--muted); }
+.sheet #references { margin: 0 0 5mm; }
 .refs { font-size: 10.5pt; line-height: 1.38; margin: 0; }
 .refs > li { margin: 0; padding: 2.2mm 0; grid-template-columns: 2.6em 1fr; }
 .refs a, .refs div a { color: var(--link); }
+[data-edition='deep-dive'] .companion .content:has(.sources) { font-size: 11.75pt; line-height: 1.52; }
+[data-edition='deep-dive'] .companion table :is(th,td) { padding-block: 1.65mm; }
+.companion .cover h1 { font-size: 50pt; margin: 8mm 0 5mm; letter-spacing: -.05em; }
+.companion .book-title { margin: 5mm 0 7mm; }
+.companion .emblem { width: 25%; }
+.companion .deck { font-size: 16pt; line-height: 1.35; letter-spacing: -.01em; }
+.companion .small-title { font-size: 14pt; margin: 8mm 0 2mm; }
+.companion .content > ol:not(.refs) { list-style: decimal-leading-zero; margin: 2mm 0 6mm 8mm; font-variant-numeric: tabular-nums; }
+.companion .content > ol:not(.refs) li { padding: 1mm 0 1mm 2mm; border-bottom: .5pt solid var(--hover); }
+.companion .content > ol:not(.refs) li::marker { font-size: 9pt; color: var(--muted); }
+.companion .sources { font-size: 9.5pt; color: var(--muted); margin-top: 5mm; }
+.companion .sheet .panel { margin: 7mm 0; font-size: 10pt; }
+.companion .panel ul { margin-block: 4mm; gap: 2mm 4mm; }
+.companion .panel h3 { font-size: 12pt; }
+.companion .panel figcaption { font-size: 10pt; }
+.companion h2.break { margin-top: 8mm; }
+.companion .content > :is(ul,ol):not(.refs) { padding-left: 5mm; }
+.companion .content > ul { margin-block: 3mm; }
+.companion .content > ul li + li { margin-top: 1.2mm; }
+.companion pre { font-size: 9pt; line-height: 1.35; white-space: pre-wrap; overflow-wrap: anywhere; margin: 4mm 0; padding: 4mm; background: #f5f6f7; border-left: 1.5pt solid var(--accent); }
+.companion table { text-align: left; font-variant-numeric: tabular-nums; }
+.companion :is(th,td) { vertical-align: top; }
+.sheet table thead th:first-child { padding-left: 1.2mm; }
+.sheet table thead th:last-child { padding-right: 1.2mm; }
+.companion .curves svg { height: 39mm; }
+.companion .curves figcaption p { font-size: 10.5pt; }

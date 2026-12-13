@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "source_sha256": {
     "docs/model/measurements.json": "332631fa2fd99672369b409f2aa3b39933bd8127704dd65ce1d900b83e5341fb",
     "docs/model/measurements005.json": "20de3993d863de0183ed567e974cbcadbeb8b8817183ff8493633da244833d95",
@@ -457,6 +457,39 @@
         "reworded": 196,
         "both_correct": 264,
         "identical": 294
+      }
+    },
+    "pairs_per_group": 256,
+    "group_successes": {
+      "base": {
+        "direct": 0,
+        "extra": 0,
+        "near": 0
+      },
+      "plain-control": {
+        "direct": 28,
+        "extra": 1,
+        "near": 8
+      },
+      "tight-kl": {
+        "direct": 109,
+        "extra": 13,
+        "near": 52
+      },
+      "main": {
+        "direct": 110,
+        "extra": 12,
+        "near": 40
+      },
+      "unpinned-rep1": {
+        "direct": 139,
+        "extra": 0,
+        "near": 125
+      },
+      "word_overlap": {
+        "direct": 174,
+        "extra": 0,
+        "near": 238
       }
     },
     "main_correct_answers": 717,

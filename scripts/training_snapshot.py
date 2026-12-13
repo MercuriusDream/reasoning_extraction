@@ -59,6 +59,7 @@ def snapshot(archive, evaluation, protocol):
     if excerpts['dpo'] != literal(release['reference']['retention']['comparison']):
         raise ValueError('DPO and base scores disagree')
     panels = {}
+    groups = {}
     for branch, name in BRANCHES.items():
         blind = (release['candidates'][name] if name else release['reference'])['blind']
         plain, varied = blind['by_format']['plain'], blind['reworded']
@@ -66,6 +67,11 @@ def snapshot(archive, evaluation, protocol):
             raise ValueError('Unexpected quotation panel')
         panels[branch] = dict(plain=plain['paired'], reworded=varied['paired'], both_correct=blind['overall']['paired'],
                               identical=blind['overall']['identical'])
+        groups[branch] = {key: row['paired'] for key, row in blind['by_group'].items()}
+        assert all(row['pairs'] == 256 for row in blind['by_group'].values())
+        assert sum(groups[branch].values()) == panels[branch]['both_correct']
+    groups['word_overlap'] = controls['word_overlap']['by_group']
+    assert sum(groups['word_overlap'].values()) == controls['word_overlap']['overall']
     development = {}
     for branch in ('plain-control', 'tight-kl', 'main'):
         name = BRANCHES[branch]
@@ -83,7 +89,7 @@ def snapshot(archive, evaluation, protocol):
                                eligible=row['eligible']))
         development[branch] = dict(selected=summary['best_step'], points=points)
     return {
-        'schema_version': 1, 'source_sha256': sources,
+        'schema_version': 2, 'source_sha256': sources,
         'language': {'targets_per_window': 256, 'shared_test_targets': 4096, 'runs': language,
                      'note': '001 was a separate pilot. The path to base includes 002 language and SFT, 003 language and the first four 005 stages. Counts exclude replay.'},
         'foundation_005': {'stages': timing, 'note': 'Full local stage seconds, including evaluation and updates after selection. Not total project compute.'},
@@ -92,6 +98,7 @@ def snapshot(archive, evaluation, protocol):
         'development': {'plain_pairs': 1024, 'varied_pairs': 1024, 'max_language_kl': .15, 'max_summary_kl': .30,
                         'runs': development, 'note': 'main starts at the selected tight-kl checkpoint, not its last update. KL is relative to base.'},
         'blind': {'plain_pairs': 192, 'reworded_pairs': 576, 'released': panels,
+                  'pairs_per_group': 256, 'group_successes': groups,
                   'main_correct_answers': main['blind']['overall']['exact'],
                   'main_vs_base_paired_rate': main['blind_vs_dpo']['overall']['paired_rate'],
                   'control_correct_pairs': {label: row['overall'] for label, row in controls.items()},

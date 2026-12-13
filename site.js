@@ -1,14 +1,61 @@
 import { arrive, leaveTo, readyAhead, unveilOnReturn } from './veil.js';
 
 const home = document.querySelector('.home-link');
-home.addEventListener('click', event => {
+home?.addEventListener('click', event => {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   leaveTo(home.href);
 });
-unveilOnReturn();
-readyAhead(home.href);
-arrive().then(opening);
+if (home) {
+  unveilOnReturn();
+  readyAhead(home.href);
+  arrive().then(opening);
+}
+
+// The static chart already contains the complete totals. Swap slices in place
+// so the baseline and every checkpoint stay on the same percentage scale.
+for (const panel of document.querySelectorAll('.panel')) {
+  const controls = panel.querySelector('[role="group"]');
+  const buttons = [...controls.children];
+  const rows = [...panel.querySelectorAll('li')];
+  const captions = [panel.querySelector('figcaption').textContent,
+    'Direct cues. Two sentences describe distinct facts. The word-overlap rule solves 174 pairs and main solves 110.',
+    'Similar cues. Two sentences differ in small details. The word-overlap rule solves 238 pairs and main solves 40.',
+    'Three sentences. I also changed the request to require paraphrase or inference. The word-overlap rule solves zero pairs and main solves 12.',
+  ];
+  buttons.forEach((button, index) => button.addEventListener('click', () => {
+    const total = index === 0 ? 768 : 256;
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
+    for (const row of rows) {
+      const n = Number(row.dataset.counts.split(',')[index]);
+      row.querySelector('i').style.width = `${100 * n / total}%`;
+      row.lastElementChild.textContent = `${n} / ${total}`;
+    }
+    panel.querySelector('figcaption').textContent = captions[index];
+  }));
+  controls.hidden = false;
+}
+
+// Carry the selected edition from its link into the new heading. Native links
+// still own navigation, history and focus even when transitions are unsupported.
+function carry(event, destination) {
+  const transition = event.viewTransition;
+  if (!transition) return;
+  // A second navigation can supersede the first before Chrome captures it.
+  // The browser still completes navigation even when it skips the visual effect.
+  transition.ready.catch(() => {});
+  transition.updateCallbackDone.catch(() => {});
+  if (!destination || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const path = new URL(destination).pathname;
+  const item = [...document.querySelectorAll('.editions a')].find(link => link.pathname === path);
+  const node = path === location.pathname ? document.querySelector('h1') : item;
+  if (!node || !item || path === '/' || node.getBoundingClientRect().bottom < 0) return;
+  node.style.viewTransitionName = 'edition-heading';
+  const reset = () => node.style.removeProperty('view-transition-name');
+  transition.finished.then(reset, reset);
+}
+addEventListener('pageswap', event => carry(event, event.activation?.entry?.url));
+addEventListener('pagereveal', event => carry(event, location.href));
 
 // Direct links in the model card should reveal the corresponding note.
 function revealNote() {

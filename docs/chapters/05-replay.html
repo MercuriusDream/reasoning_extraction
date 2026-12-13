@@ -1,0 +1,15 @@
+<h2>From copying to preferences</h2>
+<p>After language modeling, I trained Foundation-005 to copy whole replies, extract passages starting at a cue and select one speaker’s words. Over two midtraining passes, loss on held-out quotations fell from 4.502 to 0.620 nats per token. Summary loss rose from 4.767 to 6.075.</p>
+<p>Two models, <code>deepseek-v4.1-flash</code> and <code>inkling-2-small</code>, selected excerpts of 6 to 18 words and wrote summaries. I used 4,045 excerpts in midtraining after my parser matched them to the original replies. For supervised fine-tuning (SFT), I mixed summaries, quotations and two-line responses combining both.</p>
+<p>In both stages, I weighted mean response loss at 82% and replay loss at 18%. At each update, I calculated replay loss by averaging next-token loss over two 128-target segments from earlier language training.</p>
+<table>
+<caption>MuonClip settings on the AMD Radeon AI PRO R9700</caption>
+<thead><tr><th scope="col">Stage</th><th scope="col">Batch</th><th scope="col">Peak learning rate</th></tr></thead>
+<tbody>
+<tr><th scope="row">Midtraining</th><td>16</td><td>0.000100</td></tr>
+<tr><th scope="row">SFT</th><td>16</td><td>0.000075</td></tr>
+<tr><th scope="row">DPO</th><td>4 pairs</td><td>0.000020</td></tr>
+</tbody>
+</table>
+<p>I kept SFT update 456 of 1,524 because it had the lowest measured validation loss on summaries. That checkpoint preceded the second pass, when I reworded the instructions. On the same test summaries, loss fell to 2.845 nats per token.</p>
+<p>The two teachers judged competing summaries in opposite orders. I used 331 unanimous choices for direct preference optimization (DPO, β = 0.1). In 288 pairs, both favored a teacher’s summary over the student’s. DPO rewarded increases in the odds of the preferred summary over its rival relative to the frozen SFT model. Those odds rose in 22 of 27 test pairs. The model ranked the preferred summary first in only five.</p>

@@ -43,6 +43,33 @@ def languages(corpus):
                 '<a href="/corpus.json">Language counts</a>')
 
 
+def panel(blind):
+    groups = ('direct', 'near', 'extra')
+    names = {'direct': 'Direct', 'near': 'Similar', 'extra': 'Three sentences'}
+    n = blind['pairs_per_group']
+    lines = ['<figure class="panel" aria-labelledby="panel-title">',
+             '  <h3 id="panel-title">Both sentences correct</h3>',
+             '  <div hidden role="group" aria-label="Scenario group">',
+             '    <button type="button" aria-pressed="true">All</button>']
+    for group in groups:
+        lines.append(f'    <button type="button" aria-pressed="false">{names[group]}</button>')
+    lines += ['  </div>', '  <ul aria-live="polite" aria-atomic="true">']
+    for key, values in blind['group_successes'].items():
+        total = sum(values.values())
+        expected = (blind['control_correct_pairs'][key] if key == 'word_overlap'
+                    else blind['released'][key]['both_correct'])
+        if total != expected or any(not 0 <= values[g] <= n for g in groups):
+            raise ValueError(f'Invalid group counts for {key}')
+        counts = ','.join(str(v) for v in [total] + [values[g] for g in groups])
+        label = 'Word overlap' if key == 'word_overlap' else key
+        lines.append(f'    <li data-counts="{counts}"><span>{label}</span>'
+                     f'<span aria-hidden="true"><i style="width:{total/(3*n):.4%}"></i></span>'
+                     f'<span>{total} / {3*n}</span></li>')
+    lines += ['  </ul>', '  <figcaption>Each group contributes 256 pairs. The word-overlap rule wins overall. '
+              'All five checkpoints and the rule solve fewer than 6% of the three-sentence pairs.</figcaption>', '</figure>']
+    return '\n'.join(lines)
+
+
 def training_figures(data):
     runs = data['language']['runs']
     stages = data['foundation_005']['stages']
@@ -53,6 +80,7 @@ def training_figures(data):
     matching = data['matching']
     blind = data['blind']
     return {
+        'panel': panel(blind),
         'exposure': bars('exposure', 'Next-token targets per language run',
                          [(key, row['targets'], f'{row["targets"]:,}') for key, row in runs.items()],
                          max(row['targets'] for row in runs.values()),
@@ -61,7 +89,7 @@ def training_figures(data):
         'holdout': bars('holdout', 'Language test loss · nats per target',
                         [(key, row['test_nats_per_target'], f'{row["test_nats_per_target"]:.3f}') for key, row in runs.items()], 5,
                         'I scored the same 4,096 next-token targets each time. Shorter bars mean better predictions. '
-                        'The data and training schedule both changed, so the comparison can’t isolate the effect of adding more interviews.'),
+                        'Each score reflects changes to both the data and the training schedule.'),
         'stage-time': bars('stage-time', 'Foundation-005 · time by stage',
                            [('Language' if key == 'pretrain' else names[key],
                              row['seconds'], f'{row["seconds"] / 60:.2f} min') for key, row in stages.items()],
@@ -72,7 +100,7 @@ def training_figures(data):
         'matching': bars('matching', 'Correctly matched replies out of 128',
                          [(names[key], count, str(count)) for key, count in matching['correct'].items()], matching['cases'],
                          'By midtraining the model could already pick the right reply in 127 cases. '
-                         'It had the summary in front of it. It didn’t have to write one.'),
+                         'I supplied the summary and asked the model to rank the replies.'),
         'wording': wording(data['literal'], names),
         'development': development(data['development']['runs']),
         'swap': bars('swap', 'Both questions correct · 576 reworded pairs',
