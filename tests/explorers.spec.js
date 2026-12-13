@@ -77,6 +77,7 @@ for (const [width, height] of [[320, 650], [667, 375], [1440, 900]]) {
     await modal.getByRole('button').click();
     await expect(modal).toHaveCount(0);
     await expect(page.locator('#reply-test button')).toHaveCount(0);
+    await page.locator('#testing-notes > summary').click();
     const dev = page.locator('.development input').first();
     await dev.press('Home');
     await expect(dev).toHaveAttribute('aria-valuetext', /plain-control · update 0.*\ntight-kl · update 0/);

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-edition="playground">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>Your Thoughts in AI: Playground</title>
+  <meta name="description" content="Interview Foundation-005 in your browser. Try a follow-up, change the sampling settings or ask again. Your conversation stays on your device.">
+  <meta name="author" content="mercuriusdream">
+  <link rel="canonical" href="https://extraction.mercuriusdream.com/playground/">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="Machine-readable project summary">
+  <meta name="theme-color" content="#f2f4f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151618" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="霧雲">
+  <meta property="og:title" content="Your Thoughts in AI: Playground">
+  <meta property="og:description" content="Interview Foundation-005 in your browser. Try a follow-up, change the sampling settings or ask again. Your conversation stays on your device.">
+  <meta property="og:url" content="https://extraction.mercuriusdream.com/playground/">
+  <meta property="og:image" content="https://extraction.mercuriusdream.com/playground/social-04.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
+  <meta property="og:image:alt" content="Playground. Interview Foundation-005 on your device with WebGPU.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@mercuriusdream">
+  <meta name="twitter:title" content="Your Thoughts in AI: Playground">
+  <meta name="twitter:description" content="Interview Foundation-005 in your browser. Try a follow-up, change the sampling settings or ask again. Your conversation stays on your device.">
+  <meta name="twitter:image" content="https://extraction.mercuriusdream.com/playground/social-04.png">
+  <meta name="twitter:image:alt" content="Playground. Interview Foundation-005 on your device with WebGPU.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/fonts/zalando-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>@view-transition { navigation: auto; }</style>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/playground.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="stage">
+    <header class="top">
+      <a class="chip icon family-link" href="https://mercuriusdream.com/" aria-label="Back to 霧雲"><svg viewBox="0 0 16 16" aria-hidden="true" data-morph="arrow" data-morph-turn="180"><path d="M13 8H3M7 4 3 8l4 4"/></svg></a>
+      <nav class="editions" aria-label="Project pages">
+        <button type="button" class="pages-toggle chip" aria-expanded="false" aria-controls="page-links" hidden>Pages</button>
+        <div id="page-links">
+          <a class="chip" href="/">Overview</a>
+          <a class="chip" href="/playground/" aria-current="page">Playground</a>
+          <a class="chip" href="/paper/">Paper</a>
+          <a class="chip" href="/deep-dive/">Deep dive</a>
+          <a class="chip" href="/system-card/">System card</a>
+        </div>
+      </nav>
+    </header>
+
+<main id="main" tabindex="-1">
+  <div class="workspace-bar">
+    <h1>Playground</h1>
+    <button class="ask-reset" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+      New interview
+    </button>
+    <button class="show-settings" aria-controls="settings" aria-expanded="false" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m6 0h8M3 17h9m6 0h3"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>
+      Settings
+    </button>
+  </div>
+  <div class="interview">
+    <div class="conversation">
+      <div class="transcript" tabindex="0" role="region" aria-label="Interview">
+        <div class="welcome">
+          <h2>What would you ask?</h2>
+          <p>Interview Foundation-005, a small model I trained on English conversations about life with AI.</p>
+          <div class="prompts" role="group" aria-label="Try a question" hidden>
+            <button type="button"><span>Work</span><span>What do you hope AI will change about your work?</span></button>
+            <button type="button"><span>Learning</span><span>When has AI helped you learn something?</span></button>
+            <button type="button"><span>Trust</span><span>What wouldn’t you trust AI to do?</span></button>
+            <button type="button"><span>Creativity</span><span>What do you still want to make by hand?</span></button>
+          </div>
+          <p class="unavailable"><span>Enable JavaScript and WebGPU to run the model in this browser.</span> You can also <a id="weight-file" href="https://huggingface.co/MercuriusDream/foundation005-native-gguf/resolve/7c2ca8fd7efde94b06ef23700486aabc4345eb47/foundation005-base-q4_0.gguf?download=true" rel="noreferrer">save the weights (56 MB)</a>.</p>
+        </div>
+        <div class="turns"></div>
+      </div>
+      <div class="dock">
+        <progress max="100" aria-label="Model download" hidden></progress>
+        <div class="ask-status" role="status"></div>
+        <form autocomplete="off" hidden>
+          <textarea id="question" aria-label="Your question" rows="2" maxlength="480" required spellcheck="false" autocorrect="off" autocomplete="off" aria-describedby="local-note" dir="auto" placeholder="Ask a question in English…"></textarea>
+          <div class="ask-actions">
+            <span class="model-name">Foundation-005 <span>base</span></span>
+            <button class="ask-submit" type="submit">Download &amp; ask · 56 MB</button>
+            <button class="ask-stop" type="button" hidden>Stop</button>
+          </div>
+        </form>
+        <p id="local-note">Questions stay on this device. Generated replies can be invented and don’t represent participants.</p>
+      </div>
+    </div>
+    <dialog id="settings" aria-labelledby="settings-title">
+      <div class="settings-bar">
+        <h2 id="settings-title">Model settings</h2>
+        <button class="close-settings" type="button" aria-label="Close settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="model-spec">
+        <strong>Foundation-005 · base</strong>
+        <p>97.6M parameters · Q4_0</p>
+        <p class="engine">WebGPU · Not loaded</p>
+      </div>
+      <div class="settings-title"><h3>Generation</h3><button class="defaults" type="button">Reset</button></div>
+      <div class="parameter">
+        <label for="temperature">Temperature</label><output for="temperature">0.7</output>
+        <input type="range" id="temperature" min="0" max="1.5" step="0.1" value="0.7" aria-describedby="temperature-hint">
+        <small id="temperature-hint">At zero, pick the most likely token.</small>
+      </div>
+      <div class="parameter">
+        <label for="top-k">Top K</label><output for="top-k">24</output>
+        <input type="range" id="top-k" min="1" max="64" value="24" aria-describedby="top-k-hint">
+        <small id="top-k-hint">Sample from this many likely tokens.</small>
+      </div>
+      <div class="parameter">
+        <label for="limit">Max reply tokens</label><output for="limit">64</output>
+        <input type="range" id="limit" min="1" max="64" value="64" aria-describedby="limit-hint">
+        <small id="limit-hint">192 input tokens, including history.</small>
+      </div>
+      <h3>Local weights</h3>
+      <p class="load-hint">Load from Hugging Face on first use or open a saved copy.</p>
+      <button type="button" class="ask-file">Open saved weights</button>
+      <input type="file" accept=".gguf" hidden>
+      <button type="button" class="ask-unload" hidden>Clear &amp; unload</button>
+      <div class="settings-links"><a class="save-weights" rel="noreferrer" aria-label="Save weights (56 MB)">Save 56 MB</a><a href="/system-card/#risk">Privacy and limits</a></div>
+    </dialog>
+  </div>
+</main>
+  </div>
+  <script type="module" src="/site.js"></script>
+</body>
+</html>

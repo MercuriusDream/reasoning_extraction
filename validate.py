@@ -18,11 +18,13 @@ HOST = 'extraction.mercuriusdream.com'
 ORIGIN = f'https://{HOST}/'
 TITLE = 'Your Thoughts in AI'
 PAGES = {'': 'report.pdf', 'deep-dive/': 'deep-dive.pdf', 'model-card/': 'model-card.pdf', 'system-card/': 'system-card.pdf', 'paper/': 'paper.pdf'}
-SCRIPTS = ('site.js', 'veil.js')
+ROUTES = (*PAGES, 'playground/')
+SCRIPTS = ('site.js', 'veil.js', 'interview.js', 'interview-model.js', 'interview-gpu.js')
 PUBLIC = (
     'paper.md', 'comparisons.json', 'precision.json', 'CNAME', 'LICENSE', 'favicon.svg', 'huggingface.svg', 'losses.json', 'corpus.json',
     'robots.txt', 'sitemap.xml', 'llms.txt', 'compute.json', 'training.json', 'styles.css', *SCRIPTS,
-    *(directory + name for directory in PAGES for name in ('index.html', 'og.png', 'social-04.png')),
+    'playground.css',
+    *(directory + name for directory in ROUTES for name in ('index.html', 'og.png', 'social-04.png')),
     *PAGES.values(), 'supplement.pdf', 'references.bib', 'foundation.md', 'foundation.pdf', 'stages.json', 'system-card.md',
     'fonts/zalando-sans-latin.woff2', 'fonts/zen-kaku-gothic-new-kirigumo.woff2',
     'fonts/OFL-ZalandoSans.txt', 'fonts/OFL-ZenKakuGothicNew.txt',
@@ -35,9 +37,10 @@ def require(condition, message):
 
 
 class Page(HTMLParser):
-    def __init__(self, essay):
+    def __init__(self, directory):
         super().__init__()
-        self.essay = essay
+        self.essay = not directory
+        self.playground = directory == 'playground/'
         self.ids = set()
         self.anchors = set()
         self.targets = set()
@@ -73,7 +76,10 @@ class Page(HTMLParser):
             obsolete = {'metric-tabs', 'bar-row', 'pareto-chart', 'score-table', 'task-panel', 'benchmark-card'}
             require(tag != 'table' and not obsolete.intersection(values.get('class', '').split()),
                     'benchmark UI must not appear in the main narrative')
-        require(tag not in ('blockquote', 'q', 'iframe', 'textarea') and
+        if tag == 'textarea':
+            require(self.playground and values.get('id') == 'question' and 'name' not in values,
+                    'only the local interview question may be editable')
+        require(tag not in ('blockquote', 'q', 'iframe') and
                 not {'data-transcript', 'data-excerpt'}.intersection(values),
                 'only aggregate corpus information belongs on this site')
         if tag in ('br', 'div', 'li', 'p', 'pre', 'td', 'th'):
@@ -142,7 +148,7 @@ def validate_page(root, directory):
     name = directory + 'index.html'
     canonical = ORIGIN + directory
     markup = (root / name).read_text(encoding='utf-8')
-    page = Page(essay=not directory)
+    page = Page(directory)
     page.feed(markup)
     page.close()
     require(page.disclosures == page.code_depth == 0, f'unbalanced disclosure or code tags in {name}')
@@ -163,14 +169,19 @@ def validate_page(root, directory):
     for field in ('title', 'description', 'image', 'image:alt'):
         require(page.meta.get('og:' + field) and page.meta.get('twitter:' + field) == page.meta['og:' + field],
                 f'inconsistent social metadata in {name}: {field}')
-    require(page.meta.get('citation_pdf_url') == ORIGIN + PAGES[directory], f'incorrect citation_pdf_url in {name}')
+    if page.playground:
+        require({'question', 'settings', 'weight-file'} <= page.ids and 'citation_pdf_url' not in page.meta,
+                'missing playground controls or unexpected academic metadata')
+    else:
+        require(page.meta.get('citation_pdf_url') == ORIGIN + PAGES[directory], f'incorrect citation_pdf_url in {name}')
     image = (root / directory / 'social-04.png').read_bytes()
     require(image == (root / directory / 'og.png').read_bytes(), f'stale OG fallback in {name}')
     require(image.startswith(b'\x89PNG\r\n\x1a\n') and len(image) > 24 and
             struct.unpack('>II', image[16:24]) == (2400, 1260), f'expected a 2400x1260 PNG: {directory}og.png')
     require([page.meta.get('og:image:' + key) for key in ('width', 'height')] == ['2400', '1260'],
             f'incorrect og:image dimensions in {name}')
-    require({key for key in page.anchors if re.fullmatch(r'ref-\d+', key)} == {f'ref-{n}' for n in range(1, 17 if directory == 'paper/' else 11)},
+    count = 0 if page.playground else (16 if directory == 'paper/' else 10)
+    require({key for key in page.anchors if re.fullmatch(r'ref-\d+', key)} == {f'ref-{n}' for n in range(1, count + 1)},
             f'check numbered references in {name}')
     require(page.targets <= page.ids, f'missing ARIA or label targets in {name}: {sorted(page.targets - page.ids)}')
     return page
@@ -188,7 +199,7 @@ def validate_links(pages):
                         f'unexpected external {field} in {name}: {reference}')
                 continue
             path = unquote(url.path).removeprefix('/')
-            if path in PAGES:
+            if path in ROUTES:
                 path += 'index.html'
             require(path in PUBLIC, f'unpublished local {field} on <{tag}> in {name}: {reference}')
             if tag == 'script':
@@ -198,7 +209,7 @@ def validate_links(pages):
                 require(fragment in pages[path].anchors, f'missing fragment target in {name}: {reference}')
             if tag == 'a' and field == 'href':
                 links.add((path, fragment))
-        require(all(('index.html', f'cite-{n}') in links for n in range(1, 11)),
+        require(page.playground or all(('index.html', f'cite-{n}') in links for n in range(1, 11)),
                 f'missing citation backlinks to the essay in {name}')
         if name == 'index.html':
             require(set(pages) - {name} <= {path for path, _ in links}, 'missing links to the companion pages')
@@ -214,7 +225,7 @@ def validate_assets(root):
     require(len(keys) == len(set(keys)) == 23, 'expected 23 distinct bibliography entries')
     for directory, pdf in PAGES.items():
         require(ORIGIN + directory in bib and ORIGIN + pdf in bib, f'missing bibliography links for {pdf}')
-    css = (root / 'styles.css').read_text(encoding='utf-8')
+    css = '\n'.join((root / name).read_text(encoding='utf-8') for name in PUBLIC if name.endswith('.css'))
     require(not re.search(r'@import\b', css, re.I), 'stylesheet imports are not bundled')
     for asset in re.findall(r'''url\(\s*['"]?([^'"\s)]+)''', css, re.I):
         url = urlsplit(asset)
@@ -240,7 +251,7 @@ def validate(root):
     require('Sitemap: ' + ORIGIN + 'sitemap.xml' in (root / 'robots.txt').read_text().splitlines(),
             'incorrect robots.txt sitemap')
     locations = ET.parse(root / 'sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')
-    require(sorted(loc.text or '' for loc in locations) == sorted(ORIGIN + directory for directory in PAGES),
+    require(sorted(loc.text or '' for loc in locations) == sorted(ORIGIN + directory for directory in ROUTES),
             'expected the canonical URLs in sitemap.xml')
     manuscript = (root / 'paper.md').read_text()
     check_aggregate_text(manuscript, 'paper.md')
@@ -249,6 +260,15 @@ def validate(root):
     require([m['overall']['paired'] for m in models] == [0,37,174,162,264], 'changed paired counts')
     measurements = read_aggregate(root, 'precision.json')['variants']
     require(len(measurements) == 30 and len({v['sha256'] for v in measurements}) == 30, 'expected 30 weight identities')
+    interview = next(v for v in measurements if v['branch'] == 'base' and v['format'] == 'q4_0')
+    loader = (root / 'interview-model.js').read_text(encoding='utf-8')
+    require(f"const digest = '{interview['sha256']}'" in loader and
+            f"const bytes = {interview['bytes']};" in loader, 'browser weights disagree with precision study')
+    weight_url = ('https://huggingface.co/MercuriusDream/foundation005-native-gguf/resolve/'
+                  '7c2ca8fd7efde94b06ef23700486aabc4345eb47/' + interview['file'] + '?download=true')
+    require(all(f'id="weight-file" href="{weight_url}"' in (root / path).read_text(encoding='utf-8')
+                for path in ('index.html', 'playground/index.html')),
+            'browser interview needs the pinned base Q4_0 download')
     for m in models:
         scores = [v for v in measurements if v['branch'] == m['id']]
         require([v['format'] for v in scores] == ['f32','f16','q8_0','fp8','q6_k','q4_0'], 'incomplete precision grid')
@@ -300,7 +320,7 @@ def validate(root):
     summary = (root / 'llms.txt').read_text(encoding='utf-8')
     require(ORIGIN in summary and summary.startswith('# ' + TITLE), 'incorrect title or canonical URL in llms.txt')
     check_aggregate_text(summary, 'llms.txt')
-    pages = {directory + 'index.html': validate_page(root, directory) for directory in PAGES}
+    pages = {directory + 'index.html': validate_page(root, directory) for directory in ROUTES}
     validate_links(pages)
     validate_assets(root)
     training = read_aggregate(root, 'training.json')

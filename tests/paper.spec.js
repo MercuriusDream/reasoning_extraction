@@ -28,7 +28,7 @@ for (const width of [320,390,768,1440]) {
 test('the overview and paper partition the same pairs and expose keyboard inspection', async ({page,request})=>{
   const {models,controls}=await (await request.get('/comparisons.json')).json();
   for (const [path,plot] of [['/','#at-a-glance'],['/paper/','#glance']]) {
-    await page.goto(path);
+    await page.goto(path+plot);
     const chart=page.locator(plot);
     for (const {id,overall:{paired,exact}} of [...models,{id:'word_overlap',...controls.word_overlap}]) {
       const row=chart.locator(`[data-series="${id}"]`);

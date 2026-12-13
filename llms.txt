@@ -2,6 +2,10 @@
 
 > [Your Thoughts in AI](https://extraction.mercuriusdream.com/) is independent research by mercuriusdream. I trained a 97,573,632-parameter English language model on selected interviews from the Anthropic Institute’s public Your thoughts on AI corpus.
 
+## People in the weights
+
+- [Foundation-005 playground](https://extraction.mercuriusdream.com/playground/): A specialized interview model, not a general assistant. The page runs base Q4_0 locally with WebGPU. On request it downloads 56,238,400 bytes from Hugging Face or opens a saved file and verifies its SHA-256. Questions and replies stay in the tab. Generated first-person replies may be invented, repetitive or memorized. Never attribute them to participants or treat them as survey results. The quotation experiments below test a different task.
+
 ## Publications
 
 - [When copying is not answering](https://extraction.mercuriusdream.com/paper/) · [PDF](https://extraction.mercuriusdream.com/paper.pdf) · [Markdown](https://extraction.mercuriusdream.com/paper.md). Independent working paper with 12 figures. [Paired comparisons](https://extraction.mercuriusdream.com/comparisons.json) describe the original blind test. [Precision results](https://extraction.mercuriusdream.com/precision.json) cover 24 new open fictional passages, not the blind test.
@@ -10,7 +14,7 @@
 - [Foundation](https://extraction.mercuriusdream.com/deep-dive/#foundation) · [Book (PDF)](https://extraction.mercuriusdream.com/foundation.pdf) · [Markdown](https://extraction.mercuriusdream.com/foundation.md). Fifteen articles follow the dataset, symbolic extraction, search, training, failed experiments and replication.
 - [System card](https://extraction.mercuriusdream.com/system-card/) · [PDF](https://extraction.mercuriusdream.com/system-card.pdf) · [Markdown](https://extraction.mercuriusdream.com/system-card.md). Profiles of 001–005, data, deployment and risks. Five historical runs and five released 005 checkpoints are distinct sets.
 - [Measurements dataset](https://huggingface.co/datasets/MercuriusDream/foundation-measurements) · [Stage histories](https://extraction.mercuriusdream.com/stages.json). 238 validation points across 21 stages. No interview records or earlier weights. The two marginal tables cover the 82 language codes and 154 country codes separately.
-- [CPU runner](https://huggingface.co/MercuriusDream/reasoning_extraction#run-locally) · [Native weights](https://huggingface.co/MercuriusDream/foundation005-native-gguf). Five 005 checkpoints × FP32, FP16, Q8_0, Q6_K and Q4_0 GGUF, plus scaled FP8 SafeTensors. All use the same Python decoder restored to FP32. The custom GGUF is incompatible with stock llama.cpp. The optional LM Studio MCP tool runs the decoder separately.
+- [CPU runner](https://huggingface.co/MercuriusDream/reasoning_extraction#run-locally) · [Native weights](https://huggingface.co/MercuriusDream/foundation005-native-gguf). Five 005 checkpoints × FP32, FP16, Q8_0, Q6_K and Q4_0 GGUF, plus scaled FP8 SafeTensors. The Python runner restores all formats to FP32. The browser instead reads the packed base Q4_0 matrices directly. The custom GGUF is incompatible with stock llama.cpp. The optional LM Studio MCP tool runs the decoder separately.
 - [Model card](https://extraction.mercuriusdream.com/model-card/) · [PDF](https://extraction.mercuriusdream.com/model-card.pdf). Architecture, instructions, CPU example, conditions of use, training and evaluation for all five revisions. The 12-layer decoder has a 256-token context and a vocabulary of 16,384 tokens. The generation example reserves 64 tokens for the response.
 
 - mercuriusdream (2026). [Your Thoughts in AI](https://extraction.mercuriusdream.com/report.pdf). Independent technical report, December 13. [Methods and results](https://extraction.mercuriusdream.com/supplement.pdf) · [BibTeX](https://extraction.mercuriusdream.com/references.bib).
@@ -18,11 +22,15 @@
 
 ## The interviews
 
-- [Study overview](https://institute.anthropic.com/your-thoughts-on-ai/): People discussed how they used AI, what they wanted it to change and what they hoped to protect. Anthropic describes hopes for help with routine work alongside concerns about losing jobs, as well as a wish to protect friendships and the arts.
+- [Study overview](https://institute.anthropic.com/your-thoughts-on-ai/): Anthropic interviewed 490,074 people who use Claude. Anthropic Interviewer asked nine main questions and tailored follow-ups in conversations lasting about 15 minutes. Work appeared both among the things people wanted AI to change and the things they wanted to protect.
 - [Study methods](https://institute.anthropic.com/your-thoughts-on-ai/about/): People on Claude chose whether to speak with Anthropic Interviewer and whether to share their interviews. This yields a self-selected sample. Anthropic used Claude and human review to organize answers by topic.
 - [Published analysis](https://institute.anthropic.com/your-thoughts-on-ai/analysis/): Anthropic’s findings cover both public and private interviews.
 - [Anthropic Institute, Your thoughts on AI, public release v1](https://institute.anthropic.com/your-thoughts-on-ai/download/): 187,098 interviews. I counted 82 languages by code and 154 named countries in the public records. Interview counts by language code: en 93,372; es 23,744; pt 12,765; ja 11,787; fr 11,561; de 7,024; ko 6,308; it 5,276; ru 3,345; zh 2,426.
 - [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/): Corpus license.
+
+## Why “reasoning extraction”?
+
+In [Machines of Loving Export Controls](https://mercuriusdream.com/loving-controls/) I argued against using export controls to restrict who can learn from model outputs. [Anthropic’s post on distillation](https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks) discusses attempts to reconstruct Claude’s reasoning. My [experiment](https://extraction.mercuriusdream.com/#extraction) looks at the other side of the conversation: what a model learns from the reasons people gave Claude in public interviews.
 
 ## Search and training
 

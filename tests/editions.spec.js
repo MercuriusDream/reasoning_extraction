@@ -63,6 +63,7 @@ test('moving between editions preserves native navigation and history', async ({
   page.on('pageerror', e => errors.push(e.message));
   await page.goto('/');
   for (const slug of ['deep-dive', 'system-card']) {
+    await page.locator('.pages-toggle').click();
     await page.locator(`.editions a[href="/${slug}/"]`).click();
     await expect(page.locator('.editions [aria-current]')).toHaveAttribute('href', `/${slug}/`);
     await expect(page.locator('.book h1')).toBeVisible();

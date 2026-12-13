@@ -1,5 +1,5 @@
 // Run with Bun. Both long reads are static, including all tables, charts and references.
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { archive, notebook } from './foundation.mjs';
 import { title as paperTitle, subtitle, overview, manuscript, abstract, paperRefs } from './paper.mjs';
 const root = new URL('../', import.meta.url);
@@ -136,7 +136,7 @@ function systemCard() {
   return sections;
 }
 
-function build(slug, title, description, alt, sections) {
+function build(slug, title, description, alt, sections = []) {
   const canonical = site + slug + '/';
   const paper = slug === 'paper';
   const name = paper ? paperTitle + ': ' + subtitle : 'Your Thoughts in AI: ' + title;
@@ -150,6 +150,19 @@ function build(slug, title, description, alt, sections) {
   const header = between('<body>', '    <main').replace('home-link', 'family-link')
     .replace(' aria-current="page"', '').replace(`href="/${slug}/"`, `href="/${slug}/" aria-current="page"`)
     .replace('href="/system-card/"', slug === 'model-card' ? 'href="/system-card/" aria-current="location"' : 'href="/system-card/"');
+  if (slug === 'playground') {
+    const meta = head.replace(/^  <meta name="citation_.*\n/gm, '').replace('content="article"', 'content="website"')
+      .replace('width=device-width, initial-scale=1', 'width=device-width, initial-scale=1, interactive-widget=resizes-content');
+    const html = `${meta}  <link rel="stylesheet" href="/playground.css">\n</head>\n${header}${read('docs/playground.html')}  </div>\n  <script type="module" src="/site.js"></script>\n</body>\n</html>\n`;
+    const path = 'playground/index.html';
+    if (process.argv.includes('--check')) {
+      if (read(path) !== html) throw Error('Stale page: ' + path);
+    } else {
+      mkdirSync(new URL('playground/', root), {recursive:true});
+      writeFileSync(new URL(path, root), html);
+    }
+    return;
+  }
   const system = slug === 'system-card';
   const index = sections.map(s => `<li><a href="#${s.id}">${s.title}</a></li>`).join('\n');
   const content = sections.map(({id, title, body}, i) => `${system && i === 2 ? '<div class="switcher profiles" role="group" aria-label="Foundation profiles" data-options="001|002|003|004|005">' : ''}<section id="${id}">
@@ -194,6 +207,8 @@ ${footer}`;
   } else writeFileSync(new URL(path, root), html);
   console.log(`${path}: ${sections.length} sections`);
 }
+build('playground', 'Playground', 'Interview Foundation-005 in your browser. Try a follow-up, change the sampling settings or ask again. Your conversation stays on your device.',
+  'Playground. Interview Foundation-005 on your device with WebGPU.');
 build('paper', 'Paper', 'A model copied valid spans on both questions in 524 pairs, yet chose both requested sentences on just 162. Compare five checkpoints, three controls and six storage formats.',
   'When copying is not answering. Out of 768 pairs, the model got both right on 162, one on 393 and neither on 213.', manuscript());
 build('deep-dive', 'Deep dive',

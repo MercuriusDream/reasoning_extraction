@@ -9,23 +9,24 @@ async function expectHeader(page) {
   await expect(heading).toHaveAccessibleName(title);
   await expect(heading).toHaveText(title); // Decorative wordplay must not leak into copied text.
   await expect(heading.locator('em')).toHaveCSS('font-style', 'normal');
-  await expect(page.locator('header a')).toHaveCount(5);
+  await expect(page.locator('header a')).toHaveCount(6);
   await expect(page.locator('.editions [aria-current="page"]')).toHaveText('Overview');
-  await expect(page.locator('.home-link')).toHaveText('霧雲');
+  await expect(page.locator('.home-link svg')).toHaveAttribute('aria-hidden', 'true');
   await expect(page.locator('.voices[aria-hidden="true"]')).toHaveCount(2);
   await expect(page.locator('body')).toHaveCSS('background-image', 'none');
   await expect(page.locator('.home-link')).toHaveAccessibleName('Back to 霧雲');
   await expect(page.locator('.opening')).toHaveCount(0);
   const nav = page.locator('.headline + nav.release-actions');
-  await expect(nav.getByRole('link')).toHaveText(['Weights', 'Source data']);
+  await expect(nav.getByRole('link')).toHaveText(['Playground', 'Weights']);
   await expect(nav.locator('svg')).toHaveCount(0);
   await expect(nav.locator('a[target="_blank"]:not([rel~="noopener"])')).toHaveCount(0);
   const model = nav.getByRole('link', { name: 'Weights', exact: true });
-  await expect(model).toHaveAttribute('href', weights);
+  await expect(model).toHaveAttribute('href', 'https://huggingface.co/MercuriusDream/foundation005-native-gguf');
   await expect(model.locator('img')).toHaveAttribute('alt', '');
   expect(await model.locator('img').evaluate(el => el.naturalWidth)).toBeGreaterThan(0);
   await expect(model.locator('img')).toHaveCSS('opacity', '0.85');
-  await expect(nav.getByRole('link', { name: 'Source data', exact: true })).toHaveAttribute('href', source);
+  await expect(nav.locator('.ask-link')).toHaveAttribute('href', '/playground/');
+  await expect(page.locator('.about-ask a').first()).toHaveAttribute('href', source);
   await expect(page.locator('.home-link')).toHaveAttribute('href', 'https://mercuriusdream.com/');
 }
 
@@ -44,7 +45,8 @@ test('accessible heading, metadata and project links describe the corpus project
 test('filled buttons keep their size and the Hugging Face mark is visible before interaction', async ({ page }) => {
   await page.goto('/');
   const model = page.locator('.weights-link');
-  const data = page.getByRole('link', { name: 'Source data', exact: true });
+  const data = page.locator('.ask-link');
+  await expect(page.locator('.release-actions')).toHaveCSS('opacity', '1', { timeout: 6500 });
   const before = await data.boundingBox();
   const weightBox = await model.boundingBox();
   expect([before.width, before.height]).toEqual([weightBox.width, weightBox.height]);
@@ -70,6 +72,7 @@ test('the page presents aggregate facts without loading interviews or a benchmar
   await page.evaluate(() => document.fonts.ready);
   const main = page.getByRole('main');
   await expect(main.locator('blockquote, q, [data-transcript], [data-excerpt], iframe, textarea')).toHaveCount(0);
+  await expect(main.locator('#at-a-glance')).not.toBeVisible();
   await expect(main.locator('.score-table, .chart, .pareto-chart, .task-panel, .metric-tabs, .benchmark-card, [role="tablist"]')).toHaveCount(0);
   await expect(main.getByRole('table')).toHaveCount(0);
   const visible = await main.innerText();
@@ -86,6 +89,17 @@ test('the page presents aggregate facts without loading interviews or a benchmar
     expect(new URL(url).origin).toBe(new URL(baseURL).origin);
     expect(new URL(url).pathname).toMatch(/^\/(?:styles\.css|(?:site|veil)\.js|fonts\/[\w-]+\.woff2|(?:favicon|huggingface)\.svg)?$/);
   }
+});
+
+test('the study, public release and independent essay have distinct links and context', async ({ page }) => {
+  await page.goto('/#interviews');
+  const study = page.locator('#interviews');
+  await expect(study).toContainText('490,074');
+  await expect(study.getByRole('link', { name: 'Your thoughts on AI' })).toHaveAttribute('href', 'https://institute.anthropic.com/your-thoughts-on-ai/');
+  await expect(study.getByRole('link', { name: '187,098 interviews' })).toHaveAttribute('href', source);
+  const context = page.locator('#extraction');
+  await expect(context.getByRole('link', { name: 'Machines of Loving Export Controls' })).toHaveAttribute('href', 'https://mercuriusdream.com/loving-controls/');
+  await expect(context.getByRole('link', { name: /distillation attacks/ })).toHaveAttribute('href', 'https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks');
 });
 
 test('the scale and reply figures state only the recorded aggregate values', async ({ page, request }) => {
@@ -110,6 +124,7 @@ test('the scale and reply figures state only the recorded aggregate values', asy
   await expect(page.locator('#reply-test text')).toHaveText(losses.map(([, value]) => value.toFixed(3)));
   await expect(page.locator('#reply-test')).toContainText('143,773');
   await expect(page.locator('#reply-test')).toContainText('256 held-out English interviews');
+  await page.locator('#training-notes > summary').click();
   const source = page.locator('#reply-test details');
   await expect(source).toHaveJSProperty('open', false);
   await source.locator('summary').press('Enter');
@@ -136,6 +151,8 @@ test('incoming links to compute and evaluation open only the requested secondary
 for (const width of [320, 390, 512, 513, 768, 1025, 1440, 1920]) {
   test(`heading, navigation and expanded reading column fit ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
+    // Measure the final layout independently of each figure’s scroll timeline.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
     await expectHeader(page);
@@ -225,10 +242,13 @@ test.describe('without JavaScript', () => {
 
   test('secondary material is keyboard-readable using native disclosures', async ({ page }) => {
     await page.goto('/');
+    for (const id of ['training-notes', 'testing-notes']) await page.locator(`#${id} > summary`).press('Space');
     const summaries = page.locator('main details > summary');
     expect(await summaries.count()).toBeGreaterThan(0);
     for (const summary of await summaries.all()) {
       const details = summary.locator('..');
+      const parent = details.locator('xpath=ancestor::details/summary');
+      if (await parent.count()) await parent.press('Enter');
       await expect(details).toHaveJSProperty('open', false);
       await summary.press('Enter');
       await expect(details).toHaveJSProperty('open', true);

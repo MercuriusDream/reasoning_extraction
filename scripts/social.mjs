@@ -15,7 +15,7 @@ try {
     const { pathname } = new URL(route.request().url());
     return assets.has(pathname) ? route.fulfill({ path: root + pathname.slice(1) }) : route.abort();
   });
-  for (const card of ['home', 'deep-dive', 'system-card', 'model-card', 'paper']) {
+  for (const card of ['home', 'deep-dive', 'system-card', 'model-card', 'paper', 'playground']) {
     await page.goto(`http://localhost/og.html?card=${card}`);
     await page.locator('body[data-ready]').waitFor();
     const fontsLoaded = await page.evaluate(() => [...document.fonts].every(face => face.status === 'loaded'));

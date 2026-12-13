@@ -37,6 +37,7 @@ test('skip link is the first keyboard stop and bypasses the header', async ({ pa
 });
 
 test('forced colors retain readable heading and visible link focus', async ({ page }) => {
+  await page.setViewportSize({width:1240,height:800});
   await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(title);
@@ -46,11 +47,77 @@ test('forced colors retain readable heading and visible link focus', async ({ pa
   await page.keyboard.press('Tab');
   await expect(page.locator('.home-link')).toBeFocused();
   await expect(page.locator('.home-link')).not.toHaveCSS('outline-style', 'none');
-  for (const name of ['Overview', 'Paper', 'Deep dive', 'System card', 'Weights', 'Source data', '440 of 768 pairs', 'Research report (PDF)', 'Methods and results (PDF)', 'BibTeX', 'Main', 'Compare the rules', 'When copying is not answering', 'Paper (PDF)', 'Compare weight formats', '[1] Study overview', '[2] Interview corpus']) {
+  for (const link of await page.locator('#page-links a').all()) {
     await page.keyboard.press('Tab');
-    const link = page.getByRole(name === 'Main' ? 'button' : 'link', { name, exact: true }).first();
     await expect(link).toBeFocused();
     await expect(link).not.toHaveCSS('outline-style', 'none');
+  }
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.alias summary')).toBeFocused();
+  await expect(page.locator('#alias-note')).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#alias-note a')).toBeFocused();
+  await expect(page.locator('#alias-note a')).not.toHaveCSS('outline-style', 'none');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#alias-note')).toBeHidden();
+  await expect(page.locator('.alias summary')).toBeFocused();
+  for (const link of await page.locator('.release-actions a, #ask > p a').all()) {
+    await page.keyboard.press('Tab');
+    await expect(link).toBeFocused();
+    await expect(link).not.toHaveCSS('outline-style', 'none');
+  }
+});
+
+test('the back control and page links share a plain resting state and hover fill', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.emulateMedia({ reducedMotion:'reduce' });
+  for (const path of ['/', '/playground/', '/paper/', '/deep-dive/', '/system-card/', '/model-card/']) {
+    await page.mouse.move(0,0);
+    await page.goto(path);
+    const back = page.locator('.top > a');
+    await expect(back).toHaveAccessibleName('Back to 霧雲');
+    await expect(back).toHaveCSS('width', '44px');
+    await expect(back.locator('svg[data-morph="arrow"]')).toHaveCSS('width', '20px');
+    await expect(back.locator('path')).toHaveAttribute('d', 'M13 8H3M7 4 3 8l4 4');
+    await expect(page.locator('.top .alias')).toHaveCount(0);
+    const controls=page.locator('.top a');
+    const appearance=el=>['backgroundColor','color','fontSize','fontWeight','minHeight'].map(key=>getComputedStyle(el)[key]);
+    const plain=await controls.first().evaluate(appearance);
+    expect(plain[0]).toBe('rgba(0, 0, 0, 0)');
+    await controls.first().hover();
+    const hover=await controls.first().evaluate(appearance);
+    expect(hover[0]).not.toBe(plain[0]);
+    for (const link of await page.locator('#page-links a').all()) {
+      expect(await link.evaluate(appearance)).toEqual(plain);
+      await link.hover();
+      expect(await link.evaluate(appearance)).toEqual(hover);
+    }
+  }
+});
+
+test('the 24px alias is centered above the title and keeps its source link open on hover', async ({page}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [width,height] of [[1440,900],[768,900],[390,844],[320,568]]) {
+    await page.setViewportSize({width,height});
+    await page.goto('/');
+    await painted(page);
+    const label=page.locator('.alias summary'), note=page.locator('#alias-note');
+    await expect(label).toHaveText('[reasoning_extraction]');
+    await expect(label).toHaveCSS('font-size','24px');
+    const box=await label.boundingBox(), heading=await page.locator('h1').boundingBox();
+    expect(box.y+box.height).toBeLessThanOrEqual(heading.y);
+    expect(box.x+box.width/2).toBeCloseTo(width/2,0);
+    await label.hover();
+    await expect(note).toBeVisible();
+    expect(await label.boundingBox()).toEqual(box);
+    expect((await note.boundingBox()).y).toBeGreaterThanOrEqual((await page.locator('.top').boundingBox()).height);
+    await expect(note).toHaveText('extraction of the users. also anthropics policy too. (anthropic "reasoning extraction" thing)');
+    const source = note.getByRole('link', {name: '(anthropic "reasoning extraction" thing)'});
+    await expect(source).toHaveAttribute('href', 'https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks');
+    await source.hover();
+    await expect(source).toBeVisible();
+    await page.mouse.move(0,0);
+    await expect(note).toBeHidden();
   }
 });
 

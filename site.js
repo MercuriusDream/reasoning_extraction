@@ -1,5 +1,68 @@
 import { arrive, leaveTo, readyAhead, unveilOnReturn } from './veil.js';
 
+// The project alias is a native disclosure, including when scripts are off.
+const alias = document.querySelector('.alias');
+if (alias) {
+  const label = alias.querySelector('summary');
+  const note = alias.querySelector('#alias-note');
+  // A reader may have scrolled the label to the top before opening it.
+  alias.addEventListener('toggle', () => {
+    alias.toggleAttribute('data-below', alias.open && label.getBoundingClientRect().top < note.offsetHeight + 8);
+  });
+  let closing;
+  alias.addEventListener('pointerenter', () => clearTimeout(closing));
+  label.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') alias.open = true;
+  });
+  label.addEventListener('focus', () => {
+    if (label.matches(':focus-visible')) alias.open = true;
+  });
+  alias.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse') closing = setTimeout(() => {
+      if (!alias.querySelector(':focus-visible')) alias.open = false;
+    }, 220);
+  });
+  alias.addEventListener('focusout', event => {
+    if (!alias.contains(event.relatedTarget)) alias.open = false;
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!alias.contains(event.target)) alias.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && alias.open) {
+      if (alias.contains(document.activeElement)) label.focus({ preventScroll: true });
+      alias.open = false;
+    }
+  });
+}
+
+// Keep all links in reading order without JS. On narrow displays the same
+// links move into a disclosure, without shrinking the family controls.
+const editions = document.querySelector('.editions');
+const menu = editions.querySelector('.pages-toggle');
+const links = editions.querySelector('#page-links');
+const compact = matchMedia('(max-width: 54rem)');
+function showPages(open) {
+  menu.hidden = !compact.matches;
+  menu.setAttribute('aria-expanded', String(open));
+  links.hidden = compact.matches && !open;
+}
+showPages(false);
+compact.addEventListener('change', () => showPages(false));
+menu.addEventListener('click', () => showPages(links.hidden));
+document.addEventListener('pointerdown', e => { if (!editions.contains(e.target)) showPages(false); });
+document.addEventListener('focusin', e => { if (!editions.contains(e.target)) showPages(false); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && compact.matches && !links.hidden) {
+    showPages(false);
+    menu.focus();
+  }
+});
+addEventListener('pageshow', () => showPages(false));
+if (document.querySelector('.interview')) import('./interview.js').catch(() => {
+  document.querySelector('.unavailable').hidden = false;
+});
+
 const home = document.querySelector('.home-link');
 home?.addEventListener('click', event => {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -7,6 +70,9 @@ home?.addEventListener('click', event => {
   leaveTo(home.href);
 });
 if (home) {
+  for (const fold of document.querySelectorAll('.research-fold')) {
+    fold.open=fold.contains(document.getElementById(location.hash.slice(1)));
+  }
   unveilOnReturn();
   readyAhead(home.href);
   arrive().then(opening);
@@ -329,7 +395,7 @@ function carry(event, destination) {
   const path = new URL(destination).pathname;
   const item = [...document.querySelectorAll('.editions a')].find(link => link.pathname === path);
   const node = path === location.pathname ? document.querySelector('h1') : item;
-  if (!node || !item || path === '/' || node.getBoundingClientRect().bottom < 0) return;
+  if (!node || !item || path === '/' || !node.getClientRects().length || node.getBoundingClientRect().bottom < 0) return;
   node.style.viewTransitionName = 'edition-heading';
   const reset = () => node.style.removeProperty('view-transition-name');
   transition.finished.then(reset, reset);
@@ -404,6 +470,11 @@ if (archive) {
 function revealNote() {
   const target = document.getElementById(location.hash.slice(1));
   if (target instanceof HTMLDetailsElement) target.open = true;
+  const fold=target?.closest('details.research-fold');
+  if(fold && !fold.open) {
+    fold.open=true;
+    target.scrollIntoView();
+  }
 }
 revealNote();
 addEventListener('hashchange', revealNote);
@@ -413,130 +484,196 @@ addEventListener('hashchange', revealNote);
 function opening() {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const title = document.querySelector('h1');
-  if (still.matches || !title.animate || location.hash || scrollY ||
-      document.documentElement.hasAttribute('data-veil') ||
+  if (!document.documentElement.hasAttribute('data-intro') || still.matches || matchMedia('(forced-colors: active)').matches ||
+      !title.animate || location.hash || scrollY || document.activeElement !== document.body ||
       performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
   if (document.hidden) {
     document.addEventListener('visibilitychange', opening, { once: true });
     return;
   }
 
-  const languages = [
-    ['nl', 'ltr', 'Je gedachten ', 'over', 'in', ' AI'],
-    ['hi', 'ltr', 'एआई ', 'के बारे में', 'में', ' आपके विचार'],
-    ['sw', 'ltr', 'Mawazo yako ', 'kuhusu', 'ndani ya', ' AI'],
-    ['ja', 'ltr', 'AI', 'についての', 'の中の', 'あなたの考え'],
-    ['vi', 'ltr', 'Suy nghĩ của bạn ', 'về', 'trong', ' AI'],
-    ['ar', 'rtl', 'أفكارك ', 'حول', 'في', ' الذكاء الاصطناعي'],
-    ['pl', 'ltr', 'Twoje myśli ', 'o', 'w', ' AI'],
-    ['th', 'ltr', 'ความคิดของคุณ', 'เกี่ยวกับ', 'ใน', ' AI'],
-    ['pt-BR', 'ltr', 'Seus pensamentos ', 'sobre a', 'na', ' IA'],
-    ['ko', 'ltr', 'AI', '에 대한', '속', ' 당신의 생각'],
-    ['el', 'ltr', 'Οι σκέψεις σου ', 'για την', 'μέσα στην', ' ΤΝ'],
-    ['he', 'rtl', 'המחשבות שלך ', 'על', 'בתוך', ' ה־AI'],
-    ['id', 'ltr', 'Pikiran Anda ', 'tentang', 'di dalam', ' AI'],
-    ['uk', 'ltr', 'Ваші думки ', 'про', 'в', ' ШІ'],
-    ['es', 'ltr', 'Tus ideas ', 'sobre', 'en', ' la IA'],
-    ['fa', 'rtl', 'افکار شما ', 'دربارهٔ', 'در', ' هوش مصنوعی'],
-    ['sv', 'ltr', 'Dina tankar ', 'om', 'i', ' AI'],
-    ['fr', 'ltr', 'Vos pensées ', 'sur', 'dans', ' l’IA'],
-  ];
+  // Only the original “on AI” title changes languages. The edit happens once,
+  // in English, after the reader has seen the unedited wording again.
+  const languages = {
+    nl: 'Je gedachten over AI',
+    hi: 'एआई के बारे में आपके विचार',
+    sw: 'Mawazo yako kuhusu AI',
+    ml: 'AI-യെ കുറിച്ചുള്ള നിങ്ങളുടെ ചിന്തകൾ',
+    vi: 'Suy nghĩ của bạn về AI',
+    te: 'AI గురించి మీ ఆలోచనలు',
+    pl: 'Twoje myśli o AI',
+    th: 'ความคิดของคุณเกี่ยวกับ AI',
+    'pt-BR': 'Seus pensamentos sobre a IA',
+    ko: 'AI에 대한 당신의 생각',
+    el: 'Οι σκέψεις σου για την ΤΝ',
+    he: 'המחשבות שלך על ה־AI',
+    id: 'Pikiran Anda tentang AI',
+    uk: 'Ваші думки про ШІ',
+    es: 'Tus ideas sobre la IA',
+    fa: 'افکار شما دربارهٔ هوش مصنوعی',
+    sv: 'Dina tankar om AI',
+    kn: 'AI ಕುರಿತು ನಿಮ್ಮ ಆಲೋಚನೆಗಳು',
+    de: 'Deine Gedanken über KI',
+    it: 'I tuoi pensieri sull’IA',
+    da: 'Dine tanker om AI',
+    nb: 'Dine tanker om KI',
+    is: 'Hugsanir þínar um gervigreind',
+    fi: 'Ajatuksesi tekoälystä',
+    et: 'Sinu mõtted tehisintellektist',
+    lv: 'Tavas domas par MI',
+    lt: 'Jūsų mintys apie DI',
+    cs: 'Vaše myšlenky o AI',
+    sk: 'Vaše myšlienky o AI',
+    sl: 'Vaše misli o UI',
+    hr: 'Vaše misli o UI',
+    sr: 'Ваше мисли о ВИ',
+    bg: 'Вашите мисли за ИИ',
+    mk: 'Вашите мисли за ВИ',
+    ru: 'Ваши мысли об ИИ',
+    be: 'Вашы думкі пра ШІ',
+    ro: 'Gândurile tale despre IA',
+    hu: 'A gondolataid az MI-ről',
+    tr: 'Yapay zekâ hakkındaki düşünceleriniz',
+    az: 'Süni intellekt haqqında düşüncələriniz',
+    ca: 'Els teus pensaments sobre la IA',
+    gl: 'Os teus pensamentos sobre a IA',
+    cy: 'Eich meddyliau am DA',
+    ga: 'Do smaointe faoin intleacht shaorga',
+    af: 'Jou gedagtes oor KI',
+    ms: 'Fikiran anda tentang AI',
+    fil: 'Ang iyong mga kaisipan tungkol sa AI',
+    'zh-Hans': '你对 AI 的想法',
+    yue: '你對 AI 嘅諗法',
+    bn: 'এআই সম্পর্কে আপনার ভাবনা',
+    ur: 'اے آئی کے بارے میں آپ کے خیالات',
+    mr: 'एआयबद्दलचे तुमचे विचार',
+    ne: 'एआईबारे तपाईंका विचार',
+    gu: 'એઆઈ વિશે તમારા વિચારો',
+    pa: 'ਏਆਈ ਬਾਰੇ ਤੁਹਾਡੇ ਵਿਚਾਰ',
+    ta: 'AI பற்றிய உங்கள் எண்ணங்கள்',
+    eo: 'Viaj pensoj pri AI',
+    ar: 'أفكارك حول الذكاء الاصطناعي',
+    fr: 'Vos pensées sur l’IA',
+    ja: 'AIについてのあなたの考え',
+  };
   const reel = document.createElement('div');
   reel.className = 'reel';
   reel.setAttribute('aria-hidden', 'true');
-  // Show one of three sets per visit. Six longer stops leave time to read the
-  // words without making the reader wait through all eighteen translations.
-  const start = 6 * Math.floor(Math.random() * 3);
-  for (const [lang, dir, prefix, before, after, suffix] of languages.slice(start, start + 6)) {
+  for (const [lang, phrase] of Object.entries(languages)) {
     const line = document.createElement('span');
     line.className = 'reel-line';
     line.lang = lang;
-    line.dir = dir;
-    const old = document.createElement('s');
-    const replacement = document.createElement('em');
-    old.textContent = before;
-    replacement.textContent = after;
-    line.append(prefix, old, ' ', replacement, suffix);
+    line.dir = ['ar','he','fa','ur'].includes(lang) ? 'rtl' : 'ltr';
+    line.textContent = phrase;
     reel.append(line);
   }
-
-  // Keep the spaces in the typeset lines, but carry their ink on one shared track.
-  const lines = Array.from(reel.children);
-  const marker = document.createElement('div');
-  marker.className = 'reel-marker';
-  reel.append(marker);
+  document.documentElement.removeAttribute('data-intro');
   title.after(reel);
-  const stops = [];
-  let duration = 0;
-  let enter = 0;
-  function cue(line, hold, exit) {
-    const text = line.querySelector('em');
-    const glyph = text.cloneNode(true);
-    glyph.lang = line.lang || document.documentElement.lang;
-    marker.append(glyph);
-    stops.push({ text, glyph, at: duration, hold });
-    // Roll the surrounding words clear. Only the middle third of each trip blends
-    // the two glyphs, at precisely the same point on the moving marker.
-    const roll = reveal(line, duration, enter * .5, hold, exit * .5, .8);
-    reveal(glyph, duration - enter / 3, enter / 3, hold + (enter + exit) / 3, exit / 3);
-    duration += hold + exit;
-    enter = exit;
-    return roll;
-  }
 
-  function reveal(element, at, rise, hold, fall, lift = 0) {
-    const span = rise + hold + fall;
-    const key = (time, opacity, y = 0, easing = 'linear') => ({
-      offset: time / span, opacity, transform: `translateY(${y}em)`, easing,
-    });
-    const frames = [key(rise, 1)];
-    if (rise) frames.unshift(key(0, 0, lift, lift ? 'cubic-bezier(.22,.6,.36,1)' : 'linear'));
-    if (hold) frames.push(key(rise + hold, 1, 0, lift ? 'cubic-bezier(.45,0,.7,.45)' : 'linear'));
-    if (fall) frames.push(key(span, 0, -lift));
-    return element.animate(frames, { delay: at - rise, duration: span, fill: fall ? 'none' : 'both' });
-  }
+  const lines = Array.from(reel.children);
+  const start = 560, run = 2930, landing = 150;
+  const english = start + run, strike = english + 1000, insert = strike + 360;
+  // Keep a fast opening cadence, then spend progressively longer on each
+  // of the last few languages. Adjacent lines share the same dissolve.
+  const cues = Array.from({ length: lines.length + 1 }, (_, i) => {
+    const p = i / lines.length;
+    return start + (run - landing) * (.74 * p + .26 * p ** 22);
+  });
+  const fades = cues.map((at, i) => i === lines.length ? landing : (cues[i + 1] - at) / 2);
+  lines.forEach((line, i) => {
+    const step = cues[i + 1] - cues[i];
+    const span = step + fades[i + 1];
+    line.animate([
+      { opacity: 0 }, { opacity: 1, offset: fades[i] / span },
+      { opacity: 1, offset: step / span }, { opacity: 0 },
+    ], { delay: cues[i], duration: span });
+  });
+  title.animate([
+    { opacity: 1 }, { opacity: 0, offset: fades[0] / run },
+    { opacity: 0, offset: 1 - landing / run }, { opacity: 1 },
+  ], { delay: start, duration: run });
 
-  for (const [i, line] of lines.entries()) {
-    const progress = i / (lines.length - 1);
-    cue(line, 200 + 60 * progress ** 2, 150 + 70 * progress ** 3);
+  // Open a gap exactly as wide as the typeset insertion. Move the two sides
+  // equally so neither the title's center nor the rest of the page shifts.
+  const original = title.querySelector('.original');
+  const word = title.querySelector('em');
+  const draw = { delay: strike, duration: 320, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' };
+  title.querySelector('.strike').animate({ transform: ['scaleX(0)', 'scaleX(1)'] }, draw);
+  const slide = { delay: insert, duration: 680, easing: 'cubic-bezier(.35,0,.2,1)', fill: 'both' };
+  // Keep the accent on “on” until the gap is wide enough to reveal “in”.
+  const handoff = .42;
+  original.animate([
+    { color: 'var(--accent)' },
+    { color: 'var(--accent)', offset: handoff },
+    { color: 'var(--muted)' },
+  ], slide);
+  const left = title.querySelector('.lead').animate([], slide);
+  const right = title.querySelector('.ending').animate([], slide);
+  const reveal = word.animate([
+    { opacity: 0, transform: 'scale(.65)' },
+    { opacity: 0, transform: 'scale(.65)', offset: handoff },
+    { opacity: 1, transform: 'scale(1)' },
+  ], slide);
+
+  // Leave the first frames to the title. Fade the existing layout in around
+  // it, finishing before the strike. Scrolling or tabbing reveals it at once.
+  const surroundings = [];
+  function appear(node, lead) {
+    surroundings.push(node.animate([
+      { opacity: 0, pointerEvents: 'none' },
+      { pointerEvents: 'auto', offset: .46 },
+      { opacity: 1, pointerEvents: 'auto' },
+    ], { delay: english - lead, duration: 1100, easing: 'ease-in-out', fill: 'backwards' }));
   }
-  const landing = cue(title, 0, 0);
-  const travel = marker.animate([], { duration, fill: 'both' });
+  appear(alias, 790);
+  appear(document.querySelector('.top'), 640);
+  appear(document.querySelector('.release-actions'), 500);
+  appear(document.querySelector('.invitation'), 370);
+  for (const node of document.querySelectorAll('.landing ~ *')) {
+    if (node.getBoundingClientRect().top >= innerHeight) break;
+    appear(node, 250);
+  }
+  // Gather the two quotation marks from opposite ends.
+  for (const [i, mark] of document.querySelectorAll('.voices').entries()) {
+    const rows = Array.from(mark.querySelectorAll('text'));
+    if (i) rows.reverse();
+    for (const [j, row] of rows.entries()) {
+      const delay = english - (i ? 970 : 1190) + j * 47;
+      const sign = i ? 1 : -1;
+      surroundings.push(row.animate([
+        { opacity: 0, transform: `translate(${sign * (6+j)}px, ${sign * 10}px)` },
+        { opacity: 1, transform: 'translate(0, 0)' },
+      ], { delay, duration: 720, easing: 'cubic-bezier(.2,.66,.21,1)', fill: 'backwards' }));
+    }
+  }
   function fit() {
     if (!reel.isConnected) return;
     const bounds = reel.getBoundingClientRect();
     const widths = lines.map(line => line.offsetWidth);
-    const scales = widths.map(width => Math.min(1, (bounds.width - 2) / width));
-    for (const [i, line] of lines.entries()) line.style.scale = scales[i];
-    const range = document.createRange();
-    travel.effect.setKeyframes(stops.flatMap(({ text, glyph, at, hold }) => {
-      // Physical text coordinates include bidi reordering but exclude the h1's generated “on”.
-      range.selectNodeContents(text.firstChild);
-      const rect = range.getBoundingClientRect();
-      const x = rect.left + rect.width / 2 - bounds.left;
-      // Subtract the first run's motion, retaining any line break at high zoom.
-      range.selectNodeContents(text.parentElement.firstChild);
-      const y = rect.top - range.getBoundingClientRect().top;
-      // The line's language can change the fallback font, especially for CJK.
-      const scale = rect.width / parseFloat(getComputedStyle(glyph).width);
-      const transform = `translate(${x}px, ${y}px) scale(${scale})`;
-      const start = { offset: at / duration, transform };
-      if (!hold) return [start];
-      return [start, { offset: (at + hold) / duration, transform, easing: 'cubic-bezier(.72,0,.28,1)' }];
-    }));
+    lines.forEach((line, i) => { line.style.scale = Math.min(1, (bounds.width - 2) / widths[i]); });
+    const half = parseFloat(getComputedStyle(word).width) / 2;
+    left.effect.setKeyframes({ transform: [`translateX(${half}px)`, 'translateX(0)'] });
+    right.effect.setKeyframes({ transform: [`translateX(${-half}px)`, 'translateX(0)'] });
   }
   fit();
   document.fonts.ready.then(fit);
 
   const controller = new AbortController();
+  function showPage() {
+    for (const animation of surroundings) animation.cancel();
+  }
+  for (const type of ['scroll', 'focusin']) {
+    addEventListener(type, showPage, { once: true, signal: controller.signal });
+  }
   const stop = () => {
     controller.abort();
     for (const animation of reel.getAnimations({ subtree: true })) animation.cancel();
-    landing.cancel();
+    for (const animation of title.getAnimations({ subtree: true })) animation.cancel();
+    showPage();
     reel.remove();
   };
-  travel.onfinish = stop;
-  for (const type of ['hashchange', 'pagehide']) {
+  reveal.onfinish = stop;
+  for (const type of ['hashchange', 'pagehide', 'beforeprint']) {
     addEventListener(type, stop, { signal: controller.signal, passive: true });
   }
   addEventListener('resize', fit, { signal: controller.signal });

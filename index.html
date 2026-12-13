@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your Thoughts in AI</title>
-  <meta name="description" content="I trained a 97.6M-parameter model on English interviews about AI. Follow the training runs, explore the results and compare five open checkpoints.">
+  <meta name="description" content="What stays in a model after it learns from interviews about AI? Ask Foundation-005 an interview question in your browser. Your questions stay on your device.">
   <meta name="author" content="mercuriusdream">
   <meta name="citation_title" content="Your Thoughts in AI">
   <meta name="citation_author" content="mercuriusdream">
@@ -18,7 +18,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="霧雲">
   <meta property="og:title" content="Your Thoughts in AI">
-  <meta property="og:description" content="I trained a model on English interviews about AI. Then I asked it two questions about the same passage. On 440 of 768 pairs, it gave me the same answer twice.">
+  <meta property="og:description" content="I trained a small model on English interviews about AI. Take the interviewer’s seat and ask it a question. The model runs on your device.">
   <meta property="og:url" content="https://extraction.mercuriusdream.com/">
   <meta property="og:image" content="https://extraction.mercuriusdream.com/social-04.png">
   <meta property="og:image:type" content="image/png">
@@ -28,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@mercuriusdream">
   <meta name="twitter:title" content="Your Thoughts in AI">
-  <meta name="twitter:description" content="I trained a model on English interviews about AI. Then I asked it two questions about the same passage. On 440 of 768 pairs, it gave me the same answer twice.">
+  <meta name="twitter:description" content="I trained a small model on English interviews about AI. Take the interviewer’s seat and ask it a question. The model runs on your device.">
   <meta name="twitter:image" content="https://extraction.mercuriusdream.com/social-04.png">
   <meta name="twitter:image:alt" content="Your Thoughts in AI. Blue “in” replaces a crossed-out “on” beside quotation marks formed from “I” and “we” in many languages.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -55,6 +55,13 @@
         };
         const timeout = setTimeout(reveal, 1200);
         addEventListener('load', () => { clearTimeout(timeout); reveal(); }, { once: true });
+      } else if (!location.hash && !title && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward' &&
+                 !matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches) {
+        // Paint the unedited title even when the module arrives after first paint.
+        root.dataset.intro = '';
+        const finish = () => root.removeAttribute('data-intro');
+        addEventListener('load', finish, { once: true });
+        setTimeout(finish, 2000);
       }
     } catch {}
   </script>
@@ -63,12 +70,16 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="stage">
     <header class="top">
-      <a class="chip home-link" href="https://mercuriusdream.com/" aria-label="Back to 霧雲"><span lang="ja">霧雲</span></a>
-      <nav class="editions" aria-label="Research pages">
-        <a href="/" aria-current="page">Overview</a>
-        <a href="/paper/">Paper</a>
-        <a href="/deep-dive/">Deep dive</a>
-        <a href="/system-card/">System card</a>
+      <a class="chip icon home-link" href="https://mercuriusdream.com/" aria-label="Back to 霧雲"><svg viewBox="0 0 16 16" aria-hidden="true" data-morph="arrow" data-morph-turn="180"><path d="M13 8H3M7 4 3 8l4 4"/></svg></a>
+      <nav class="editions" aria-label="Project pages">
+        <button type="button" class="pages-toggle chip" aria-expanded="false" aria-controls="page-links" hidden>Pages</button>
+        <div id="page-links">
+          <a class="chip" href="/" aria-current="page">Overview</a>
+          <a class="chip" href="/playground/">Playground</a>
+          <a class="chip" href="/paper/">Paper</a>
+          <a class="chip" href="/deep-dive/">Deep dive</a>
+          <a class="chip" href="/system-card/">System card</a>
+        </div>
       </nav>
     </header>
 
@@ -104,27 +115,39 @@
           <text x="23" y="178">ми</text>
         </svg>
         <div class="headline">
-          <h1 aria-label="Your Thoughts in AI">Your Thoughts <em>in</em> AI</h1>
+          <h1 aria-label="Your Thoughts in AI"><span class="lead">Your Thoughts <span class="original" aria-hidden="true"><span class="strike"></span></span></span><em>in</em><span class="ending"> AI</span></h1>
+          <details class="alias" data-nosnippet>
+            <summary aria-describedby="alias-note">[reasoning_extraction]</summary>
+            <span id="alias-note">extraction of the users. also anthropics policy too. <a href="https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks">(anthropic "reasoning extraction" thing)</a></span>
+          </details>
         </div>
         <nav class="release-actions" aria-label="Project links">
-          <a class="release-button weights-link" href="https://huggingface.co/MercuriusDream/reasoning_extraction" target="_blank" rel="noopener noreferrer"><img src="/huggingface.svg" width="95" height="88" alt="">Weights</a>
-          <a class="release-button" href="https://institute.anthropic.com/your-thoughts-on-ai/download/" target="_blank" rel="noopener noreferrer">Source data</a>
+          <a class="release-button ask-link" href="/playground/">Playground</a>
+          <a class="release-button weights-link" href="https://huggingface.co/MercuriusDream/foundation005-native-gguf" target="_blank" rel="noopener noreferrer"><img src="/huggingface.svg" width="95" height="88" alt="">Weights</a>
         </nav>
+        <p class="invitation">An interview model that runs on your device.</p>
       </div>
 
-      <div class="lede">
-        <p>I trained a small language model on English interviews about AI. Could it pick out the sentence that answered my question?</p>
-        <p>I wrote fictional passages and asked two questions about each one. Each question called for a different sentence. In <a href="#blind-test">440 of 768 pairs</a>, the model gave me the same answer twice.</p>
-      </div>
-      <nav aria-label="Publication" class="publication">
-        <a href="/report.pdf">Research report (PDF)</a>
-        <a href="/supplement.pdf">Methods and results (PDF)</a>
-        <a href="/references.bib">BibTeX</a>
-      </nav>
+      <section id="ask" aria-labelledby="ask-title">
+        <h2 id="ask-title">People in the weights</h2>
+        <div class="lede">
+          <p>In Anthropic’s study, Claude asked the questions and people answered. I trained a small model on thousands of those interviews in English. Now you ask the questions.</p>
+        </div>
+        <p>In the <a href="/playground/">playground</a>, ask an interview question in English. Try a follow-up or ask the same thing twice. Foundation-005 runs on your device with WebGPU. Its replies can be invented or repetitive. They don’t speak for any participant.</p>
+        <p class="model-info">Foundation-005 · base · Q4_0 &nbsp; <a id="weight-file" href="https://huggingface.co/MercuriusDream/foundation005-native-gguf/resolve/7c2ca8fd7efde94b06ef23700486aabc4345eb47/foundation005-base-q4_0.gguf?download=true" rel="noreferrer">Save weights (56 MB)</a></p>
+        <details class="about-ask">
+          <summary>Whose voice am I hearing?</summary>
+          <p>When this model says <em>I</em>, it’s predicting how an answer might continue. For one stage of training, I used 471,076 question–answer pairs from 32,768 English interviews in the Anthropic Institute’s public release. The model doesn’t search those interviews. A reply might echo training text, but you can’t treat it as a quotation or a measure of public opinion.</p>
+          <p>I chose <code>base</code>, before the later sentence-copying experiments. It samples one token at a time. Ask again and you may get a different continuation. Follow-ups include the most recent exchanges that fit. Each reply stops after at most 64 steps.</p>
+          <p><a href="https://institute.anthropic.com/your-thoughts-on-ai/download/">Source data</a> · <a href="/system-card/#risk">Privacy and limits</a> · <a href="#weights">Other weights</a></p>
+        </details>
+      </section>
 
-      <section id="at-a-glance">
+      <details class="research-fold" id="paired-results">
+        <summary>What happened when I changed the question?</summary>
+        <section id="at-a-glance">
         <h2>One passage, two questions</h2>
-        <p>I got 717 correct answers to 1,536 questions. But on 393 pairs, the model got just one question right. Here’s how often each checkpoint got both.</p>
+        <p>To test a later checkpoint, <code>main</code>, I wrote fictional passages and asked two questions about each. In <a href="#blind-test">440 of 768 pairs</a>, it gave me the same answer twice. Here’s how often each checkpoint got both right.</p>
         <!-- pairs:begin -->
 <figure class="study-plot overview6" aria-label="Pairs by number of correct answers"><div class="partitions"><div class="key6"><span>Method</span><span></span><span>Both</span><span>One</span><span>Neither</span></div><div data-series="base" data-detail="Base · 0 both, 33 one, 735 neither. 2.1% of questions, 0.0% of pairs correct."><span>Base</span><span class="band" aria-hidden="true"><i style="width:0%"></i><i style="width:4.2969%"></i><i style="width:95.7031%"></i></span><span>0</span><span>33</span><span>735</span></div>
 <div data-series="plain-control" data-detail="Plain · 37 both, 95 one, 636 neither. 11.0% of questions, 4.8% of pairs correct."><span>Plain</span><span class="band" aria-hidden="true"><i style="width:4.8177%"></i><i style="width:12.3698%"></i><i style="width:82.8125%"></i></span><span>37</span><span>95</span><span>636</span></div>
@@ -136,18 +159,20 @@
         <p><a href="/paper/">When copying is not answering</a> · <a href="/paper.pdf">Paper (PDF)</a> · <a href="/paper/#compression">Compare weight formats</a></p>
       </section>
 
+      </details>
+
       <section id="interviews">
         <h2>The interviews <span class="draft" aria-hidden="true">about AI</span></h2>
-        <p>Anthropic Interviewer asked people who use Claude when AI helped and when it made things harder. People chose whether to take part and whether to share their conversations.</p>
-        <p>In its overview of the wider study, Anthropic describes a tension around <span class="cited">work.<sup class="fn"><a id="cite-1" href="#ref-1" aria-label="[1] Study overview">[1]</a></sup></span> People wanted AI to take on routine tasks and worried it might take their jobs. They also wanted to protect friendships and the arts.</p>
-        <p>I counted 187,098 interviews and 82 language codes in the Anthropic Institute’s first public release of <cite>Your thoughts on AI</cite>. The records list <span class="cited">154 countries.<sup class="fn"><a id="cite-2" href="#ref-2" aria-label="[2] Interview corpus">[2]</a></sup></span></p>
+        <p>For <a href="https://institute.anthropic.com/your-thoughts-on-ai/"><cite>Your thoughts on AI</cite></a>, Anthropic interviewed 490,074 people who use Claude. The interviews took about 15 minutes. Anthropic Interviewer used Claude to ask <a href="https://institute.anthropic.com/your-thoughts-on-ai/about/">nine main questions</a> and follow up on what each person said.</p>
+        <p>Two questions stuck with me. What would you like AI to change? What would you want it to leave alone? In Anthropic’s analysis, <span class="cited">work<sup class="fn"><a id="cite-1" href="#ref-1" aria-label="[1] Study overview">[1]</a></sup></span> came up on both sides. People wanted relief from routine tasks and worried about losing their jobs.</p>
+        <p>Agreeing to an interview and making it public were separate decisions. People could reread their answers before choosing to share them. After screening, the Anthropic Institute published <a href="https://institute.anthropic.com/your-thoughts-on-ai/download/">187,098 interviews</a>. I counted 82 language codes and <span class="cited">154 countries.<sup class="fn"><a id="cite-2" href="#ref-2" aria-label="[2] Interview corpus">[2]</a></sup></span> I worked only with the public release.</p>
       </section>
 
-      <section id="search">
-        <h2>Searching the interviews</h2>
-        <p>I built a local search index of participants’ replies. I left out the interviewer’s questions and split long replies into shorter passages.</p>
-        <p>I used EmbeddingGemma to turn each passage into a text embedding, a vector of 768 numbers. I combined a search for similar vectors with a keyword search. That let me find related passages even when people used different words.</p>
-        <p>I counted each matching passage separately. One conversation could fill several places in the results.</p>
+      <section id="extraction">
+        <h2>Who gets to learn from whom?</h2>
+        <p>In <a href="https://mercuriusdream.com/loving-controls/"><cite>Machines of Loving Export Controls</cite></a>, I argued that after training on the open web, AI labs shouldn’t get to use export controls to decide who can learn from their models. Anthropic’s <a href="https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks">account of distillation attacks</a> describes other labs trying to reconstruct Claude’s reasoning from its outputs.</p>
+        <p>That’s the joke in <code>[reasoning_extraction]</code>. I was interested in the other side of the conversation. What can a model learn from the reasons <em>people</em> gave Claude for wanting AI to do one part of their job and leave the rest alone?</p>
+        <p>The original study collected people’s thoughts <em>on</em> AI. I wanted to know what survived <em>in</em> the weights. Could the model learn to sound like someone explaining a choice and still miss the reason they gave?</p>
       </section>
 
       <section id="subset">
@@ -212,6 +237,15 @@
         </figure>
         <!-- countries:end -->
         </div>
+      </section>
+
+      <details class="research-fold" id="training-notes" open>
+        <summary>How I trained the model</summary>
+      <section id="search">
+        <h2>Searching the interviews</h2>
+        <p>I built a local search index of participants’ replies. I left out the interviewer’s questions and split long replies into shorter passages.</p>
+        <p>I used EmbeddingGemma to turn each passage into a text embedding, a vector of 768 numbers. I combined a search for similar vectors with a keyword search. That let me find related passages even when people used different words.</p>
+        <p>I counted each matching passage separately. One conversation could fill several places in the results.</p>
       </section>
 
       <section id="pretraining">
@@ -531,6 +565,9 @@
         <p>For preference training I froze a copy of the supervised model as the reference for <span class="cited">DPO.<sup class="fn"><a id="cite-9" href="#ref-9" aria-label="[9] Direct Preference Optimization">[9]</a></sup></span> Other models judged the candidate answers.</p>
       </section>
 
+      </details>
+      <details class="research-fold" id="testing-notes" open>
+        <summary>How I checked what the model learned</summary>
       <section id="recognition">
         <h2>Could it recognize the right reply?</h2>
         <p>I gave the model a question and a machine-written summary. I tried four possible replies and asked which one made that summary most likely, measured per token. Only one reply came from the original exchange.</p>
@@ -761,10 +798,12 @@
         <p><a href="/training.json">Training runs, selection curves and test counts (JSON)</a></p>
       </section>
 
+      </details>
+
       <section id="weights">
         <h2>Weights <span class="draft" aria-hidden="true">to be released</span></h2>
-        <p>I released <a href="https://huggingface.co/MercuriusDream/reasoning_extraction">five checkpoints on Hugging Face</a>. The default is <code>main</code>. Choose <code>base</code> to study the model before the synthetic quotation runs.</p>
-        <p>To try it on your own CPU, use the <a href="https://huggingface.co/MercuriusDream/reasoning_extraction#run-locally">offline runner</a>. I also packed <code>main</code> and its tokenizer into <a href="https://huggingface.co/MercuriusDream/foundation005-native-gguf">one FP32 GGUF</a>. I released all five checkpoints at <a href="/paper/#compression">six storage precisions</a>, down to Q4_0. The GGUF files need the included Python runner because the decoder mixes information across layers differently from a standard Llama model.</p>
+        <p>I released <a href="https://huggingface.co/MercuriusDream/reasoning_extraction">five checkpoints on Hugging Face</a>. I use <code>base</code> for the interview above. The default research checkpoint, <code>main</code>, had additional training to quote sentences from a passage.</p>
+        <p>I wrote a WebGPU decoder for <a href="/playground/">the browser interview</a> that reads the base Q4_0 weights directly. For sentence extraction on a CPU, my <a href="https://huggingface.co/MercuriusDream/foundation005-native-gguf">Python runner</a> supports all five checkpoints at <a href="/paper/#compression">six storage precisions</a>. The model mixes information across layers differently from a standard Llama model, so stock llama.cpp can’t load these files.</p>
         <p>I kept raw transcripts out of the release. To check for memorized text, I gave <code>base</code> a question and the first eight answer tokens. Across 762 training pairs and 762 fresh pairs, it reproduced the next eight tokens in a row zero times. I tested one decoding rule and one prefix length. Other prompts and <code>main</code> remain untested for this behavior.</p>
         <p>The model can invent text. Never attribute a generated answer to a participant.</p>
       </section>
@@ -789,6 +828,11 @@
         <p>Even though I’m not a big fan of the Anthropic Public Benefit Corporation myself, I’d like to thank the Anthropic Institute for conducting this research. Most of all, thank you to everyone who took the time to answer those questions and chose to share their thoughts.</p>
       </section>
 
+      <nav aria-label="Publication" class="publication">
+        <a href="/report.pdf">Research report (PDF)</a>
+        <a href="/supplement.pdf">Methods and results (PDF)</a>
+        <a href="/references.bib">BibTeX</a>
+      </nav>
       <nav class="continue" aria-label="Further reading">
         <a href="/paper/">Paper <span>Compare five checkpoints and six storage formats</span></a>
         <a href="/deep-dive/">Deep dive <span>From the first search index to the last blind test</span></a>
